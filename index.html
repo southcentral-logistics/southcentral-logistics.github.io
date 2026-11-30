@@ -372,6 +372,5 @@ $('hseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 const bstat={};DATA.forEach(r=>{(bstat[r.boat]??={isl:new Set(),last:'',n:0});bstat[r.boat].isl.add(r.island);bstat[r.boat].n+=r.qty;if(dkey(r.date)>dkey(bstat[r.boat].last||'0.0.0'))bstat[r.boat].last=r.date});
 $('boats').innerHTML=boats.map(b=>`<div class="boat"><span class="bn">${esc(b)}</span>${CONTACTS[b]?`<span class="tel">${CONTACTS[b]}</span>`:'<span class="bs">No contact saved</span>'}<span class="bs">${[...bstat[b].isl].join(', ')}</span><span class="bs">Last sent ${bstat[b].last} · ${bstat[b].n} items</span></div>`).join('');
 $('foot').textContent=`Prepared by Shazly Ali, Assistant Officer · Checked by Mohamed Shafiu, Assistant Service Manager · Updated ${UPDATED}`;
-document.querySelector('#fm button[data-m="h"]').click();
 </script>
 </body></html>
