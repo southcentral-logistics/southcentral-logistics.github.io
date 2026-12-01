@@ -373,4 +373,5 @@ const bstat={};DATA.forEach(r=>{(bstat[r.boat]??={isl:new Set(),last:'',n:0});bs
 $('boats').innerHTML=boats.map(b=>`<div class="boat"><span class="bn">${esc(b)}</span>${CONTACTS[b]?`<span class="tel">${CONTACTS[b]}</span>`:'<span class="bs">No contact saved</span>'}<span class="bs">${[...bstat[b].isl].join(', ')}</span><span class="bs">Last sent ${bstat[b].last} · ${bstat[b].n} items</span></div>`).join('');
 $('foot').textContent=`Prepared by Shazly Ali, Assistant Officer · Checked by Mohamed Shafiu, Assistant Service Manager · Updated ${UPDATED}`;
 </script>
+<script data-goatcounter="https://southcentral-logistics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
