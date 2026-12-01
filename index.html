@@ -224,8 +224,8 @@ const $=id=>document.getElementById(id);
 const PURL=t=>'https://drive.google.com/drive/search?q='+encodeURIComponent((t?t+' ':'')+'type:image');
 const bare=i=>String(i).replace(/^[A-Za-z]+\.\s*/,'').replace(/\s*\(.*\)$/,'');
 function dayURL(d){const[a,b,c]=d.split('.').map(Number);const f=x=>x.toISOString().slice(0,10);const t=new Date(Date.UTC(c,b-1,a));const p=new Date(t);p.setUTCDate(t.getUTCDate()-1);const n=new Date(t);n.setUTCDate(t.getUTCDate()+1);return 'https://drive.google.com/drive/search?q='+encodeURIComponent('type:image after:'+f(p)+' before:'+f(n))}
-$('fi').innerHTML='<option value="">All islands</option>'+isls.map(i=>`<option>${esc(i)}</option>`).join('');
-$('fb').innerHTML='<option value="">All boats</option>'+boats.map(b=>`<option>${esc(b)}</option>`).join('');
+$('fi').innerHTML='<option value="">Islands</option>'+isls.map(i=>`<option>${esc(i)}</option>`).join('');
+$('fb').innerHTML='<option value="">Boats</option>'+boats.map(b=>`<option>${esc(b)}</option>`).join('');
 function dayTotal(d){return DATA.filter(r=>r.date===d).reduce((s,r)=>s+r.qty,0)}
 function drawTabs(){
  const tab=(v,top,sub,on)=>`<button class="tab" role="tab" data-v="${esc(v)}" aria-selected="${on}">${top}${sub!==''?`<small>${sub}</small>`:''}</button>`;
@@ -234,9 +234,9 @@ function drawTabs(){
  const inDay=DATA.filter(r=>!state.day||r.date===state.day);
  const sum=a=>inDay.filter(r=>a===''||atollOf(r.island)===a).reduce((s,r)=>s+r.qty,0);
  const list=ATOLLS.filter(([a])=>a!=='Other'||inDay.some(r=>atollOf(r.island)==='Other'));
- $('fa').innerHTML=`<option value="">All atolls (${sum('')} items)</option>`+list.map(([a,n])=>`<option value="${a}"${state.atoll===a?' selected':''}>${a==='Other'?'Other (K. / South Central)':a+' '+n+' Atoll'} (${sum(a)} items)</option>`).join('');$('fa').value=state.atoll;
+ $('fa').innerHTML=`<option value="">Atolls</option>`+list.map(([a,n])=>`<option value="${a}"${state.atoll===a?' selected':''}>${a==='Other'?'Other (K. / South Central)':a+' '+n+' Atoll'} (${sum(a)} items)</option>`).join('');$('fa').value=state.atoll;
 }
-$('fd').innerHTML=`<option value="">All dates · ${DATA.reduce((s,r)=>s+r.qty,0)} items</option>`+dates.map(d=>`<option value="${d}">${d} · ${dayName(d)} · ${dayTotal(d)} items</option>`).join('');
+$('fd').innerHTML=`<option value="">Dates</option>`+dates.map(d=>`<option value="${d}">${d} · ${dayName(d)} · ${dayTotal(d)} items</option>`).join('');
 $('fd').addEventListener('change',e=>{state.day=e.target.value;state.limit=30;render()});
 $('fa').addEventListener('change',e=>{state.atoll=e.target.value;state.limit=30;render()});
 $('q').addEventListener('input',e=>{state.q=e.target.value.trim();state.limit=30;render();const c=$('count'),y=c.getBoundingClientRect().top+window.scrollY-document.querySelector('.bar').offsetHeight-8;if(window.scrollY>y||c.getBoundingClientRect().top>window.innerHeight*0.6)window.scrollTo({top:Math.max(0,y)})});
@@ -303,7 +303,7 @@ function renderHeavy(){
  $('htp').textContent=P.length;$('hts').textContent=D.length;$('hth').textContent=H.length;
  $('hgi').style.width=Math.round(D.length/HL.length*100)+'%';
  $('happ').hidden=true;$('happ').href=HL_APP;$('more').hidden=true;
- {const L=hview==='p'?P:hview==='s'?D:hview==='h'?H:HL,cnt=n=>L.filter(h=>h.s===n).length,sups=[...new Set(HL.map(h=>h.s))].sort();$('hsup').hidden=hview==='c';$('hisl').hidden=hview==='c';{const isls=[...new Set(HL.map(h=>h.i))].sort(),ci=n=>L.filter(h=>h.i===n).length;$('hisl').innerHTML=`<option value="">All islands · ${L.length} LPO</option>`+isls.map(n=>`<option value="${esc(n)}"${n===hisl?' selected':''}>${esc(n)} · ${ci(n)} LPO</option>`).join('')}$('hgrp').hidden=hview==='c';$('hsup').innerHTML=`<option value="">All suppliers · ${L.length} LPO</option>`+sups.map(n=>`<option value="${esc(n)}"${n===hsup?' selected':''}>${esc(n)} · ${cnt(n)} LPO</option>`).join('')}
+ {const L=hview==='p'?P:hview==='s'?D:hview==='h'?H:HL,cnt=n=>L.filter(h=>h.s===n).length,sups=[...new Set(HL.map(h=>h.s))].sort();$('hsup').hidden=hview==='c';$('hisl').hidden=hview==='c';{const isls=[...new Set(HL.map(h=>h.i))].sort(),ci=n=>L.filter(h=>h.i===n).length;$('hisl').innerHTML=`<option value="">Islands</option>`+isls.map(n=>`<option value="${esc(n)}"${n===hisl?' selected':''}>${esc(n)} · ${ci(n)} LPO</option>`).join('')}$('hgrp').hidden=hview==='c';$('hsup').innerHTML=`<option value="">All suppliers · ${L.length} LPO</option>`+sups.map(n=>`<option value="${esc(n)}"${n===hsup?' selected':''}>${esc(n)} · ${cnt(n)} LPO</option>`).join('')}
  if(hview==='c'){let h='';
   if(!PUBLIC)h+='<h2 class="hh2">Suppliers</h2>'+Object.entries(HLD.SUP).filter(([n])=>!q||n.toLowerCase().includes(q)).map(([n,[m,l]])=>`<div class="hslip hdir"><div><div class="hn">${esc(n)}</div><div class="hx">${[m,l].filter(Boolean).join(' / ')}</div></div><div class="hacts">${telV(m)}${l?`<a class="hb c" href="tel:+960${l}">📞 ${l}</a>`:''}</div></div>`).join('');
   h+='<h2 class="hh2">Boats and store</h2>'+Object.entries(HLD.BOATS).flatMap(([i,b])=>b.map(([n,p])=>`<div class="hslip hdir"><div><div class="hn">${esc(n)}</div><div class="hx">${esc(i)} · ${p}</div></div><div class="hacts"><a class="hb c" href="tel:+960${p}">📞 ${p}</a></div></div>`)).join('');
