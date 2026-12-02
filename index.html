@@ -318,7 +318,10 @@ function renderHeavy(){
   $('count').textContent='';$('list').innerHTML=h;return}
  const rows=(hview==='p'?P:hview==='h'?H:D).filter(h=>!hsup||h.s===hsup).filter(h=>!hisl||h.i===hisl).filter(h=>!q||q.split(/\s+/).every(t=>[h.l,h.i,h.s,h.t.join(' '),h.n||'',hRem(h.l),hBoatOf(h)].join(' ').toLowerCase().includes(t)));
  const gk=h=>hgroup==='b'?(h.i==='Head Office Store'?'🏢 Head Office Store':(h.sent||hBoatOf(h))?'⛴ '+(h.sent||hBoatOf(h)):'⛴ Boat not confirmed yet'):h.s;
- const lt=h=>{const x=hLast(h);return x?x.t:0};
+ const MONI={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+ const sentT=h=>{const mk=HLD.ST.marks[h.l];let m=/(\d{1,2})\s+([A-Za-z]{3})(?:\s+(\d{1,2}):(\d{2}))?/.exec(mk||'');if(!m&&h.sent){m=/(\d{1,2})\s+(Nov|Dec|Jan)[a-z]*/.exec(h.n||'')}
+  if(!m)return 0;return new Date(new Date().getFullYear(),MONI[m[2].slice(0,3)],+m[1],+(m[3]||12),+(m[4]||0)).getTime()};
+ const lt=h=>{if(hview==='s')return sentT(h);const x=hLast(h);return x?x.t:0};
  const g={};rows.slice().sort((a,b)=>lt(b)-lt(a)||a.s.localeCompare(b.s)).forEach(h=>(g[gk(h)]=g[gk(h)]||[]).push(h));
  const order=Object.keys(g).sort((a,b)=>Math.max(...g[b].map(lt))-Math.max(...g[a].map(lt))||a.localeCompare(b));
  let out='';
