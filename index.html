@@ -171,8 +171,10 @@ button.hchip{cursor:pointer;font-family:var(--sans)}
 
 /* Compact top (4 Dec) */
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-header h1{font-size:1.05rem;text-transform:uppercase;letter-spacing:.03em;width:100%}
-header p{display:none}
+header h1{font-size:1.3rem;text-transform:uppercase;letter-spacing:.03em;width:100%;line-height:1.15}
+header p{display:block;width:100%;margin:0;font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.hrow2{display:flex;align-items:center;gap:10px;width:100%;margin-top:4px}
+.hdate{flex:1;min-width:0;white-space:nowrap;overflow:hidden;font-weight:600;font-size:.88rem;color:var(--ok);line-height:1.2}
 .boatlink{margin-top:0;padding:7px 14px;min-height:36px;font-size:.9rem;white-space:nowrap;background:#15803d}
 .boatlink span{color:#bbf7d0}
 .wrap{gap:10px;padding-block:10px 40px}
@@ -187,7 +189,8 @@ header p{display:none}
 #count:empty{display:none}
 </style>
 <div class="wrap">
-<header><h1>South Central Logistics</h1><p>Logistic Unit · South Regional Department · Items sent from Malé by boat</p><a class="boatlink" href="boats.html">⛴ Available Boats Today <span aria-hidden="true">›</span></a></header>
+<header><h1>South Central Logistics</h1><p>Logistic Unit · South Regional Department</p><div class="hrow2"><a class="boatlink" href="boats.html">⛴ Available Boats Today <span aria-hidden="true">›</span></a><span class="hdate" id="hdate"></span></div></header>
+<script>(()=>{const e=document.getElementById('hdate');if(!e)return;const d=new Date(),o=k=>d.toLocaleDateString('en-GB',Object.assign({timeZone:'Indian/Maldives'},k)),dd=o({day:'2-digit'}),mm=o({month:'2-digit'}),yy=o({year:'numeric'}),wd=o({weekday:'long'});const f=[o({day:'numeric',month:'long',year:'numeric'})+', '+wd,dd+'.'+mm+'.'+yy+', '+wd,dd+'.'+mm+'.'+yy];const fit=()=>{for(const t of f){e.textContent=t;if(e.scrollWidth<=e.clientWidth+1)return}};fit();addEventListener('resize',fit)})()</script>
 <div class="bar">
 <input id="q" type="search" placeholder="Search item, island, boat, LPO…" autocomplete="off">
 <div class="mode" id="fm"><button data-m="" aria-pressed="true">All items</button><button data-m="h" aria-pressed="false">Heavy Load <small id="hn"></small></button></div>
