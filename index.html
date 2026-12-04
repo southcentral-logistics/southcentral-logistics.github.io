@@ -22,6 +22,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px;display:flex;flex-direction:column;gap:16px}
 header h1{font-size:1.35rem;margin:0;font-weight:700;text-wrap:balance}
 header p{margin:2px 0 0;color:var(--muted);font-size:.85rem}
+.boatlink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:9px 14px;min-height:40px;border-radius:999px;background:#0c2f66;color:#fff;font-weight:600;font-size:.95rem;text-decoration:none}
+.boatlink span{color:#93c5fd;font-size:1.1rem}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;display:flex;flex-direction:column;gap:8px}
 #q{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg)}
 #q:focus{outline:2px solid var(--accent);border-color:transparent}
@@ -169,7 +171,7 @@ button.hchip{cursor:pointer;font-family:var(--sans)}
 .hvnote{font-size:.8rem;color:var(--muted);margin:-6px 0 0}
 </style>
 <div class="wrap">
-<header><h1>South Central Logistics</h1><p>Logistic Unit · South Regional Department · Items sent from Malé by boat</p></header>
+<header><h1>South Central Logistics</h1><p>Logistic Unit · South Regional Department · Items sent from Malé by boat</p><a class="boatlink" href="boats.html">⛴ Available Boats Today <span aria-hidden="true">›</span></a></header>
 <div class="bar">
 <input id="q" type="search" placeholder="Search item, island, boat, LPO, GSR…" autocomplete="off">
 <div class="mode" id="fm"><button data-m="" aria-pressed="true">All items</button><button data-m="h" aria-pressed="false">Heavy Load <small id="hn"></small></button></div>
