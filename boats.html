@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="icon-192.png">
+<title>Available Boats Today – South Central Logistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a dispatcher's board for Ali Nazim, Shazly and Shafiu
+   IDEA the departure board at the Malé jetty: island, boat, where it is lying
+   PICTURE the "Available now" board itself — one row per island and boat, with harbour and Locate / Call
+   COLOUR white ground, deep reef ink, lagoon turquoise = available, coral = away, sand panels
+   TYPE Barlow Condensed (board lettering) + Inter
+   LAYOUT title + search across the top, the available board full width, then "Check a boat" cards below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07161f);--ink:light-dark(#0b2a3a,#e6f1f4);--mut:light-dark(#5a6f7a,#93a9b3);--line:light-dark(#d9e3e7,#1d3542);--sand:light-dark(#f6f0e2,#0e2330);--go:light-dark(#0a8f92,#2cc4c4);--goT:light-dark(#e2f5f5,#0b3337);--away:light-dark(#d9532c,#ff8a63);--awT:light-dark(#fbe9e2,#3a1d14);--unk:light-dark(#a7b6bd,#4b6270);--brd:light-dark(#0b2a3a,#0b1d27);--brdI:#e9f4f6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(18px,3vw,32px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:600 clamp(34px,6vw,52px)/1 'Barlow Condensed',sans-serif;letter-spacing:.02em;margin:0;color:#93c5fd}
+.hdr{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 12 Q15 2 30 12 T60 12 T90 12 T120 12' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2'/%3E%3C/svg%3E") 0 0/120px 24px repeat,linear-gradient(135deg,#081a3a 0%,#0c2f66 60%,#114a96 100%);color:#fff;border-radius:16px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.tl{display:block;white-space:nowrap;overflow:hidden}
+.hdr .td{color:#ffffff}
+.hdr .dt{color:#bbf7d0;font:700 clamp(20px,5vw,28px)/1 'Barlow Condensed',sans-serif;letter-spacing:0;margin-left:6px}
+.hdr .lead{color:#cfe3ff;display:flex;align-items:center;gap:8px;font-weight:600}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:#14532d;color:#ffffff;font:800 17px Inter,sans-serif;box-shadow:0 0 0 2px #ffffff}
+h2{font:700 28px/1.1 'Barlow Condensed',sans-serif;margin:0}
+.lead{color:var(--mut);margin:6px 0 0;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px;align-items:end}
+.pick{display:flex;flex-direction:column;gap:6px}
+.pick label{font-weight:700;font-size:14px;color:var(--go)}
+.sbox{display:flex;align-items:center;gap:10px;padding:0 14px;border:2px solid var(--go);border-radius:12px;background:var(--goT);box-shadow:0 0 0 4px color-mix(in srgb,var(--go) 12%,transparent)}
+.sbox svg{width:20px;height:20px;color:var(--go);flex:none}
+.sbox input{flex:1;font:16px Inter,sans-serif;padding:13px 0;border:0;background:transparent;color:var(--ink);outline:none;width:100%}
+.sbox:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--go) 30%,transparent)}
+.dt{font:700 20px/1.2 'Barlow Condensed',sans-serif;margin:8px 0 0;color:var(--go)}
+.board{color:var(--brdI);margin-top:16px}
+.board .none{background:var(--brd);border-radius:14px;padding:18px}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.bh h2{color:#fff}
+.bh span{font-size:13px;color:#9fb9c3}
+.grp{border-top:1px solid rgba(255,255,255,.14);padding:12px 0 4px}
+.grp:first-child{border-top:0}
+.gi{font:700 22px/1.1 'Barlow Condensed',sans-serif;color:#2cc4c4;margin-bottom:2px}
+.gi span{font:500 13px Inter,sans-serif;color:#9fb9c3}
+#avail{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.bx{background:var(--brd);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.rb{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font:700 26px/1.1 'Barlow Condensed',sans-serif;color:#fff}
+.num{display:inline-flex;align-items:center;gap:5px;font:600 17px Inter,sans-serif;color:#2cc4c4;text-decoration:none;white-space:nowrap}
+.num svg{width:15px;height:15px}
+.rw{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.rw .seen{font-weight:600;color:#cfe3ff;font-size:13.5px}
+.rw small{font-weight:400;color:#9fb9c3;font-size:12.5px}
+.ft{display:flex;align-items:flex-end;gap:8px}
+.ft .isl{flex:1;min-width:0}
+.loc{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;background:#2cc4c4;color:#04232a;font:600 13px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.bx.off{background:color-mix(in srgb,var(--brd) 70%,#55606a);opacity:.92}
+.bx.off .rb{color:#dfe8ec}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sug:empty{display:none}
+.sg{font:600 14px Inter,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--bg));color:var(--ink);cursor:pointer;min-height:38px}
+.gh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:10px 0 0;padding:8px 12px;border-left:5px solid var(--ac);border-radius:8px;background:color-mix(in srgb,var(--ac) 14%,var(--bg));font:700 20px/1.1 'Barlow Condensed',sans-serif;color:var(--ink)}
+.gh span{font:600 13px Inter,sans-serif;color:var(--mut)}
+.sub{grid-column:1/-1;margin:8px 2px 0;font-weight:700;color:var(--mut);font-size:14px}
+.loc svg{width:14px;height:14px}
+.lamp{width:12px;height:12px;border-radius:50%;flex:none;align-self:center;display:inline-block;background:var(--unk)}
+.lamp.go{background:#2cc4c4;box-shadow:0 0 0 4px rgba(44,196,196,.25)}
+.lamp.away{background:var(--away);box-shadow:0 0 0 4px var(--awT)}
+.none{padding:22px 0 18px;color:#b7cbd2}
+.info{font-size:13px;color:var(--mut);margin-top:10px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec p{margin:0;color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card.ok{border-color:var(--go)}
+.hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.nm{font:700 25px/1.05 'Barlow Condensed',sans-serif}
+.ty{font-size:13px;color:var(--mut)}
+.st{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;max-width:48%;text-align:right;line-height:1.25}
+.st small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.isl{display:flex;flex-direction:column;gap:6px}
+.ag{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.ag b{font-size:13px;color:var(--ac);min-width:2.4em}
+.ib{font-size:14.5px;font-weight:600;padding:3px 9px;border-radius:7px;background:color-mix(in srgb,var(--ac) 16%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);white-space:nowrap}
+.ap{margin-right:4px}
+.ib.hit{background:var(--ac);color:#fff}
+.isl.dk .ib{background:color-mix(in srgb,var(--ac) 55%,#0b2a3a);border-color:var(--ac);color:#fff}
+.isl.dk .ib.hit{background:var(--ac)}
+.ac{display:inline-flex;align-items:center;font-size:13.5px;font-weight:600;color:var(--ac)}
+.ac::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:5px}
+.legend .ac{display:inline-block;margin:0 12px 4px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.meta{font-size:13px;color:var(--mut)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:var(--bg);padding:6px 10px}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.off{border-style:dashed;border-color:var(--unk);color:var(--mut);font-weight:500;font-size:13px}
+.btn svg{width:18px;height:18px;flex:none}
+.set{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.set>span{font-size:13px;color:var(--mut);width:100%}
+.chip{font:500 13.5px Inter,sans-serif;padding:7px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:38px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true].g{background:var(--go);border-color:var(--go);color:#fff}
+.chip[aria-pressed=true].a{background:var(--away);border-color:var(--away);color:#fff}
+.leave{display:flex;gap:6px}
+.leave input{flex:1;font:16px Inter,sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.foot{font-size:13px;color:var(--mut)}
+.vo{display:none}
+.osum{cursor:pointer;font-weight:700;color:var(--go);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;list-style:none}
+.osum::-webkit-details-marker{display:none}
+details[open] .osum{margin-bottom:14px}body.viewer .vo{display:block}body.viewer .mo{display:none}
+@media(max-width:760px){.top{grid-template-columns:1fr}.bx{padding:12px}.band{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}}
+</style>
+</head><body>
+
+
+<div class="band"><div class="wrap">
+ <div class="top">
+  <div class="hdr">
+   <h1>AVAILABLE BOATS<span class="tl" id="tl"><span class="td">TODAY</span> <span class="dt" id="dt"></span></span></h1>
+   <p class="lead" id="bsub">Boats near Malé Harbour</p>
+  </div>
+  <div class="pick">
+   <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search island or boat" aria-label="Search island or boat" autocomplete="off"></div>
+   <div class="sug" id="sug"></div>
+  </div>
+ </div>
+ <section class="board" aria-label="Available boats">
+  <div id="avail"></div>
+ </section>
+ <div class="legend" id="legend"></div>
+ <div class="info" id="info">Loading today's boats…</div>
+</div></div>
+
+<div class="band" style="padding-top:8px"><div class="wrap">
+ <details id="oth"><summary class="osum">Other boats (tap to show)</summary><div class="sec"><h2>Other boats</h2><p class="mo">Master: tap <b>Locate</b>, see where it is on FollowMe, then tap the harbour. It goes on the board above for everyone.</p><p class="vo">Boats are put on the board by the master after locating them on FollowMe.</p></div>
+ <div class="grid" id="grid"></div>
+ </details>
+ <p class="foot" style="margin-top:22px">Islands come from the Dispatch Register (11 Nov – 3 Dec 2026). A mark counts only for the day it was made. This page can't read FollowMe by itself, so the board is only as fresh as the last person who checked.</p>
+</div></div>
+
+<script>
+{
+const BOATS=[{"n":"Handheygiri (Office Dhoani)","u":"","p":"7909655","t":"STELCO dhoni","i":["Th. Vilufushi","Th. Buruni","Th. Thimarafushi","K. Gulhifalhu","Th. Guraidhoo","Th. Madifushi","Th. Dhiyamigili","Th. Gaadhiffushi","Th. Hirilandhoo","Th. Kandoodhoo","Th. Kinbidhoo","Th. Omadhoo","Th. Vandhoo","Th. Veymandoo"],"k":26,"l":"16.11.2026","q":0,"note":"STELCO's own dhoni"},{"n":"Laser","u":"https://m.followme.mv/public/4990","p":"9777268","t":"","i":["AA. Ukulhas","AA. Rasdhoo"],"k":22,"l":"02.12.2026","q":0},{"n":"DMMA Express","u":"https://m.followme.mv/public/18942","p":"7918690","t":"","i":["Dh. Meedhoo","F. Magoodhoo","F. Nilandhoo","Dh. Bandidhoo","Dh. Hulhudheli","M. Mulah","Dh. Rinbudhoo","M. Muli"],"k":21,"l":"01.12.2026","q":0},{"n":"Bonus 2","u":"https://m.followme.mv/public/18029","p":"7583346","t":"","i":["M. Naalaafushi","M. Veyvah","M. Mulah","M. Muli","M. Dhiggaru","M. Maduvvari"],"k":16,"l":"25.11.2026","q":0},{"n":"Asurumaa K7","u":"https://m.followme.mv/public/18090","p":"","t":"","i":["M. Kolhufushi","M. Dhiggaru","M. Veyvah","M. Maduvvari","M. Naalaafushi","M. Raiymandhoo","M. Mulah"],"k":14,"l":"28.11.2026","q":0},{"n":"Verona","u":"https://m.followme.mv/public/11461","p":"9115253","t":"","i":["ADh. Mahibadhoo","ADh. Omadhoo","ADh. Kunburudhoo","ADh. Hangnaameedhoo","ADh. Mandhoo"],"k":13,"l":"02.12.2026","q":0},{"n":"Kandu Roadhi","u":"https://m.followme.mv/public/17448","p":"7700053","t":"","i":["ADh. Dhidhdhoo","ADh. Fenfushi"],"k":11,"l":"25.11.2026","q":0},{"n":"Nafa N-10","u":"https://m.followme.mv/public/6794","p":"7777937","t":"","i":["Th. Buruni","Th. Hirilandhoo","Th. Veymandoo","Th. Vandhoo","Th. Kinbidhoo","Th. Thimarafushi","Th. Kandoodhoo"],"k":9,"l":"19.11.2026","q":0},{"n":"Sea Queen","u":"https://m.followme.mv/public/14910","p":"7870330","t":"","i":["F. Feeali","F. Bileiydhoo","F. Magoodhoo","F. Dharanboodhoo","F. Nilandhoo"],"k":9,"l":"30.11.2026","q":0},{"n":"Nasru-1","u":"https://m.followme.mv/public/18043","p":"","t":"","i":["AA. Thoddoo"],"k":8,"l":"29.11.2026","q":0},{"n":"Raasthaa","u":"https://m.followme.mv/public/17675","p":"7374456","t":"","i":["V. Thinadhoo","V. Felidhoo","V. Rakeedhoo"],"k":8,"l":"25.11.2026","q":0},{"n":"Aailaa","u":"https://m.followme.mv/public/19065","p":"9992450","t":"","i":["Dh. Kudahuvadhoo","Dh. Maaenboodhoo"],"k":5,"l":"24.11.2026","q":0},{"n":"Black Coral","u":"https://m.followme.mv/public/5912","p":"7445429","t":"","i":["ADh. Dhangethi","ADh. Dhigurah"],"k":5,"l":"02.12.2026","q":0},{"n":"Mas Roadhi","u":"https://m.followme.mv/public/11129","p":"9841395","t":"","i":["AA. Himandhoo","AA. Maalhos"],"k":5,"l":"02.12.2026","q":0},{"n":"Udhuhey Thari","u":"https://m.followme.mv/public/12901","p":"7931546","t":"","i":["AA. Thoddoo"],"k":5,"l":"03.12.2026","q":0},{"n":"HMHI Travels 07","u":"https://m.followme.mv/public/18477","p":"9980462","t":"","i":["ADh. Hangnaameedhoo","ADh. Kunburudhoo","ADh. Mandhoo","ADh. Omadhoo"],"k":4,"l":"02.12.2026","q":0},{"n":"Haisam","u":"https://m.followme.mv/public/18316","p":"9999850","t":"","i":["ADh. Mahibadhoo","ADh. Omadhoo","ADh. Hangnaameedhoo","ADh. Kunburudhoo"],"k":4,"l":"29.11.2026","q":0},{"n":"Ummeedhu N-13","u":"https://m.followme.mv/public/17821","p":"9757505","t":"","i":["Th. Hirilandhoo","Th. Kinbidhoo","Th. Veymandoo"],"k":4,"l":"29.11.2026","q":0},{"n":"Beach Cruiser","u":"https://m.followme.mv/public/14587","p":"7712396","t":"","i":["Dh. Kudahuvadhoo","Dh. Maaenboodhoo"],"k":3,"l":"02.12.2026","q":0},{"n":"Endheri","u":"","p":"","t":"","i":["Dh. Meedhoo","Dh. Rinbudhoo"],"k":3,"l":"02.12.2026","q":0,"note":"May be the same as Endheri Goma (not yet confirmed)"},{"n":"Green Line","u":"https://m.followme.mv/public/12013","p":"7241234","t":"","i":["AA. Himandhoo","AA. Maalhos","AA. Feridhoo"],"k":3,"l":"23.11.2026","q":0},{"n":"Kaamiyaabu 7","u":"https://m.followme.mv/public/6985","p":"9993282","t":"","i":["F. Magoodhoo","F. Dharanboodhoo","F. Nilandhoo"],"k":3,"l":"03.12.2026","q":0},{"n":"Vidhuvaru","u":"","p":"","t":"","i":["Th. Kandoodhoo","Th. Thimarafushi","Th. Vilufushi"],"k":3,"l":"28.11.2026","q":0},{"n":"Al Niumath","u":"","p":"","t":"","i":["V. Fulidhoo"],"k":2,"l":"25.11.2026","q":0},{"n":"BBC Supply","u":"https://m.followme.mv/public/18684","p":"7219080","t":"","i":["ADh. Dhangethi","ADh. Dhigurah"],"k":2,"l":"01.12.2026","q":0},{"n":"Bankaru Express","u":"https://m.followme.mv/public/15586","p":"7957262","t":"","i":["Dh. Kudahuvadhoo"],"k":2,"l":"30.11.2026","q":0},{"n":"Coral Cruiser","u":"","p":"","t":"Speed boat","i":["AA. Bodufolhudhoo","AA. Mathiveri"],"k":2,"l":"02.12.2026","q":0,"note":"May be Coral Searex (same islands) — not confirmed"},{"n":"Hivvaru 4","u":"https://m.followme.mv/public/11081","p":"","t":"","i":["AA. Mathiveri","AA. Feridhoo"],"k":2,"l":"25.11.2026","q":0},{"n":"Water 1","u":"","p":"7773896","t":"Water dhoni","i":["ADh. Dhidhdhoo"],"k":2,"l":"03.12.2026","q":0},{"n":"Azum 4","u":"https://m.followme.mv/public/18409","p":"","t":"","i":["AA. Feridhoo","AA. Mathiveri","AA. Bodufolhudhoo"],"k":1,"l":"01.12.2026","q":0},{"n":"Coral Searex","u":"https://m.followme.mv/public/18506","p":"7783518","t":"Speed launch","i":["AA. Rasdhoo","AA. Ukulhas","AA. Bodufolhudhoo","AA. Mathiveri","AA. Gangehi"],"k":1,"l":"30.11.2026","q":0},{"n":"Detour Jupiter","u":"https://m.followme.mv/public/18472","p":"7631546","t":"","i":["ADh. Hangnaameedhoo"],"k":1,"l":"29.11.2026","q":0},{"n":"Dream Speed 2","u":"https://m.followme.mv/public/8989","p":"9748978","t":"Speed launch","i":["V. Thinadhoo"],"k":1,"l":"18.11.2026","q":0},{"n":"Dream Speed 4","u":"https://m.followme.mv/public/18747","p":"9748978","t":"Speed launch","i":["V. Thinadhoo"],"k":1,"l":"02.12.2026","q":0},{"n":"Endheri Goma","u":"https://m.followme.mv/public/10757","p":"7798181","t":"Speed launch","i":["ADh. Dhigurah"],"k":1,"l":"02.12.2026","q":0},{"n":"Faseyha","u":"","p":"","t":"","i":["F. Nilandhoo"],"k":1,"l":"29.11.2026","q":0},{"n":"Golden Rose","u":"","p":"","t":"","i":["K. Guraidhoo"],"k":1,"l":"28.11.2026","q":0},{"n":"Ishqu Baaru","u":"https://m.followme.mv/public/14155","p":"7219100","t":"","i":["Th. Madifushi"],"k":1,"l":"19.11.2026","q":0},{"n":"Maal Express N-12","u":"https://m.followme.mv/public/19248","p":"9127823","t":"","i":["Th. Kandoodhoo","Th. Vandhoo","Th. Hirilandhoo","Th. Veymandoo","Th. Kinbidhoo","Th. Omadhoo"],"k":1,"l":"17.11.2026","q":0},{"n":"Magufahi","u":"https://m.followme.mv/public/17888","p":"9665771","t":"","i":["Th. Dhiyamigili"],"k":1,"l":"28.11.2026","q":0},{"n":"Nasru Speed-12","u":"https://m.followme.mv/public/18811","p":"9746171","t":"Speed launch","i":["AA. Thoddoo"],"k":1,"l":"19.11.2026","q":0},{"n":"Noofaru","u":"https://m.followme.mv/public/9700","p":"","t":"","i":["Th. Dhiyamigili"],"k":1,"l":"23.11.2026","q":1,"note":"FollowMe link is \"Noofaru Express\" (not yet confirmed as the same boat)"},{"n":"Senora Wake","u":"https://m.followme.mv/public/14208","p":"9970590","t":"Speed launch","i":["AA. Himandhoo"],"k":1,"l":"02.12.2026","q":0},{"n":"Thaaj Boat","u":"https://m.followme.mv/public/17894","p":"7705583","t":"","i":["Th. Madifushi","Th. Dhiyamigili","Th. Gaadhiffushi","Th. Thimarafushi","Th. Veymandoo"],"k":1,"l":"30.11.2026","q":0},{"n":"Violet Boat","u":"https://m.followme.mv/public/17381","p":"","t":"","i":["Dh. Kudahuvadhoo"],"k":1,"l":"29.11.2026","q":0},{"n":"Khazana","u":"","p":"7891514","t":"","i":["ADh. Dhidhdhoo"],"k":0,"l":"","q":0}].filter(b=>!/^(Handheygiri|Vidhuvaru)/.test(b.n));
+const ATC={'AA':'#eab308','ADh':'#f97316','Dh':'#16a34a','F':'#a0632b','K':'#5c6f7a','L':'#64748b','M':'#d6336c','Th':'#2563eb','V':'#0d9488'};
+const ATN={'AA':'Alifu Alifu','ADh':'Alifu Dhaalu','Dh':'Dhaalu','F':'Faafu','K':'Kaafu','L':'Laamu','M':'Meemu','Th':'Thaa','V':'Vaavu'};
+const atl=i=>i.split('.')[0];
+let DUPc=null;const DUP=s=>{if(!DUPc){DUPc={};isl.forEach(i=>{const k=short(i);DUPc[k]=(DUPc[k]||0)+1})}return DUPc[s]||0};
+const islRow=(li,hit)=>{const g={};li.forEach(i=>(g[atl(i)]=g[atl(i)]||[]).push(i));return Object.keys(g).map(a=>`<span class="ag" style="--ac:${ATC[a]||'#888'}">${g[a].map(i=>`<span class="ib${i===hit?' hit':''}"><span class="ap">${esc(atl(i))}.</span>${esc(short(i))}</span>`).join('')}</span>`).join('')};
+const chip=(i,hit)=>`<span class="ac${i===hit?' hit':''}" style="--ac:${ATC[atl(i)]||'#888'}">${esc(i)}</span>`;
+const PL={north:'Malé North Harbour',sw:'Malé SW Harbour',hulhumale:'Hulhumalé Harbour',thilafushi:'Thilafushi',male:'Malé',other:'Malé / Hulhumalé'};
+const GO=Object.keys(PL);
+const IC={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>',tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const dayOf=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const today=()=>dayOf(Date.now());
+const hm=ms=>new Date(ms).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+const short=i=>i.replace(/^[A-Za-z]+\.\s*/,'');
+let ST={},names={},db=null,user=null,me=null,master=false;
+const isl=[...new Set(BOATS.flatMap(b=>b.i))].sort((a,b)=>short(a).localeCompare(short(b)));
+
+try{$('#q').value=localStorage.getItem('bb-q')||''}catch(e){}
+
+function st(b){const s=ST[slug(b.n)];if(!s||!s.at||dayOf(s.at)!==today()||!s.s||s.s==='none')return {k:'none',s:null};return {k:GO.includes(s.s)?'go':'away',s}}
+function where(s){return s.s==='other'&&s.note?s.note:PL[s.s]||''}
+function who(s){const w=s.by&&names[s.by];return 'marked '+hm(s.at)+(w?' by '+w:'')}
+const CODE={"N1": "Th. Buruni", "N2": "Th. Vilufushi", "N3": "Th. Madifushi", "N4": "Th. Dhiyamigili", "N5": "Th. Guraidhoo", "N6": "Th. Kandoodhoo", "N7": "Th. Vandhoo", "N8": "Th. Hirilandhoo", "N9": "Th. Gaadhiffushi", "N10": "Th. Thimarafushi", "N11": "Th. Veymandoo", "N12": "Th. Kinbidhoo", "N13": "Th. Omadhoo", "L1": "F. Feeali", "L3": "F. Bileiydhoo", "L4": "F. Magoodhoo", "L5": "F. Dharanboodhoo", "L6": "F. Nilandhoo", "K4": "M. Mulah", "K7": "M. Kolhufushi"};
+const codeOf=q=>CODE[q.replace(/[\s.\-]/g,'').toUpperCase()];
+function match(q){
+ const cd=codeOf(q);if(cd)q=cd.toLowerCase();
+ const ex=isl.find(i=>i.toLowerCase()===q||short(i).toLowerCase()===q);
+ const f=b=>!q||(ex?b.i.includes(ex):(b.n.toLowerCase().includes(q)||b.i.some(i=>i.toLowerCase().includes(q))));
+ return {ex,f};
+}
+function render(){
+ const q=$('#q').value.trim().toLowerCase();
+ try{localStorage.setItem('bb-q',$('#q').value)}catch(e){}
+ const {ex,f}=match(q);const ex0=ex;
+ const av=BOATS.filter(b=>st(b).k==='go'&&f(b));
+ const HO={north:0,sw:1,other:1,hulhumale:2,thilafushi:3,male:0};
+ av.sort((a,c)=>(HO[st(a).s.s]??9)-(HO[st(c).s.s]??9)||a.n.localeCompare(c.n));
+ $('#bsub').innerHTML=`<span class="cnt">${av.length}</span> Boat${av.length===1?'':'s'} near Malé Harbour`;
+ {const d=new Date(),wd=d.toLocaleDateString('en-GB',{weekday:'long'}),el=$('#dt'),row=$('#tl');el.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', '+wd;if(row.scrollWidth>row.clientWidth+1)el.textContent=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()+', '+wd;}
+ const box=(b,go,ex2)=>{const ex=ex2===undefined?ex0:ex2;const {k,s}=st(b);return `<div class="bx${go?'':' off'}">
+  <div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div>
+  <div class="rw">${go?`<span class="lamp ${Date.now()-s.at>3*3600e3?'unk':'go'}"></span>${esc(where(s))}${s.s!=='other'&&s.note?' · '+esc(s.note):''}<small class="seen">(Last seen ${esc(hm(s.at))})</small>`:`<span class="lamp unk"></span>${k==='away'&&s.note?'Last seen '+esc(s.note):'Location not checked today'}`}</div>
+  <div class="ft"><div class="isl dk">${islRow(b.i,ex)}</div>${b.u?`<a class="loc" href="${esc(b.u)}" target="_blank" rel="noopener">${IC.pin}FollowMe</a>`:''}</div>
+ </div>`};
+ if(q.includes(',')){
+  const terms=[...new Set(q.split(',').map(s=>s.trim()).filter(Boolean))],tot=new Set();let html='';
+  terms.forEach(t=>{const m=match(t);const a=BOATS.filter(b=>st(b).k==='go'&&m.f(b)).sort((x,y)=>(HO[st(x).s.s]??9)-(HO[st(y).s.s]??9)||x.n.localeCompare(y.n));a.forEach(b=>tot.add(b.n));
+   const lab=m.ex||t;html+=`<div class="gh" style="--ac:${ATC[atl(m.ex||'')]||'#2cc4c4'}">${esc(lab)}<span>${a.length?a.length+' boat'+(a.length>1?'s':'')+' in Malé':'no boat in Malé yet'}</span></div>`+a.map(b=>box(b,1,m.ex||null)).join('')});
+  $('#avail').innerHTML=html;
+  $('#bsub').innerHTML=`<span class="cnt">${tot.size}</span> Boat${tot.size===1?'':'s'} near Malé Harbour`;
+  $('#legend').innerHTML=Object.keys(ATN).filter(a=>isl.some(i=>atl(i)===a)).map(a=>`<span class="ac" style="--ac:${ATC[a]}">${a}. ${ATN[a]}</span>`).join('');
+  $('#oth').hidden=true;return;
+ }
+ const rest=q?BOATS.filter(b=>f(b)&&st(b).k!=='go').sort((a,c)=>(ex?a.i.indexOf(ex)-c.i.indexOf(ex):0)||c.k-a.k||a.n.localeCompare(c.n)):[];
+ $('#avail').innerHTML=(av.length?av.map(b=>box(b,1)).join(''):`<div class="none">No boat in Malé today${ex?' for '+esc(ex):''} yet.</div>`)
+  +(rest.length?`<div class="sub">Other boats${ex?' to '+esc(short(ex)):''}</div>`+rest.map(b=>box(b,0)).join(''):'');
+ $('#legend').innerHTML=Object.keys(ATN).filter(a=>isl.some(i=>atl(i)===a)).map(a=>`<span class="ac" style="--ac:${ATC[a]}">${a}. ${ATN[a]}</span>`).join('');
+ const rank=b=>({go:1,none:0,away:2})[st(b).k];
+ const list=BOATS.filter(b=>f(b)&&(master||st(b).k!=='go')).sort((a,c)=>rank(a)-rank(c)||(ex?a.i.indexOf(ex)-c.i.indexOf(ex):0)||c.k-a.k||a.n.localeCompare(c.n));
+ $('#oth').hidden=!!q;
+ $('#grid').innerHTML=list.map(b=>card(b,ex)).join('')||'<p class="meta">No boats match.</p>';
+}
+function card(b,hit){
+ const {k,s}=st(b),id=slug(b.n),cur=s?s.s:'';
+ const lab=k==='go'?where(s):k==='away'?(s.note?'Away · '+s.note:'Away'):'Not checked today';
+ const ch=(v,l,c)=>`<button class="chip ${c}" data-b="${id}" data-s="${v}" aria-pressed="${cur===v}">${l}</button>`;
+ return `<article class="card ${k==='go'?'ok':''}">
+ <div class="hd"><div><div class="nm">${esc(b.n)}</div><div class="ty">${esc(b.t||'Boat')} · ${b.k} trip${b.k===1?'':'s'}${b.l?' · last '+esc(b.l):''}</div></div>
+ <div class="st"><span class="lamp ${k==='none'?'unk':k}"></span><div>${esc(lab)}${s?`<small>${esc(who(s))}</small>`:''}</div></div></div>
+ <div class="isl">${islRow(b.i,hit)}</div>
+ ${b.note||b.q?`<div class="meta">${esc(b.note||'FollowMe link not yet confirmed')}</div>`:''}
+ <div class="acts">${b.u?`<a class="btn pri" href="${esc(b.u)}" target="_blank" rel="noopener">${IC.pin}Locate</a>`:'<span class="btn off">No FollowMe link yet</span>'}${b.p?`<a class="btn" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:'<span class="btn off">No number yet</span>'}</div>
+ ${master?`<div class="set"><span>Where is it now?</span>${ch('north','Malé North Harbour','g')}${ch('sw','Malé SW Harbour','g')}${ch('hulhumale','Hulhumalé','g')}${ch('thilafushi','Thilafushi','g')}${ch('away','Away','a')}</div>
+ <form class="leave" data-b="${id}"><input id="n-${id}" placeholder="Note or other place, e.g. leaves 4 pm" value="${esc(s&&s.note||'')}"><button class="chip">Save</button></form>`:''}
+ </article>`;
+}
+async function mark(id,s,note){
+ const cur=ST[id]||{};const fresh=cur.at&&dayOf(cur.at)===today();
+ let body={s:s??(fresh&&cur.s&&cur.s!=='none'?cur.s:'other'),note:note??(fresh?cur.note||'':''),at:Date.now(),by:me||''};
+ if(s&&fresh&&cur.s===s&&note==null)body={s:'none',note:'',at:Date.now(),by:me||''};
+ if(body.s==='other'&&!body.note)body.s='none';
+ ST[id]=body;render();
+ if(!db){$('#info').textContent='Marks are only on this screen in this view — they are not shared.';return}
+ try{await db.collection('status').doc(id).set(body)}catch(e){$('#info').textContent='Could not save that mark ('+(e&&e.code||'error')+'). Others may not see it.'}
+}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-s]');if(c)mark(c.dataset.b,c.dataset.s,null)});
+document.addEventListener('submit',e=>{const f=e.target.closest('form.leave');if(!f)return;e.preventDefault();const id=f.dataset.b;mark(id,null,$('#n-'+id).value.trim().slice(0,120))});
+function sugg(){const v=$('#q').value,last=v.split(',').pop().trim().toLowerCase();
+ if(!last){$('#sug').innerHTML='';return}
+ const done=v.split(',').slice(0,-1).map(s=>s.trim().toLowerCase());
+ const cd=codeOf(last);const opts=[...(cd?[cd]:[]),...isl.filter(i=>short(i).toLowerCase().startsWith(last)||i.toLowerCase().startsWith(last)),...isl.filter(i=>!short(i).toLowerCase().startsWith(last)&&short(i).toLowerCase().includes(last)),...BOATS.map(b=>b.n).filter(n=>n.toLowerCase().includes(last))].filter((x,k,a)=>a.indexOf(x)===k&&!done.includes(short(x).toLowerCase())).slice(0,8);
+ $('#sug').innerHTML=opts.map(o=>`<button type="button" class="sg" data-v="${esc(isl.includes(o)?short(o):o)}" style="--ac:${ATC[atl(o)]||'#2cc4c4'}">${esc(o)}</button>`).join('')}
+$('#q').addEventListener('input',()=>{sugg();render()});
+$('#sug').addEventListener('click',e=>{const b=e.target.closest('.sg');if(!b)return;const parts=$('#q').value.split(',');parts[parts.length-1]=' '+b.dataset.v;$('#q').value=parts.map(s=>s.trim()).filter(Boolean).join(', ')+', ';$('#sug').innerHTML='';render();$('#q').focus()});
+render();
+
+(async()=>{
+ try{const r=await fetch('boats-status.json?'+Date.now(),{cache:'no-store'});ST=await r.json();$('#info').textContent='';render()}
+ catch(e){$('#info').textContent='Could not load today\'s boat list. Pull down to refresh.'}
+})();
+}
+</script>
+
+</body></html>
