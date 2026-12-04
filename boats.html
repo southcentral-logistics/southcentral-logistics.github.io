@@ -171,6 +171,9 @@ const CODEOF=i=>{for(const k in CODE)if(CODE[k]===i)return k.replace(/^([A-Z])(\
 const codeOf=q=>CODE[q.replace(/[\s.\-]/g,'').toUpperCase()];
 function match(q){
  const cd=codeOf(q);if(cd)q=cd.toLowerCase();
+ const AT={'meemu':'M','mimu':'M','m.':'M','thaa':'Th','tha':'Th','th.':'Th','faafu':'F','f.':'F','dhaalu':'Dh','dh.':'Dh','vaavu':'V','v.':'V','alifu alifu':'AA','alif alif':'AA','aa.':'AA','north ari':'AA','alifu dhaalu':'ADh','alif dhaal':'ADh','alif dhaalu':'ADh','adh.':'ADh','south ari':'ADh','kaafu':'K','k.':'K'};
+ const A=AT[q.trim()];
+ if(A)return {ex:undefined,f:b=>b.i.some(i=>atl(i)===A),atoll:A};
  const ex=isl.find(i=>i.toLowerCase()===q||short(i).toLowerCase()===q);
  const f=b=>!q||(ex?b.i.includes(ex):(b.n.toLowerCase().includes(q)||b.i.some(i=>i.toLowerCase().includes(q))));
  return {ex,f};
@@ -235,8 +238,8 @@ document.addEventListener('submit',e=>{const f=e.target.closest('form.leave');if
 function sugg(){const v=$('#q').value,last=v.split(',').pop().trim().toLowerCase();
  if(!last){$('#sug').innerHTML='';return}
  const done=v.split(',').slice(0,-1).map(s=>s.trim().toLowerCase());
- const cd=codeOf(last);const opts=[...(cd?[cd]:[]),...isl.filter(i=>short(i).toLowerCase().startsWith(last)||i.toLowerCase().startsWith(last)),...isl.filter(i=>!short(i).toLowerCase().startsWith(last)&&short(i).toLowerCase().includes(last)),...BOATS.map(b=>b.n).filter(n=>n.toLowerCase().includes(last))].filter((x,k,a)=>a.indexOf(x)===k&&!done.includes(short(x).toLowerCase())).slice(0,8);
- $('#sug').innerHTML=opts.map(o=>`<button type="button" class="sg" data-v="${esc(isl.includes(o)?short(o):o)}" style="--ac:${ATC[atl(o)]||'#2cc4c4'}">${esc(o)}</button>`).join('')}
+ const cd=codeOf(last);const atn=Object.values(ATN).filter(n=>n.toLowerCase().startsWith(last)).map(n=>n);const opts=[...atn,...(cd?[cd]:[]),...isl.filter(i=>short(i).toLowerCase().startsWith(last)||i.toLowerCase().startsWith(last)),...isl.filter(i=>!short(i).toLowerCase().startsWith(last)&&short(i).toLowerCase().includes(last)),...BOATS.map(b=>b.n).filter(n=>n.toLowerCase().includes(last))].filter((x,k,a)=>a.indexOf(x)===k&&!done.includes(short(x).toLowerCase())).slice(0,8);
+ $('#sug').innerHTML=opts.map(o=>`<button type="button" class="sg" data-v="${esc(isl.includes(o)?short(o):o)}" style="--ac:${ATC[atl(o)]||ATC[Object.keys(ATN).find(k=>ATN[k]===o)]||'#2cc4c4'}">${esc(o)}</button>`).join('')}
 $('#q').addEventListener('input',()=>{sugg();render()});
 $('#sug').addEventListener('click',e=>{const b=e.target.closest('.sg');if(!b)return;const parts=$('#q').value.split(',');parts[parts.length-1]=' '+b.dataset.v;$('#q').value=parts.map(s=>s.trim()).filter(Boolean).join(', ')+', ';$('#sug').innerHTML='';render();$('#q').focus()});
 render();
