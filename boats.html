@@ -124,7 +124,7 @@ details[open] .osum{margin-bottom:14px}body.viewer .vo{display:block}body.viewer
  </div>
   <div class="hdr">
    <h1>AVAILABLE BOATS<span class="tl" id="tl"><span class="td">TODAY</span> <span class="dt" id="dt"></span></span></h1>
-   <p class="lead" id="bsub">Boats in Malé Harbour</p>
+   <p class="lead" id="bsub">Boats in Malé</p>
   </div>
   <div class="pick">
    <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search island or boat" aria-label="Search island or boat" autocomplete="off"></div>
@@ -190,7 +190,7 @@ function render(){
  const av=BOATS.filter(b=>st(b).k==='go'&&f(b));
  const HO={north:0,sw:1,other:1,hulhumale:2,thilafushi:3,male:0};
  av.sort((a,c)=>(HO[st(a).s.s]??9)-(HO[st(c).s.s]??9)||a.n.localeCompare(c.n));
- $('#bsub').innerHTML=`<span class="cnt">${av.length}</span> boat${av.length===1?'':'s'} in Malé Harbour`;
+ $('#bsub').innerHTML=`<span class="cnt">${av.length}</span> boat${av.length===1?'':'s'} in Malé`;
  {const d=new Date(),wd=d.toLocaleDateString('en-GB',{weekday:'long'}),el=$('#dt'),row=$('#tl');el.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', '+wd;if(row.scrollWidth>row.clientWidth+1)el.textContent=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()+', '+wd;}
  const box=(b,go,ex2)=>{const ex=ex2===undefined?ex0:ex2;const {k,s}=st(b);return `<div class="bx${go?'':' off'}">
   <div class="tp"><div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div>${b.u?`<a class="loc" href="${esc(b.u)}" target="_blank" rel="noopener">${IC.pin}FollowMe</a>`:''}</div>
@@ -202,7 +202,7 @@ function render(){
   terms.forEach(t=>{const m=match(t);const a=BOATS.filter(b=>st(b).k==='go'&&m.f(b)).sort((x,y)=>(HO[st(x).s.s]??9)-(HO[st(y).s.s]??9)||x.n.localeCompare(y.n));a.forEach(b=>tot.add(b.n));
    const lab=m.ex||t;html+=`<div class="gh" style="--ac:${ATC[atl(m.ex||'')]||'#2cc4c4'}">${esc(lab)}<span>${a.length?a.length+' boat'+(a.length>1?'s':'')+' in Malé':'no boat in Malé yet'}</span></div>`+a.map(b=>box(b,1,m.ex||null)).join('')});
   $('#avail').innerHTML=html;
-  $('#bsub').innerHTML=`<span class="cnt">${tot.size}</span> boat${tot.size===1?'':'s'} in Malé Harbour`;
+  $('#bsub').innerHTML=`<span class="cnt">${tot.size}</span> boat${tot.size===1?'':'s'} in Malé`;
   $('#legend').innerHTML=Object.keys(ATN).filter(a=>isl.some(i=>atl(i)===a)).map(a=>`<span class="ac" style="--ac:${ATC[a]}">${a}. ${ATN[a]}</span>`).join('');
   $('#oth').hidden=true;return;
  }
