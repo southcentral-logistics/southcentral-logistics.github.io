@@ -221,7 +221,7 @@ function maybeHTML(ex){const M=ST['_maybe'];if(!M||!Array.isArray(M.boats))retur
  return `<div class="sub">Other boats in Malé · may be used (call to confirm)${when?' · '+esc(when):''}</div>`+L.map(b=>`<div class="bx mb"><div class="tp"><div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div></div><div class="rw"><span class="lamp unk"></span>${esc(b.where||'')}</div><div class="isl dk">${islRow([b.isl],ex)}</div></div>`).join('')}
 function card(b,hit){
  const {k,s}=st(b),id=slug(b.n),cur=s?s.s:'';
- const lab=k==='go'?where(s):k==='away'?(s.note?'Away · '+s.note:'Away'):'Not checked today';
+ const lab=k==='go'?where(s):k==='away'?(s.note?'Away · '+s.note:'Away'):'Position not identified';
  const ch=(v,l,c)=>`<button class="chip ${c}" data-b="${id}" data-s="${v}" aria-pressed="${cur===v}">${l}</button>`;
  return `<article class="card ${k==='go'?'ok':''}">
  <div class="hd"><div><div class="nm">${esc(b.n)}</div><div class="ty">${esc(b.t||'Boat')} · ${b.k} trip${b.k===1?'':'s'}${b.l?' · last '+esc(b.l):''}</div></div>
