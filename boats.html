@@ -55,6 +55,7 @@ h2{font:700 28px/1.1 'Barlow Condensed',sans-serif;margin:0}
 .ft{display:flex;align-items:flex-end;gap:8px}
 .ft .isl{flex:1;min-width:0}
 .loc{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;background:#2cc4c4;color:#04232a;font:600 13px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.bx.mb{background:#1e3a4c;border:1.5px dashed #5b8aa6}
 .bx.off{background:#3a4148;opacity:.55;filter:grayscale(1);border-color:transparent}
 .bx.off .num,.bx.off .loc{filter:none}
 .bx.off .rb{color:#dfe8ec}
@@ -207,13 +208,17 @@ function render(){
  }
  const rest=q?BOATS.filter(b=>f(b)&&st(b).k!=='go').sort((a,c)=>(ex?a.i.indexOf(ex)-c.i.indexOf(ex):0)||c.k-a.k||a.n.localeCompare(c.n)):[];
  $('#avail').innerHTML=(av.length?av.map(b=>box(b,1)).join(''):`<div class="none">No boat in Malé today${ex?' for '+esc(ex):''} yet.</div>`)
-  +(rest.length?`<div class="sub">Other boats${ex?' to '+esc(short(ex)):''}</div>`+rest.map(b=>box(b,0)).join(''):'');
+  +(rest.length?`<div class="sub">Other boats${ex?' to '+esc(short(ex)):''}</div>`+rest.map(b=>box(b,0)).join(''):'')+maybeHTML(ex);
  $('#legend').innerHTML=Object.keys(ATN).filter(a=>isl.some(i=>atl(i)===a)).map(a=>`<span class="ac" style="--ac:${ATC[a]}">${a}. ${ATN[a]}</span>`).join('');
  const rank=b=>({go:1,none:0,away:2})[st(b).k];
  const list=BOATS.filter(b=>f(b)&&(master||st(b).k!=='go')).sort((a,c)=>rank(a)-rank(c)||(ex?a.i.indexOf(ex)-c.i.indexOf(ex):0)||c.k-a.k||a.n.localeCompare(c.n));
  $('#oth').hidden=!!q;
  $('#grid').innerHTML=list.map(b=>card(b,ex)).join('')||'<p class="meta">No boats match.</p>';
 }
+
+function maybeHTML(ex){const M=ST['_maybe'];if(!M||!Array.isArray(M.boats))return '';let L=M.boats;if(ex)L=L.filter(b=>b.isl===ex);else if($('#q').value.trim())return '';if(!L.length)return '';
+ const when=M.at?(dayOf(M.at)===today()?hm(M.at):new Date(M.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+hm(M.at)):'';
+ return `<div class="sub">Other boats in Malé · may be used (call to confirm)${when?' · '+esc(when):''}</div>`+L.map(b=>`<div class="bx mb"><div class="tp"><div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div></div><div class="rw"><span class="lamp unk"></span>${esc(b.where||'')}</div><div class="isl dk">${islRow([b.isl],ex)}</div></div>`).join('')}
 function card(b,hit){
  const {k,s}=st(b),id=slug(b.n),cur=s?s.s:'';
  const lab=k==='go'?where(s):k==='away'?(s.note?'Away · '+s.note:'Away'):'Not checked today';
