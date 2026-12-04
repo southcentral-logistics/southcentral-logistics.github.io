@@ -178,7 +178,7 @@ header p{display:none}
 .wrap{gap:10px;padding-block:10px 40px}
 .bar{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-block:6px}
 .bar>*{grid-column:1/-1}.bar>#fd,.bar>#fa{grid-column:auto}
-#q{padding:9px 12px}
+#q{padding:10px 12px 10px 40px;border:2px solid var(--accent);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%230b5f8a' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center/20px 20px;box-shadow:0 0 0 3px var(--accent-soft)}
 .daysel{padding:7px 8px;font-size:14px}
 .mode button{padding:7px 6px}
 .filters select{padding:7px}
@@ -187,7 +187,7 @@ header p{display:none}
 <div class="wrap">
 <header><h1>South Central Logistics</h1><p>Logistic Unit · South Regional Department · Items sent from Malé by boat</p><a class="boatlink" href="boats.html">⛴ Available Boats Today <span aria-hidden="true">›</span></a></header>
 <div class="bar">
-<input id="q" type="search" placeholder="Search item, island, boat, LPO, GSR…" autocomplete="off">
+<input id="q" type="search" placeholder="Search item, island, boat, LPO…" autocomplete="off">
 <div class="mode" id="fm"><button data-m="" aria-pressed="true">All items</button><button data-m="h" aria-pressed="false">Heavy Load <small id="hn"></small></button></div>
 <div id="hvtop" hidden=""><div class="hseg" id="hseg"><button data-v="p" aria-pressed="true">Pending <em id="htp"></em></button><button data-v="h" aria-pressed="false">On hold <em id="hth"></em></button><button data-v="s" aria-pressed="false">Sent <em id="hts"></em></button><button data-v="c" aria-pressed="false">Contacts</button></div><div class="hg"><i id="hgi"></i></div><select id="hisl" class="daysel" aria-label="Island"></select><div class="hrow"><select id="hsup" class="daysel" aria-label="Supplier"></select><div class="hgrp" id="hgrp"><button data-g="s" aria-pressed="true">Supplier</button><button data-g="b" aria-pressed="false">Boat</button></div></div><a class="happ" id="happ" target="_blank" rel="noopener" hidden></a></div><select id="fd" aria-label="Date" class="daysel"></select>
 <select id="fa" class="daysel" aria-label="Atoll"></select>
