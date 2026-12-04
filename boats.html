@@ -202,7 +202,7 @@ function render(){
   terms.forEach(t=>{const m=match(t);const a=BOATS.filter(b=>st(b).k==='go'&&m.f(b)).sort((x,y)=>(HO[st(x).s.s]??9)-(HO[st(y).s.s]??9)||x.n.localeCompare(y.n));a.forEach(b=>tot.add(b.n));
    const lab=m.ex||t;html+=`<div class="gh" style="--ac:${ATC[atl(m.ex||'')]||'#2cc4c4'}">${esc(lab)}<span>${a.length?a.length+' boat'+(a.length>1?'s':'')+' in Malé':'no boat in Malé yet'}</span></div>`+a.map(b=>box(b,1,m.ex||null)).join('')});
   $('#avail').innerHTML=html;
-  $('#bsub').innerHTML=`<span class="cnt">${tot.size}</span> Boat${tot.size===1?'':'s'} near Malé Harbour`;
+  $('#bsub').innerHTML=`<span class="cnt">${tot.size}</span> boat${tot.size===1?'':'s'} in Malé Harbour`;
   $('#legend').innerHTML=Object.keys(ATN).filter(a=>isl.some(i=>atl(i)===a)).map(a=>`<span class="ac" style="--ac:${ATC[a]}">${a}. ${ATN[a]}</span>`).join('');
   $('#oth').hidden=true;return;
  }
