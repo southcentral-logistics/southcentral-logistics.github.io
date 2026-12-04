@@ -124,7 +124,7 @@ details[open] .osum{margin-bottom:14px}body.viewer .vo{display:block}body.viewer
  </div>
   <div class="hdr">
    <h1>AVAILABLE BOATS<span class="tl" id="tl"><span class="td">TODAY</span> <span class="dt" id="dt"></span></span></h1>
-   <p class="lead" id="bsub">Boats near Malé Harbour</p>
+   <p class="lead" id="bsub">Boats in Malé Harbour</p>
   </div>
   <div class="pick">
    <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search island or boat" aria-label="Search island or boat" autocomplete="off"></div>
@@ -190,7 +190,7 @@ function render(){
  const av=BOATS.filter(b=>st(b).k==='go'&&f(b));
  const HO={north:0,sw:1,other:1,hulhumale:2,thilafushi:3,male:0};
  av.sort((a,c)=>(HO[st(a).s.s]??9)-(HO[st(c).s.s]??9)||a.n.localeCompare(c.n));
- $('#bsub').innerHTML=`<span class="cnt">${av.length}</span> Boat${av.length===1?'':'s'} near Malé Harbour`;
+ $('#bsub').innerHTML=`<span class="cnt">${av.length}</span> boat${av.length===1?'':'s'} in Malé Harbour`;
  {const d=new Date(),wd=d.toLocaleDateString('en-GB',{weekday:'long'}),el=$('#dt'),row=$('#tl');el.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', '+wd;if(row.scrollWidth>row.clientWidth+1)el.textContent=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()+', '+wd;}
  const box=(b,go,ex2)=>{const ex=ex2===undefined?ex0:ex2;const {k,s}=st(b);return `<div class="bx${go?'':' off'}">
   <div class="tp"><div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div>${b.u?`<a class="loc" href="${esc(b.u)}" target="_blank" rel="noopener">${IC.pin}FollowMe</a>`:''}</div>
