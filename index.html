@@ -183,6 +183,8 @@ header p{display:none}
 .mode button{padding:7px 6px}
 .filters select{padding:7px}
 #stats{display:none!important}
+.po{border-top:1px solid var(--line)}.poh{display:flex;align-items:center;gap:8px;padding:8px 12px 0}.poh .ref{font-weight:600;color:var(--fg)}
+#count:empty{display:none}
 </style>
 <div class="wrap">
 <header><h1>South Central Logistics</h1><p>Logistic Unit · South Regional Department · Items sent from Malé by boat</p><a class="boatlink" href="boats.html">⛴ Available Boats Today <span aria-hidden="true">›</span></a></header>
@@ -260,7 +262,7 @@ function drawTabs(){
  const list=ATOLLS.filter(([a])=>a!=='Other'||inDay.some(r=>atollOf(r.island)==='Other'));
  $('fa').innerHTML=`<option value="">Atolls</option>`+list.map(([a,n])=>`<option value="${a}"${state.atoll===a?' selected':''}>${a==='Other'?'Other (K. / South Central)':a+' '+n+' Atoll'} (${sum(a)} items)</option>`).join('');$('fa').value=state.atoll;
 }
-$('fd').innerHTML=`<option value="">Dates</option>`+dates.map(d=>`<option value="${d}">${d} · ${dayName(d)} · ${dayTotal(d)} items</option>`).join('');
+$('fd').innerHTML=`<option value="">Dates</option>`+dates.map(d=>`<option value="${d}">${d} · ${dayName(d)}</option>`).join('');
 $('fd').addEventListener('change',e=>{state.day=e.target.value;state.limit=30;render()});
 $('fa').addEventListener('change',e=>{state.atoll=e.target.value;state.limit=30;render()});
 $('q').addEventListener('input',e=>{state.q=e.target.value.trim();state.limit=30;render();const c=$('count'),y=c.getBoundingClientRect().top+window.scrollY-document.querySelector('.bar').offsetHeight-8;if(window.scrollY>y||c.getBoundingClientRect().top>window.innerHeight*0.6)window.scrollTo({top:Math.max(0,y)})});
@@ -291,12 +293,14 @@ function render(){
  const items=res.reduce((s,n)=>s+n.shown.reduce((a,i)=>a+i.qty,0),0);
  const st=[[items,'Items'],[res.length,'Notes'],[new Set(res.map(n=>n.island)).size,'Islands'],[new Set(res.map(n=>n.boat)).size,'Boats']];
  $('stats').innerHTML=st.map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
- $('count').textContent=state.mode||state.q||state.day||state.atoll||state.isl||state.boat?`${res.length} note${res.length==1?'':'s'} found`:`All notes, newest first`;
+ $('count').textContent=state.q?`${res.length} note${res.length==1?'':'s'} found`:'';
  const q=state.q;
- $('list').innerHTML=res.length?res.slice(0,state.limit).map(n=>{const c=CONTACTS[n.boat];return `<article class="note"><div class="nh"><span class="isl">${hl(n.island,q)}</span>${CODES[n.island]?`<span class="code">${CODES[n.island]}</span>`:''}<span class="ref">${hl(n.ref,q)}</span><button class="cpy" data-cpt="${encodeURIComponent((/^(LPO|PTSHI|GSR|DN|FATS)/.test(n.ref)?'PO: ':'Ref: ')+n.ref+'\nItems:\n'+n.items.map(i=>i.qty+' '+i.item).join('\n')+'\n\nBoat: '+n.boat+(CONTACTS[n.boat]?'\nContact: '+CONTACTS[n.boat]:''))}" title="Copy PO, items and boat">📋 Copy</button><span class="date">${n.date} · ${dayName(n.date)}</span></div>
- <div class="meta"><span>Boat <strong>${hl(n.boat,q)}</strong>${c?` · <a class="tel" href="tel:${c}">${c}</a>`:''}</span><span>Sent by <strong>${hl(n.staff,q)}</strong></span></div>
- <ul class="items">${n.shown.map(i=>`<li><span class="t">${hl(i.item,q)}</span><span class="q">× ${i.qty}</span></li>`).join('')}</ul>${(p=>p?`<button class="ph" data-src="${p[0]}" aria-label="Open photo"><img src="${p[0]}" alt="${esc(p[1])}" loading="lazy"><span>📷 Photo · ${esc(p[1])}</span></button>`:'')((PHOTOS[n.date+'|'+n.island+'|'+n.ref]||PHOTOS[n.date+'|'+n.ref]))}</article>`}).join(''):`<div class="empty">Nothing found. Try another word, like an island name, boat or LPO number.</div>`;
- $('more').hidden=res.length<=state.limit;
+ const trips=[],tm={};res.forEach(n=>{const k=n.date+'|'+n.island+'|'+n.boat;if(!tm[k]){tm[k]={date:n.date,island:n.island,boat:n.boat,staff:new Set(),notes:[]};trips.push(tm[k])}tm[k].notes.push(n);tm[k].staff.add(n.staff)});
+ const poCopy=(n,boat)=>encodeURIComponent((/^(LPO|PTSHI|GSR|DN|FATS)/.test(n.ref)?'PO: ':'Ref: ')+n.ref+'\nItems:\n'+n.items.map(i=>i.qty+' '+i.item).join('\n')+'\n\nBoat: '+boat+(CONTACTS[boat]?'\nContact: '+CONTACTS[boat]:''));
+ $('list').innerHTML=trips.length?trips.slice(0,state.limit).map(t=>{const c=CONTACTS[t.boat];return `<article class="note"><div class="nh"><span class="isl">${hl(t.island,q)}</span>${CODES[t.island]?`<span class="code">${CODES[t.island]}</span>`:''}<span class="date">${t.date} · ${dayName(t.date)}</span></div>
+ <div class="meta"><span>Boat <strong>${hl(t.boat,q)}</strong>${c?` · <a class="tel" href="tel:${c}">${c}</a>`:''}</span><span>Sent by <strong>${hl([...t.staff].join(', '),q)}</strong></span></div>
+ ${t.notes.map(n=>`<div class="po"><div class="poh"><span class="ref">${hl(n.ref,q)}</span><button class="cpy" data-cpt="${poCopy(n,t.boat)}" title="Copy PO, items and boat">📋 Copy</button></div><ul class="items">${n.shown.map(i=>`<li><span class="t">${hl(i.item,q)}</span><span class="q">× ${i.qty}</span></li>`).join('')}</ul>${(p=>p?`<button class="ph" data-src="${p[0]}" aria-label="Open photo"><img src="${p[0]}" alt="${esc(p[1])}" loading="lazy"><span>📷 Photo · ${esc(p[1])}</span></button>`:'')((PHOTOS[n.date+'|'+n.island+'|'+n.ref]||PHOTOS[n.date+'|'+n.ref]))}</div>`).join('')}</article>`}).join(''):`<div class="empty">Nothing found. Try another word, like an island name, boat or LPO number.</div>`;
+ $('more').hidden=trips.length<=state.limit;
 }
 const hSent=h=>!!(h.sent||HLD.ST.marks[h.l]);
 const hHold=h=>!hSent(h)&&!!(HLD.ST.hold||{})[h.l];
