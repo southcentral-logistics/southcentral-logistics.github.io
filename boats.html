@@ -82,6 +82,7 @@ h2{font:700 28px/1.1 'Barlow Condensed',sans-serif;margin:0}
 .ag b{font-size:13px;color:var(--ac);min-width:2.4em}
 .ib{font-size:14.5px;font-weight:600;padding:3px 9px;border-radius:7px;background:color-mix(in srgb,var(--ac) 16%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);white-space:nowrap}
 .ap{margin-right:4px}
+.cd{font-weight:500;opacity:.85}
 .ib.hit{background:var(--ac);color:#fff}
 .isl.dk .ib{background:color-mix(in srgb,var(--ac) 55%,#0b2a3a);border-color:var(--ac);color:#fff}
 .isl.dk .ib.hit{background:var(--ac)}
@@ -145,7 +146,7 @@ const ATC={'AA':'#eab308','ADh':'#f97316','Dh':'#16a34a','F':'#a0632b','K':'#5c6
 const ATN={'AA':'Alifu Alifu','ADh':'Alifu Dhaalu','Dh':'Dhaalu','F':'Faafu','K':'Kaafu','L':'Laamu','M':'Meemu','Th':'Thaa','V':'Vaavu'};
 const atl=i=>i.split('.')[0];
 let DUPc=null;const DUP=s=>{if(!DUPc){DUPc={};isl.forEach(i=>{const k=short(i);DUPc[k]=(DUPc[k]||0)+1})}return DUPc[s]||0};
-const islRow=(li,hit)=>{const g={};li.forEach(i=>(g[atl(i)]=g[atl(i)]||[]).push(i));return Object.keys(g).map(a=>`<span class="ag" style="--ac:${ATC[a]||'#888'}">${g[a].map(i=>`<span class="ib${i===hit?' hit':''}"><span class="ap">${esc(atl(i))}.</span>${esc(short(i))}</span>`).join('')}</span>`).join('')};
+const islRow=(li,hit)=>{const g={};li.forEach(i=>(g[atl(i)]=g[atl(i)]||[]).push(i));return Object.keys(g).map(a=>`<span class="ag" style="--ac:${ATC[a]||'#888'}">${g[a].map(i=>`<span class="ib${i===hit?' hit':''}"><span class="ap">${esc(atl(i))}.</span>${esc(short(i))}${CODEOF(i)?` <span class="cd">(${CODEOF(i)})</span>`:''}</span>`).join('')}</span>`).join('')};
 const chip=(i,hit)=>`<span class="ac${i===hit?' hit':''}" style="--ac:${ATC[atl(i)]||'#888'}">${esc(i)}</span>`;
 const PL={north:'Malé North Harbour',sw:'Malé SW Harbour',hulhumale:'Hulhumalé Harbour',thilafushi:'Thilafushi',male:'Malé',other:'Malé / Hulhumalé'};
 const GO=Object.keys(PL);
@@ -166,6 +167,7 @@ function st(b){const s=ST[slug(b.n)];if(!s||!s.at||dayOf(s.at)!==today()||!s.s||
 function where(s){return s.s==='other'&&s.note?s.note:PL[s.s]||''}
 function who(s){const w=s.by&&names[s.by];return 'marked '+hm(s.at)+(w?' by '+w:'')}
 const CODE={"N1": "Th. Buruni", "N2": "Th. Vilufushi", "N3": "Th. Madifushi", "N4": "Th. Dhiyamigili", "N5": "Th. Guraidhoo", "N6": "Th. Kandoodhoo", "N7": "Th. Vandhoo", "N8": "Th. Hirilandhoo", "N9": "Th. Gaadhiffushi", "N10": "Th. Thimarafushi", "N11": "Th. Veymandoo", "N12": "Th. Kinbidhoo", "N13": "Th. Omadhoo", "L1": "F. Feeali", "L3": "F. Bileiydhoo", "L4": "F. Magoodhoo", "L5": "F. Dharanboodhoo", "L6": "F. Nilandhoo", "K4": "M. Mulah", "K7": "M. Kolhufushi"};
+const CODEOF=i=>{for(const k in CODE)if(CODE[k]===i)return k.replace(/^([A-Z])(\d+)$/,'$1-$2');return ''};
 const codeOf=q=>CODE[q.replace(/[\s.\-]/g,'').toUpperCase()];
 function match(q){
  const cd=codeOf(q);if(cd)q=cd.toLowerCase();
