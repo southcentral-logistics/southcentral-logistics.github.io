@@ -63,7 +63,7 @@ h2{font:700 28px/1.1 'Barlow Condensed',sans-serif;margin:0}
 .sug:empty{display:none}
 .sg{font:600 14px Inter,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--bg));color:var(--ink);cursor:pointer;min-height:38px}
 .gh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:10px 0 0;padding:8px 12px;border-left:5px solid var(--ac);border-radius:8px;background:color-mix(in srgb,var(--ac) 14%,var(--bg));font:700 20px/1.1 'Barlow Condensed',sans-serif;color:var(--ink)}
-.gh span{font:600 13px Inter,sans-serif;color:var(--mut)}
+.ph{grid-column:1/-1;font:700 20px/1.1 'Barlow Condensed',sans-serif;color:var(--ink);margin:16px 0 2px}.gh span{font:600 13px Inter,sans-serif;color:var(--mut)}
 .sub{grid-column:1/-1;margin:8px 2px 0;font-weight:700;color:var(--mut);font-size:14px}
 .loc svg{width:14px;height:14px}
 .lamp{width:12px;height:12px;border-radius:50%;flex:none;align-self:center;display:inline-block;background:var(--unk)}
@@ -183,7 +183,7 @@ function match(q){
  const f=b=>!q||(ex?b.i.includes(ex):(b.n.toLowerCase().includes(q)||(b.p||'').includes(q.replace(/\D/g,'')||'#')||b.i.some(i=>i.toLowerCase().includes(q))));
  return {ex,f};
 }
-const cntTxt=L=>{const c={m:0,h:0,t:0};L.forEach(b=>{const s=st(b).s.s;s==='hulhumale'?c.h++:s==='thilafushi'?c.t++:c.m++});const p=[];const w=(n,pl)=>`<span class="cnt">${n}</span> boat${n===1?'':'s'} in ${pl}`;if(c.m||(!c.h&&!c.t))p.push(w(c.m,'Malé'));if(c.h)p.push(w(c.h,'Hulhumalé'));if(c.t)p.push(w(c.t,'Thilafushi'));return p.join(' · ')};
+const cntTxt=L=>{const c={m:0,h:0,t:0};L.forEach(b=>{const s=st(b).s.s;s==='hulhumale'?c.h++:s==='thilafushi'?c.t++:c.m++});const p=[];const w=(n,pl)=>`<span class="cnt">${n}</span> boat${n===1?'':'s'} in ${pl}`;p.push(w(c.m,'Malé'));return p.join('')};const plc=b=>{const s=st(b).s.s;return s==='hulhumale'?'Hulhumalé':s==='thilafushi'?'Thilafushi':'Malé'};const grpHTML=(L,box)=>{let o='',last='Malé';const n={};L.forEach(b=>{const k=plc(b);n[k]=(n[k]||0)+1});L.forEach(b=>{const k=plc(b);if(k!==last){o+=`<div class="ph">${n[k]} boat${n[k]===1?'':'s'} in ${k}</div>`;last=k}o+=box(b,1)});return o};
 function render(){
  const q=$('#q').value.trim().toLowerCase();
  try{localStorage.setItem('bb-q',$('#q').value)}catch(e){}
@@ -208,7 +208,7 @@ function render(){
   $('#oth').hidden=true;return;
  }
  const rest=q?BOATS.filter(b=>f(b)&&st(b).k!=='go').sort((a,c)=>(ex?a.i.indexOf(ex)-c.i.indexOf(ex):0)||c.k-a.k||a.n.localeCompare(c.n)):[];
- $('#avail').innerHTML=(av.length?av.map(b=>box(b,1)).join(''):`<div class="none">No boat in Malé today${ex?' for '+esc(ex):''} yet.</div>`)
+ $('#avail').innerHTML=(av.length?grpHTML(av,box):`<div class="none">No boat in Malé today${ex?' for '+esc(ex):''} yet.</div>`)
   +(rest.length?`<div class="sub">Other boats${ex?' to '+esc(short(ex)):''}</div>`+rest.map(b=>box(b,0)).join(''):'')+maybeHTML(ex);
  $('#legend').innerHTML=Object.keys(ATN).filter(a=>isl.some(i=>atl(i)===a)).map(a=>`<span class="ac" style="--ac:${ATC[a]}">${a}. ${ATN[a]}</span>`).join('');
  const rank=b=>({go:1,none:0,away:2})[st(b).k];
