@@ -183,6 +183,7 @@ function match(q){
  const f=b=>!q||(ex?b.i.includes(ex):(b.n.toLowerCase().includes(q)||(b.p||'').includes(q.replace(/\D/g,'')||'#')||b.i.some(i=>i.toLowerCase().includes(q))));
  return {ex,f};
 }
+const cntTxt=L=>{const c={m:0,h:0,t:0};L.forEach(b=>{const s=st(b).s.s;s==='hulhumale'?c.h++:s==='thilafushi'?c.t++:c.m++});const p=[];const w=(n,pl)=>`<span class="cnt">${n}</span> boat${n===1?'':'s'} in ${pl}`;if(c.m||(!c.h&&!c.t))p.push(w(c.m,'Malé'));if(c.h)p.push(w(c.h,'Hulhumalé'));if(c.t)p.push(w(c.t,'Thilafushi'));return p.join(' · ')};
 function render(){
  const q=$('#q').value.trim().toLowerCase();
  try{localStorage.setItem('bb-q',$('#q').value)}catch(e){}
@@ -190,7 +191,7 @@ function render(){
  const av=BOATS.filter(b=>st(b).k==='go'&&f(b));
  const HO={north:0,sw:1,other:1,hulhumale:2,thilafushi:3,male:0};
  av.sort((a,c)=>(HO[st(a).s.s]??9)-(HO[st(c).s.s]??9)||a.n.localeCompare(c.n));
- $('#bsub').innerHTML=`<span class="cnt">${av.length}</span> boat${av.length===1?'':'s'} in Malé`;
+ $('#bsub').innerHTML=cntTxt(av);
  {const d=new Date(),wd=d.toLocaleDateString('en-GB',{weekday:'long'}),el=$('#dt'),row=$('#tl');el.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', '+wd;if(row.scrollWidth>row.clientWidth+1)el.textContent=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()+', '+wd;}
  const box=(b,go,ex2)=>{const ex=ex2===undefined?ex0:ex2;const {k,s}=st(b);return `<div class="bx${go?'':' off'}">
   <div class="tp"><div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div>${b.u?`<a class="loc" href="${esc(b.u)}" target="_blank" rel="noopener">${IC.pin}FollowMe</a>`:''}</div>
@@ -202,7 +203,7 @@ function render(){
   terms.forEach(t=>{const m=match(t);const a=BOATS.filter(b=>st(b).k==='go'&&m.f(b)).sort((x,y)=>(HO[st(x).s.s]??9)-(HO[st(y).s.s]??9)||x.n.localeCompare(y.n));a.forEach(b=>tot.add(b.n));
    const lab=m.ex||t;html+=`<div class="gh" style="--ac:${ATC[atl(m.ex||'')]||'#2cc4c4'}">${esc(lab)}<span>${a.length?a.length+' boat'+(a.length>1?'s':'')+' in Malé':'no boat in Malé yet'}</span></div>`+a.map(b=>box(b,1,m.ex||null)).join('')});
   $('#avail').innerHTML=html;
-  $('#bsub').innerHTML=`<span class="cnt">${tot.size}</span> boat${tot.size===1?'':'s'} in Malé`;
+  $('#bsub').innerHTML=cntTxt(BOATS.filter(b=>tot.has(b.n)));
   $('#legend').innerHTML=Object.keys(ATN).filter(a=>isl.some(i=>atl(i)===a)).map(a=>`<span class="ac" style="--ac:${ATC[a]}">${a}. ${ATN[a]}</span>`).join('');
   $('#oth').hidden=true;return;
  }
