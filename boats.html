@@ -20,6 +20,7 @@ h1{font:600 clamp(34px,6vw,52px)/1 'Barlow Condensed',sans-serif;letter-spacing:
 .hdr{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 12 Q15 2 30 12 T60 12 T90 12 T120 12' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2'/%3E%3C/svg%3E") 0 0/120px 24px repeat,linear-gradient(135deg,#081a3a 0%,#0c2f66 60%,#114a96 100%);color:#fff;border-radius:16px;padding:18px 18px 16px;position:relative;overflow:hidden}
 .tl{display:block;white-space:nowrap;overflow:hidden}
 .hdr .td{color:#ffffff}
+.tp{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.tp .rb{flex:1;min-width:0}.tp .loc{margin-top:2px}
 .back{display:inline-flex;align-self:flex-start;width:fit-content;align-items:center;min-height:40px;margin:0 0 8px;padding:0 14px;border-radius:999px;background:#0c2f66;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
 .hdr .dt{color:#bbf7d0;font:700 clamp(20px,5vw,28px)/1 'Barlow Condensed',sans-serif;letter-spacing:0;margin-left:6px}
 .hdr .lead{color:#cfe3ff;display:flex;align-items:center;gap:8px;font-weight:600}
@@ -190,9 +191,9 @@ function render(){
  $('#bsub').innerHTML=`<span class="cnt">${av.length}</span> Boat${av.length===1?'':'s'} near Malé Harbour`;
  {const d=new Date(),wd=d.toLocaleDateString('en-GB',{weekday:'long'}),el=$('#dt'),row=$('#tl');el.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', '+wd;if(row.scrollWidth>row.clientWidth+1)el.textContent=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()+', '+wd;}
  const box=(b,go,ex2)=>{const ex=ex2===undefined?ex0:ex2;const {k,s}=st(b);return `<div class="bx${go?'':' off'}">
-  <div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div>
+  <div class="tp"><div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div>${b.u?`<a class="loc" href="${esc(b.u)}" target="_blank" rel="noopener">${IC.pin}FollowMe</a>`:''}</div>
   <div class="rw">${go?`<span class="lamp ${Date.now()-s.at>3*3600e3?'unk':'go'}"></span>${esc(where(s))}${s.s!=='other'&&s.note?' · '+esc(s.note):''}<small class="seen">(Last seen ${esc(hm(s.at))})</small>`:`<span class="lamp unk"></span>${k==='away'&&s.note?'Last seen '+esc(s.note):'Location not checked today'}`}</div>
-  <div class="ft"><div class="isl dk">${islRow(b.i,ex)}</div>${b.u?`<a class="loc" href="${esc(b.u)}" target="_blank" rel="noopener">${IC.pin}FollowMe</a>`:''}</div>
+  <div class="isl dk">${islRow(b.i,ex)}</div>
  </div>`};
  if(q.includes(',')){
   const terms=[...new Set(q.split(',').map(s=>s.trim()).filter(Boolean))],tot=new Set();let html='';
