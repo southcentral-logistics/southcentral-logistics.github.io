@@ -28,8 +28,7 @@ h1{font:600 clamp(34px,6vw,52px)/1 'Barlow Condensed',sans-serif;letter-spacing:
 h2{font:700 28px/1.1 'Barlow Condensed',sans-serif;margin:0}
 .lead{color:var(--mut);margin:6px 0 0;max-width:62ch}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:20px;align-items:end}
-.pick{display:flex;flex-direction:column;gap:6px}
-.stk{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding-block:6px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
+.pick{display:flex;flex-direction:column;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding-block:6px;box-shadow:0 6px 8px -8px rgba(0,0,0,.35)}
 .pick label{font-weight:700;font-size:14px;color:var(--go)}
 .sbox{display:flex;align-items:center;gap:10px;padding:0 14px;border:2px solid var(--go);border-radius:12px;background:var(--goT);box-shadow:0 0 0 4px color-mix(in srgb,var(--go) 12%,transparent)}
 .sbox svg{width:20px;height:20px;color:var(--go);flex:none}
@@ -122,7 +121,6 @@ details[open] .osum{margin-bottom:14px}body.viewer .vo{display:block}body.viewer
  <div class="top">
   <a class="back" href="./">‹ Delivery Tracker</a>
  </div>
- <div class="stk">
   <div class="hdr">
    <h1>AVAILABLE BOATS<span class="tl" id="tl"><span class="td">TODAY</span> <span class="dt" id="dt"></span></span></h1>
    <p class="lead" id="bsub">Boats near Malé Harbour</p>
@@ -131,7 +129,6 @@ details[open] .osum{margin-bottom:14px}body.viewer .vo{display:block}body.viewer
    <div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search island or boat" aria-label="Search island or boat" autocomplete="off"></div>
    <div class="sug" id="sug"></div>
   </div>
- </div>
  <section class="board" aria-label="Available boats">
   <div id="avail"></div>
  </section>
