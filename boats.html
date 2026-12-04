@@ -140,7 +140,7 @@ details[open] .osum{margin-bottom:14px}body.viewer .vo{display:block}body.viewer
  <div class="grid" id="grid"></div>
  </details>
  <div class="legend" id="legend" style="margin-top:18px"></div>
- <p class="foot" style="margin-top:22px">Islands come from the Dispatch Register (11 Nov – 3 Dec 2026). A mark counts only for the day it was made. Boat locations come from FollowMe's live list, checked every morning before 8:00 AM and whenever Shazly updates it.</p>
+ <p class="foot" style="margin-top:22px">Islands come from the Dispatch Register (11 Nov – 3 Dec 2026). Each boat shows its last checked place until the next check. Boat locations come from FollowMe's live list, checked every morning before 8:00 AM and whenever Shazly updates it.</p>
 </div></div>
 
 <script>
@@ -167,7 +167,7 @@ const isl=[...new Set(BOATS.flatMap(b=>b.i))].sort((a,b)=>short(a).localeCompare
 
 try{$('#q').value=localStorage.getItem('bb-q')||''}catch(e){}
 
-function st(b){const s=ST[slug(b.n)];if(!s||!s.at||dayOf(s.at)!==today()||!s.s||s.s==='none')return {k:'none',s:null};return {k:GO.includes(s.s)?'go':'away',s}}
+function st(b){const s=ST[slug(b.n)];if(!s||!s.at||!s.s||s.s==='none')return {k:'none',s:null};return {k:GO.includes(s.s)?'go':'away',s}}
 function where(s){return s.s==='other'&&s.note?s.note:PL[s.s]||''}
 function who(s){const w=s.by&&names[s.by];return 'marked '+hm(s.at)+(w?' by '+w:'')}
 const CODE={"N1": "Th. Buruni", "N2": "Th. Vilufushi", "N3": "Th. Madifushi", "N4": "Th. Dhiyamigili", "N5": "Th. Guraidhoo", "N6": "Th. Kandoodhoo", "N7": "Th. Vandhoo", "N8": "Th. Hirilandhoo", "N9": "Th. Gaadhiffushi", "N10": "Th. Thimarafushi", "N11": "Th. Veymandoo", "N12": "Th. Kinbidhoo", "N13": "Th. Omadhoo", "L2": "F. Feeali", "L3": "F. Bileiydhoo", "L4": "F. Magoodhoo", "L5": "F. Dharanboodhoo", "L6": "F. Nilandhoo", "K1": "M. Raiymandhoo", "K3": "M. Veyvah", "K4": "M. Mulah", "K5": "M. Muli", "K6": "M. Naalaafushi", "K7": "M. Kolhufushi", "K8": "M. Dhiggaru", "K9": "M. Maduvvari", "U1": "AA. Thoddoo", "U2": "AA. Rasdhoo", "U3": "AA. Ukulhas", "U4": "AA. Mathiveri", "U5": "AA. Bodufolhudhoo", "U6": "AA. Feridhoo", "U7": "AA. Maalhos", "U8": "AA. Himandhoo", "I1": "ADh. Hangnaameedhoo", "I2": "ADh. Omadhoo", "I3": "ADh. Kunburudhoo", "I4": "ADh. Mahibadhoo", "I5": "ADh. Mandhoo", "I6": "ADh. Dhangethi", "I7": "ADh. Dhigurah", "I8": "ADh. Fenfushi", "I9": "ADh. Dhidhdhoo", "I10": "ADh. Maamigili", "J1": "V. Fulidhoo", "J2": "V. Thinadhoo", "J3": "V. Felidhoo", "J4": "V. Keyodhoo", "J5": "V. Rakeedhoo", "M1": "Dh. Meedhoo", "M2": "Dh. Bandidhoo", "M3": "Dh. Rinbudhoo", "M4": "Dh. Hulhudheli", "M7": "Dh. Maaenboodhoo", "M8": "Dh. Kudahuvadhoo"};
@@ -193,7 +193,7 @@ function render(){
  {const d=new Date(),wd=d.toLocaleDateString('en-GB',{weekday:'long'}),el=$('#dt'),row=$('#tl');el.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', '+wd;if(row.scrollWidth>row.clientWidth+1)el.textContent=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()+', '+wd;}
  const box=(b,go,ex2)=>{const ex=ex2===undefined?ex0:ex2;const {k,s}=st(b);return `<div class="bx${go?'':' off'}">
   <div class="tp"><div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div>${b.u?`<a class="loc" href="${esc(b.u)}" target="_blank" rel="noopener">${IC.pin}FollowMe</a>`:''}</div>
-  <div class="rw">${go?`<span class="lamp ${Date.now()-s.at>3*3600e3?'unk':'go'}"></span>${esc(where(s))}${s.s!=='other'&&s.note?' · '+esc(s.note):''}<small class="seen">(Last seen ${esc(hm(s.at))})</small>`:`<span class="lamp unk"></span>${k==='away'&&s.note?'Last seen '+esc(s.note):'Location not checked today'}`}</div>
+  <div class="rw">${go?`<span class="lamp ${Date.now()-s.at>3*3600e3?'unk':'go'}"></span>${esc(where(s))}${s.s!=='other'&&s.note?' · '+esc(s.note):''}<small class="seen">(Last seen ${esc(dayOf(s.at)===today()?hm(s.at):new Date(s.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+hm(s.at))})</small>`:`<span class="lamp unk"></span>${k==='away'&&s.note?'Last seen '+esc(s.note):'Location not checked today'}`}</div>
   <div class="isl dk">${islRow(b.i,ex)}</div>
  </div>`};
  if(q.includes(',')){
