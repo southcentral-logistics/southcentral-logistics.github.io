@@ -29,8 +29,10 @@ def place_code(loc):
         if "." not in loc.split()[0] or l.startswith("k.") or l.startswith("male"): return "male"
     return None
 
+FIX = {"gulhi falhu":"K. Gulhifalhu","gulhifalhu":"K. Gulhifalhu"}
 def tidy(loc):
     loc = " ".join(loc.split())
+    if loc.lower() in FIX: return FIX[loc.lower()]
     if "." in loc.split()[0]:
         p, rest = loc.split(".", 1)
         p = PREFIX.get(p.strip().upper(), p.strip() + ".")
