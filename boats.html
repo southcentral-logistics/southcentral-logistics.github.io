@@ -217,7 +217,7 @@ function render(){
  $('#grid').innerHTML=list.map(b=>card(b,ex)).join('')||'<p class="meta">No boats match.</p>';
 }
 
-function maybeHTML(ex){const M=ST['_maybe'];if(!M||!Array.isArray(M.boats))return '';let L=M.boats;if(ex)L=L.filter(b=>b.isl===ex);else if($('#q').value.trim())return '';if(!L.length)return '';
+function maybeHTML(ex){const M=ST['_maybe'];if(!M||!Array.isArray(M.boats))return '';let L=M.boats;if(ex)L=L.filter(b=>b.isl===ex||ex.endsWith(' '+b.isl));else if($('#q').value.trim())return '';if(!L.length)return '';
  const when=M.at?(dayOf(M.at)===today()?hm(M.at):new Date(M.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+hm(M.at)):'';
  return `<div class="sub">Other boats in Malé · may be used (call to confirm)${when?' · '+esc(when):''}</div>`+L.map(b=>`<div class="bx mb"><div class="tp"><div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div></div><div class="rw"><span class="lamp unk"></span>${esc(b.where||'')}</div><div class="isl dk">${islRow([b.isl],ex)}</div></div>`).join('')}
 function card(b,hit){

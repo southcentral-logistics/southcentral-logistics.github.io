@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Reads FollowMe's public vessel list (API v6) and updates boats-status.json.
+Runs on GitHub Actions; the API key comes from the FOLLOWME_KEY secret."""
+import json, os, sys, time, urllib.request
+
+KEY = os.environ.get("FOLLOWME_KEY", "").strip()
+if not KEY:
+    print("No FOLLOWME_KEY secret yet - nothing to do."); sys.exit(0)
+
+OURS = {4990:"laser",18942:"dmma-express",18029:"bonus-2",18090:"asurumaa-k7",11461:"verona",17448:"kandu-roadhi",
+ 6794:"nafa-n-10",14910:"sea-queen",18043:"nasru-1",17675:"raasthaa",19065:"aailaa",5912:"black-coral",11129:"mas-roadhi",
+ 12901:"udhuhey-thari",18477:"hmhi-travels-07",18316:"haisam",17821:"ummeedhu-n-13",14587:"beach-cruiser",12013:"green-line",
+ 6985:"kaamiyaabu-7",18684:"bbc-supply",15586:"bankaru-express",11081:"hivvaru-4",18409:"azum-4",18506:"coral-searex",
+ 18472:"detour-jupiter",8989:"dream-speed-2",18747:"dream-speed-4",10757:"endheri-goma",14155:"ishqu-baaru",
+ 19248:"maal-express-n-12",17888:"magufahi",18811:"nasru-speed-12",9700:"noofaru",14208:"senora-wake",17894:"thaaj-boat",17381:"violet-boat"}
+ISLANDS = "Bodufolhudhoo Feridhoo Gangehi Himandhoo Maalhos Mathiveri Rasdhoo Thoddoo Ukulhas Dhangethi Dhidhdhoo Dhigurah Fenfushi Hangnaameedhoo Kunburudhoo Mahibadhoo Mandhoo Omadhoo Bandidhoo Hulhudheli Kudahuvadhoo Maaenboodhoo Meedhoo Rinbudhoo Bileiydhoo Dharanboodhoo Feeali Magoodhoo Nilandhoo Guraidhoo Dhiggaru Kolhufushi Maduvvari Mulah Muli Naalaafushi Raiymandhoo Veyvah Buruni Dhiyamigili Gaadhiffushi Hirilandhoo Kandoodhoo Kinbidhoo Madifushi Thimarafushi Vandhoo Veymandoo Vilufushi Felidhoo Fulidhoo Rakeedhoo Thinadhoo".split()
+PREFIX = {"HA":"HA.","HDH":"HDh.","SH":"Sh.","N":"N.","R":"R.","B":"B.","LH":"Lh.","K":"K.","AA":"AA.","ADH":"ADh.","AD":"ADh.",
+ "V":"V.","M":"M.","F":"F.","DH":"Dh.","TH":"Th.","L":"L.","GA":"GA.","GDH":"GDh.","GN":"Gn.","S":"S."}
+STALE_H = 12   # a position older than this is not trusted
+MOVING_KN = 3  # faster than this = under way, not available
+
+def place_code(loc):
+    l = loc.lower()
+    if "hulhumal" in l: return "hulhumale"
+    if "thilafushi" in l: return "thilafushi"
+    if "male" in l or "malé" in l:
+        if "north" in l: return "north"
+        if "south" in l or "sw" in l or "west" in l: return "sw"
+        if "." not in loc.split()[0] or l.startswith("k.") or l.startswith("male"): return "male"
+    return None
+
+def tidy(loc):
+    loc = " ".join(loc.split())
+    if "." in loc.split()[0]:
+        p, rest = loc.split(".", 1)
+        p = PREFIX.get(p.strip().upper(), p.strip() + ".")
+        return p + " " + rest.strip().title()
+    return loc
+
+req = urllib.request.Request("https://followme.mv/api/v6/public/", headers={"Authorization": "Bearer " + KEY, "User-Agent": "southcentral-logistics"})
+raw = json.load(urllib.request.urlopen(req, timeout=60))
+
+def vessels(o):
+    if isinstance(o, list) and o and isinstance(o[0], dict) and "id" in o[0]: return o
+    if isinstance(o, dict):
+        for v in o.values():
+            r = vessels(v)
+            if r: return r
+    return None
+V = vessels(raw)
+if not V:
+    print("Unexpected API answer:", str(raw)[:300]); sys.exit(1)
+
+now_ms = int(time.time() * 1000)
+def age_h(v):
+    t = v.get("time")
+    try:
+        t = float(t); t = t / 1000 if t > 1e11 else t
+        return (time.time() - t) / 3600
+    except Exception:
+        return 0
+
+st = json.load(open("boats-status.json"))
+byid = {int(v["id"]): v for v in V if str(v.get("id", "")).isdigit()}
+seen = []
+for vid, slug in OURS.items():
+    v = byid.get(vid)
+    loc = (v or {}).get("location") or ""
+    if not v or not loc.strip() or age_h(v) > STALE_H:
+        doc = {"s": "none", "note": ""}           # Position not identified
+    else:
+        code = place_code(loc)
+        moving = float(v.get("speed") or 0) > MOVING_KN
+        if code and not moving:
+            doc = {"s": code, "note": ""}
+        else:
+            doc = {"s": "away", "note": ("near " if moving else "") + tidy(loc)}
+    doc.update({"at": now_ms, "by": "FollowMe API"})
+    st[slug] = doc
+    seen.append(f"{slug}: {doc['s']} {doc['note']}")
+
+maybe = []
+for vid, v in byid.items():
+    if vid in OURS: continue
+    loc = v.get("location") or ""
+    if not loc or not place_code(loc) or float(v.get("speed") or 0) > MOVING_KN or age_h(v) > STALE_H: continue
+    nm = str(v.get("name", ""))
+    hit = next((i for i in ISLANDS if i.lower() in nm.lower()), None)
+    if hit:
+        maybe.append({"id": vid, "n": nm, "p": "", "where": loc, "isl": hit})
+st["_maybe"] = {"at": now_ms, "boats": maybe}
+
+json.dump(st, open("boats-status.json", "w"), indent=1, ensure_ascii=False)
+print("\n".join(seen)); print("may be used:", len(maybe))
