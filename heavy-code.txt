@@ -1,0 +1,78 @@
+const PASS = '3553';
+const TAB = 'Heavy Load';
+const HEAD = ['LPO','Island','Supplier','Supplier numbers','Items','Status','Remark','Remark time','Remark by','Boat','Boat number','Sent time','Sent by','Last action','data'];
+const ST = {p:'Pending', h:'On hold', s:'Sent', c:'Cancelled'};
+
+function sheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let s = ss.getSheetByName(TAB);
+  if (!s) {
+    s = ss.insertSheet(TAB);
+    s.appendRow(HEAD);
+    s.setFrozenRows(1);
+    s.getRange(1, 1, 1, HEAD.length).setFontWeight('bold');
+    s.hideColumns(HEAD.length);
+  }
+  if (s.getLastRow() < 2) seed_(s);
+  return s;
+}
+
+function seed_(s) {
+  const d = JSON.parse(UrlFetchApp.fetch('https://southcentral-logistics.github.io/heavy-seed.json').getContentText());
+  const rows = d.map(row_);
+  if (rows.length) s.getRange(2, 1, rows.length, HEAD.length).setValues(rows);
+}
+
+function f_(t) {
+  if (!t) return '';
+  if (typeof t === 'string') return t;
+  return Utilities.formatDate(new Date(t), 'Indian/Maldives', 'dd.MM.yyyy HH:mm');
+}
+
+function row_(o) {
+  return ['LPO/2026/' + o.l, o.i, o.s, (o.sp || []).join(' / '), (o.t || []).join('\n'), ST[o.st || 'p'],
+    o.rem || '', f_(o.remAt), o.remBy || '', o.boat ? o.boat.n : '', o.boat ? o.boat.p : '',
+    f_(o.sentAt), o.sentBy || '', o.last ? o.last.w + ' · ' + f_(o.last.t) + (o.last.by ? ' · ' + o.last.by : '') : '',
+    JSON.stringify(o)];
+}
+
+function all_(s) {
+  const v = s.getDataRange().getValues(), out = {};
+  for (let r = 1; r < v.length; r++) {
+    try { const o = JSON.parse(v[r][HEAD.length - 1]); out[o.l] = {o: o, row: r + 1}; } catch (e) {}
+  }
+  return out;
+}
+
+function items_(s) { return Object.values(all_(s)).map(x => x.o); }
+
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  if ((e.parameter.k || '') !== PASS) return out_({ok: false, err: 'password'});
+  return out_({ok: true, items: items_(sheet_())});
+}
+
+function doPost(e) {
+  const b = JSON.parse(e.postData.contents);
+  if (b.k !== PASS) return out_({ok: false, err: 'password'});
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const s = sheet_(), A = all_(s);
+    if (b.op === 'add') {
+      if (A[b.o.l]) return out_({ok: false, err: 'exists'});
+      s.appendRow(row_(b.o));
+    } else if (b.op === 'update') {
+      const x = A[b.l];
+      if (!x) return out_({ok: false, err: 'missing'});
+      const o = Object.assign(x.o, b.data);
+      s.getRange(x.row, 1, 1, HEAD.length).setValues([row_(o)]);
+    }
+    return out_({ok: true, items: items_(s)});
+  } finally {
+    lock.releaseLock();
+  }
+}
