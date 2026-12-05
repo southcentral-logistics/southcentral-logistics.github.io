@@ -159,7 +159,8 @@ document.addEventListener('submit',async e=>{
 $('#q').addEventListener('input',render);
 async function load(){try{const r=await fetch(API+'?k='+encodeURIComponent(K)+'&t='+now());const j=await r.json();if(!j.ok){if(j.err==='password'){K='';try{localStorage.removeItem('hl-k')}catch(e){}$('#gate').hidden=false}return}const n={};j.items.forEach(o=>n[o.l]=o);L=n;ready=true;render()}catch(e){if(!ready)$('#list').innerHTML='<div class="empty">Can\'t reach the list right now.</div>'}}
 async function loadBoats(){try{const r=await fetch('boats-status.json?t='+now());const d=await r.json();const n={};for(const k in d)if(k!=='_maybe'&&d[k]&&d[k].s)n[k]=d[k];ST=n;render()}catch(e){}}
-async function start(){$('#gate').hidden=true;await load();loadBoats();setInterval(()=>{if(document.visibilityState==='visible'&&!cfm)load()},30000);setInterval(loadBoats,600000)}
+function prefill(){try{const q=new URLSearchParams(location.search);if(!q.get('lpo'))return;$('#aL').value=q.get('lpo')||'';$('#aI').value=q.get('isl')||'';$('#aS').value=q.get('sup')||'';$('#aP').value=q.get('tel')||'';$('#aT').value=(q.get('items')||'').split('|').join('\n');$('#add').open=true;setTimeout(()=>$('#add').scrollIntoView({behavior:'smooth',block:'center'}),400)}catch(e){}}
+async function start(){$('#gate').hidden=true;await load();prefill();loadBoats();setInterval(()=>{if(document.visibilityState==='visible'&&!cfm)load()},30000);setInterval(loadBoats,600000)}
 try{K=localStorage.getItem('hl-k')||'';me=localStorage.getItem('hl-me')||''}catch(e){}
 {const h=decodeURIComponent(new URLSearchParams(location.search).get('name')||(location.hash||'').slice(1)).replace(/[^A-Za-z ]/g,'').trim();if(h){me=h.charAt(0).toUpperCase()+h.slice(1);try{localStorage.setItem('hl-me',me)}catch(e){}$('#gn').readOnly=true}}
 if(me)$('#gn').value=me;
