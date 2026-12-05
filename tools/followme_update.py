@@ -16,7 +16,21 @@ OURS = {4990:"laser",18942:"dmma-express",18029:"bonus-2",18090:"asurumaa-k7",11
 ISLANDS = "Bodufolhudhoo Feridhoo Gangehi Himandhoo Maalhos Mathiveri Rasdhoo Thoddoo Ukulhas Dhangethi Dhidhdhoo Dhigurah Fenfushi Hangnaameedhoo Kunburudhoo Mahibadhoo Mandhoo Omadhoo Bandidhoo Hulhudheli Kudahuvadhoo Maaenboodhoo Meedhoo Rinbudhoo Bileiydhoo Dharanboodhoo Feeali Magoodhoo Nilandhoo Guraidhoo Dhiggaru Kolhufushi Maduvvari Mulah Muli Naalaafushi Raiymandhoo Veyvah Buruni Dhiyamigili Gaadhiffushi Hirilandhoo Kandoodhoo Kinbidhoo Madifushi Thimarafushi Vandhoo Veymandoo Vilufushi Felidhoo Fulidhoo Rakeedhoo Thinadhoo".split()
 PREFIX = {"HA":"HA.","HDH":"HDh.","SH":"Sh.","N":"N.","R":"R.","B":"B.","LH":"Lh.","K":"K.","AA":"AA.","ADH":"ADh.","AD":"ADh.",
  "V":"V.","M":"M.","F":"F.","DH":"Dh.","TH":"Th.","L":"L.","GA":"GA.","GDH":"GDh.","GN":"Gn.","S":"S."}
-PHONES = {18566: "7806070"}  # other boats' numbers we know (FollowMe ID: phone)
+PHONES = {18566: "7806070"}
+SPEED = {18566}  # speed launches: letters and small items only  # other boats' numbers we know (FollowMe ID: phone)
+ATOLL = {}
+for a, names in {"AA.":"Bodufolhudhoo Feridhoo Gangehi Himandhoo Maalhos Mathiveri Rasdhoo Thoddoo Ukulhas",
+ "ADh.":"Dhangethi Dhidhdhoo Dhigurah Fenfushi Hangnaameedhoo Kunburudhoo Mahibadhoo Mandhoo Omadhoo",
+ "Dh.":"Bandidhoo Hulhudheli Kudahuvadhoo Maaenboodhoo Meedhoo Rinbudhoo", "F.":"Bileiydhoo Dharanboodhoo Feeali Magoodhoo Nilandhoo",
+ "M.":"Dhiggaru Kolhufushi Maduvvari Mulah Muli Naalaafushi Raiymandhoo Veyvah",
+ "Th.":"Buruni Dhiyamigili Gaadhiffushi Hirilandhoo Kandoodhoo Kinbidhoo Madifushi Thimarafushi Vandhoo Veymandoo Vilufushi",
+ "V.":"Felidhoo Fulidhoo Rakeedhoo Thinadhoo", "K.":"Guraidhoo"}.items():
+    for n in names.split(): ATOLL[n] = a + " " + n
+def male_name(loc):
+    l = loc.lower()
+    for k, v in (("north", "Malé North Harbour"), ("south", "Malé South Harbour"), ("sw", "Malé SW Harbour")):
+        if k in l and "male" in l: return v
+    return {"male harbour": "Malé Harbour", "hulhumale": "Hulhumalé", "k. thilafushi": "K. Thilafushi", "thilafushi": "K. Thilafushi"}.get(l, loc)
 STALE_H = 12   # a position older than this is not trusted
 MOVING_KN = 3  # faster than this = under way, not available
 
@@ -90,7 +104,7 @@ for vid, v in byid.items():
     nm = str(v.get("name", ""))
     hit = next((i for i in ISLANDS if i.lower() in nm.lower()), None)
     if hit:
-        maybe.append({"id": vid, "n": nm, "p": PHONES.get(vid, ""), "where": loc, "isl": hit})
+        maybe.append({"id": vid, "n": nm, "p": PHONES.get(vid, ""), "where": male_name(loc), "isl": ATOLL.get(hit, hit), "sp": vid in SPEED})
 st["_maybe"] = {"at": now_ms, "boats": maybe}
 
 json.dump(st, open("boats-status.json", "w"), indent=1, ensure_ascii=False)

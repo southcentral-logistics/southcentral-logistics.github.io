@@ -234,15 +234,17 @@
     "id": 16701,
     "n": "FULIDHOO FERRY - VAHLA",
     "p": "",
-    "where": "Male South Harbor",
-    "isl": "Fulidhoo"
+    "where": "Malé South Harbour",
+    "isl": "V. Fulidhoo",
+    "sp": false
    },
    {
     "id": 18566,
     "n": "Lets Go Dhigurah - Kethi",
     "p": "7806070",
-    "where": "Male SW Harbor",
-    "isl": "Dhigurah"
+    "where": "Malé SW Harbour",
+    "isl": "ADh. Dhigurah",
+    "sp": true
    }
   ]
  }

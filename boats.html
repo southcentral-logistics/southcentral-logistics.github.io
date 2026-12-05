@@ -114,7 +114,7 @@ h2{font:700 28px/1.1 'Barlow Condensed',sans-serif;margin:0}
 .osum::-webkit-details-marker{display:none}
 details[open] .osum{margin-bottom:14px}body.viewer .vo{display:block}body.viewer .mo{display:none}
 @media(max-width:760px){.top{grid-template-columns:1fr}.bx{padding:12px}.band{padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}}
-</style>
+.spl{display:block;margin-top:3px;font:600 12px Inter,sans-serif;color:#fdba74}</style>
 </head><body>
 
 
@@ -219,7 +219,7 @@ function render(){
 
 function maybeHTML(ex){const M=ST['_maybe'];if(!M||!Array.isArray(M.boats))return '';let L=M.boats;if(ex)L=L.filter(b=>b.isl===ex||ex.endsWith(' '+b.isl));else if($('#q').value.trim())return '';if(!L.length)return '';
  const when=M.at?(dayOf(M.at)===today()?hm(M.at):new Date(M.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+hm(M.at)):'';
- return `<div class="sub">Other boats in Malé · may be used (call to confirm)${when?' · '+esc(when):''}</div>`+L.map(b=>`<div class="bx mb"><div class="tp"><div class="rb">${esc(b.n)}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div></div><div class="rw"><span class="lamp unk"></span>${esc(b.where||'')}</div><div class="isl dk">${islRow([b.isl],ex)}</div></div>`).join('')}
+ return `<div class="sub">Other boats in Malé · may be used (call to confirm)${when?' · '+esc(when):''}</div>`+L.slice().sort((x,y)=>(x.sp?1:0)-(y.sp?1:0)).map(b=>`<div class="bx mb"><div class="tp"><div class="rb">${esc(b.n)}${b.sp?'<span class="spl">Speed launch · letters and small items only</span>':''}${b.p?`<a class="num" href="tel:${esc(b.p)}">${IC.tel}${esc(b.p)}</a>`:''}</div></div><div class="rw"><span class="lamp unk"></span>${esc(b.where||'')}</div><div class="isl dk">${islRow([b.isl],ex)}</div></div>`).join('')}
 function card(b,hit){
  const {k,s}=st(b),id=slug(b.n),cur=s?s.s:'';
  const lab=k==='go'?where(s):k==='away'?(s.note?'Away · '+s.note:'Away'):'Position not identified';
