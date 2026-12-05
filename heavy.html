@@ -52,6 +52,8 @@ select,input{font:16px inherit;font-family:inherit;padding:8px 10px;border:1px s
 .b.o{border-color:var(--or);color:var(--or)}.b.k{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.b.g{background:var(--gr);border-color:var(--gr);color:#fff}
 .cf{margin-top:8px;padding:10px;border-radius:10px;background:#e0ebff;color:#1e3a8a;font-weight:600}
 .cf .row{margin-top:6px}
+.sb{font-size:1.02rem;font-weight:700;margin:2px 0 6px}.sb a{color:inherit}
+select.need{outline:3px solid #c2410c}
 .nb{display:grid;grid-template-columns:1fr 9em auto;gap:6px;margin-top:6px}
 .add{background:var(--card);border:1px dashed var(--or);border-radius:12px;padding:10px 13px;margin-top:12px}
 .add summary{cursor:pointer;font-weight:700;color:var(--or)}
@@ -107,16 +109,22 @@ function card(h){
  <div class="sr"><span class="sup">${esc(h.s)}</span><span class="lpo">LPO/2026/${esc(h.l)}</span></div>
  ${(h.sp||[]).length?`<div class="tel">${h.sp.slice().sort((a,b)=>(a[0]==='3'?0:1)-(b[0]==='3'?0:1)).map(p=>`<a href="tel:+960${esc(p)}">${esc(p)}</a>`).join(' / ')}</div>`:''}
  <div class="items">${(h.t||[]).map(esc).join('<br>')}</div>
- <div class="lab">Remarks</div>`;
- o+=st==='c'?(h.rem?`<div class="rmt">${esc(h.rem)}</div>`:''):`<textarea class="rm" data-rm="${esc(h.l)}" rows="2">${esc(h.rem||'')}</textarea>`;
- if(h.remAt)o+=`<div class="meta">Updated ${esc(fmt(h.remAt))}${h.remBy&&who(h.remBy)?' · edited by '+esc(who(h.remBy)):''}</div>`;
- if(log.length)o+=`<details class="old"><summary>Earlier remarks (${log.length})</summary><div class="l">${log.map(x=>`<div class="r"><b>${esc(x.t?fmt(x.t):'')}${x.by&&who(x.by)?' · '+esc(who(x.by)):''}</b>${esc(x.v)}</div>`).join('')}</div></details>`;
- if(h.last)o+=`<div class="last">Last: ${esc(h.last.w)}${h.last.t?' · '+esc(fmt(h.last.t)):''}${by(h.last.by)}</div>`;
+`;
+ const done=st==='s'||st==='c';
+ if(!done||h.rem)o+=`<div class="lab">Remarks</div>`;
+ o+=done?(h.rem?`<div class="rmt">${esc(h.rem)}</div>`:''):`<textarea class="rm" data-rm="${esc(h.l)}" rows="2">${esc(h.rem||'')}</textarea>`;
+ if(!done&&h.remAt)o+=`<div class="meta">Updated ${esc(fmt(h.remAt))}${h.remBy&&who(h.remBy)?' · edited by '+esc(who(h.remBy)):''}</div>`;
+ if(!done&&log.length)o+=`<details class="old"><summary>Earlier remarks (${log.length})</summary><div class="l">${log.map(x=>`<div class="r"><b>${esc(x.t?fmt(x.t):'')}${x.by&&who(x.by)?' · '+esc(who(x.by)):''}</b>${esc(x.v)}</div>`).join('')}</div></details>`;
+ if(!done&&h.last)o+=`<div class="last">Last: ${esc(h.last.w)}${h.last.t?' · '+esc(fmt(h.last.t)):''}${by(h.last.by)}</div>`;
  if(st==='c')return o+'</article>';
- if(st!=='s')o+=chips(h);
- o+=`<div class="lab">${st==='s'?'Sent on':'Loaded boat'}</div><div class="row"><select data-bs="${esc(h.l)}"><option value="">Choose boat…</option>${B.map(([n,p])=>`<option value="${esc(n)}|${esc(p)}"${n===cur?' selected':''}>${esc(n)}${p?' · '+esc(p):''}</option>`).join('')}${cur&&!B.some(([n])=>n===cur)?`<option selected value="${esc(cur)}|${esc(h.boat.p||'')}">${esc(cur)}</option>`:''}</select><button class="b o" data-nb="${esc(h.l)}">+ Boat</button></div>`;
+ if(st==='s'){o+=`<div class="lab">Sent on</div><div class="sb">${cur?esc(cur)+(h.boat.p?' · <a href="tel:+960'+esc(h.boat.p)+'">'+esc(h.boat.p)+'</a>':''):'—'}</div>`;
+  if(h.sentBy&&who(h.sentBy))o+=`<div class="meta">Marked sent by ${esc(who(h.sentBy))}</div>`;
+  o+=cfm&&cfm.l===h.l?`<div class="cf">Move back to Pending?<div class="row"><button class="b k" data-yes="${esc(h.l)}">Yes</button><button class="b" data-no="1">Cancel</button></div></div>`:`<div class="row"><button class="b" data-un="${esc(h.l)}">Undo sent</button></div>`;
+  return o+'</article>'}
+ o+=chips(h);
+ o+=`<div class="lab">Loaded boat</div><div class="row"><select data-bs="${esc(h.l)}"><option value="">Choose boat…</option>${B.map(([n,p])=>`<option value="${esc(n)}|${esc(p)}"${n===cur?' selected':''}>${esc(n)}${p?' · '+esc(p):''}</option>`).join('')}${cur&&!B.some(([n])=>n===cur)?`<option selected value="${esc(cur)}|${esc(h.boat.p||'')}">${esc(cur)}</option>`:''}</select><button class="b o" data-nb="${esc(h.l)}">+ Boat</button></div>`;
  if(nbOpen===h.l)o+=`<form class="nb" data-nf="${esc(h.l)}"><input id="nbN" placeholder="Boat name"><input id="nbP" placeholder="Number" inputmode="numeric"><button class="b g">Save</button></form>`;
- if(cfm&&cfm.l===h.l){const bn=cur;o+=`<div class="cf">${cfm.a==='s'?(bn?`Sent on ${esc(bn)}?`:'No boat chosen. Mark as sent anyway?'):cfm.a==='u'?'Move back to Pending?':''}<div class="row"><button class="b k" data-yes="${esc(h.l)}">Yes</button><button class="b" data-no="1">Cancel</button></div></div>`}
+ if(cfm&&cfm.l===h.l){const bn=cur;o+=`<div class="cf">${cfm.a==='s'?`Sent on ${esc(bn)}?`:cfm.a==='h'?'Put on hold?':cfm.a==='p'?'Move back to Pending?':''}<div class="row"><button class="b k" data-yes="${esc(h.l)}">Yes</button><button class="b" data-no="1">Cancel</button></div></div>`}
  else o+=`<div class="row">${st==='s'?`<button class="b" data-un="${esc(h.l)}">Undo sent</button>`:`<button class="b" data-ho="${esc(h.l)}">${st==='h'?'Back to pending':'Put on hold'}</button><button class="b k" data-se="${esc(h.l)}">✓ Mark sent</button>`}</div>`;
  return o+'</article>'}
 function render(){
@@ -140,13 +148,15 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;cfm=null;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render();return}
  const nb=e.target.closest('[data-nb]');if(nb){nbOpen=nbOpen===nb.dataset.nb?null:nb.dataset.nb;render();const i=$('#nbN');if(i)i.focus();return}
- const ho=e.target.closest('[data-ho]');if(ho){const l=ho.dataset.ho,h=L[l];h.st==='h'?put(l,{st:'p',holdAt:0,last:lastW('Back to pending')}):put(l,{st:'h',holdAt:now(),last:lastW('Put on hold')});return}
- const se=e.target.closest('[data-se]');if(se){cfm={l:se.dataset.se,a:'s'};render();return}
+ const ho=e.target.closest('[data-ho]');if(ho){const l=ho.dataset.ho;cfm={l,a:L[l].st==='h'?'p':'h'};render();return}
+ const se=e.target.closest('[data-se]');if(se){const l=se.dataset.se;if(!(L[l].boat&&L[l].boat.n)){toast('Choose the boat first');const sel=document.querySelector('[data-bs="'+l+'"]');if(sel){sel.classList.add('need');sel.focus()}return}cfm={l,a:'s'};render();return}
  const un=e.target.closest('[data-un]');if(un){cfm={l:un.dataset.un,a:'u'};render();return}
  if(e.target.closest('[data-no]')){cfm=null;render();return}
  const y=e.target.closest('[data-yes]');if(y){const l=y.dataset.yes,h=L[l],a=cfm&&cfm.a;cfm=null;
   if(a==='s')put(l,{st:'s',sentAt:now(),sentBy:me,last:lastW('Marked sent'+(h.boat&&h.boat.n?' on '+h.boat.n:''))},'Marked sent');
-  else put(l,{st:'p',sentAt:0,sentBy:'',last:lastW('Sent undone')},'Back to pending');render()}
+  else if(a==='h')put(l,{st:'h',holdAt:now(),last:lastW('Put on hold')},'Put on hold');
+  else if(a==='p')put(l,{st:'p',holdAt:0,last:lastW('Back to pending')},'Back to pending');
+  else if(a==='u')put(l,{st:'p',sentAt:0,sentBy:'',last:lastW('Sent undone')},'Back to pending');render()}
 });
 document.addEventListener('submit',async e=>{
  const nf=e.target.closest('[data-nf]');if(nf){e.preventDefault();const l=nf.dataset.nf,h=L[l],n=$('#nbN').value.trim(),p=$('#nbP').value.replace(/\D/g,'');if(!n){toast('Type the boat name');return}if(p&&p.length!==7){toast('Number must be 7 digits');return}
