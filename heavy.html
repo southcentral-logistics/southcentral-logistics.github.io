@@ -65,7 +65,7 @@ select,input{font:16px inherit;font-family:inherit;padding:8px 10px;border:1px s
 .back{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;margin-bottom:8px;border-radius:999px;background:#0c2f66;color:#fff;font-weight:600;font-size:.86rem;text-decoration:none}
 </style></head><body>
 <div class="wrap">
-<a class="back" href="./">‹ Delivery Tracker</a>
+<a class="back" id="back" href="./" hidden>‹ Delivery Tracker</a>
 <h1>Heavy Load</h1>
 <p class="sub">South Regional Department · Logistic Unit</p>
 <div class="sq"><input id="q" type="search" placeholder="Search island, LPO, supplier, boat, number…" autocomplete="off"></div>
@@ -163,6 +163,7 @@ async function start(){$('#gate').hidden=true;await load();loadBoats();setInterv
 try{K=localStorage.getItem('hl-k')||'';me=localStorage.getItem('hl-me')||''}catch(e){}
 {const h=decodeURIComponent(new URLSearchParams(location.search).get('name')||(location.hash||'').slice(1)).replace(/[^A-Za-z ]/g,'').trim();if(h){me=h.charAt(0).toUpperCase()+h.slice(1);try{localStorage.setItem('hl-me',me)}catch(e){}$('#gn').readOnly=true}}
 if(me)$('#gn').value=me;
+if(/^shazly$/i.test(me))$('#back').hidden=false;
 $('#gf').addEventListener('submit',async e=>{e.preventDefault();const k=$('#gp').value.replace(/\D/g,''),n=$('#gn').value.trim();if(!n){$('#ge').textContent='Type your name';return}if(!API){$('#ge').textContent='Not connected to the sheet yet';return}$('#ge').textContent='Checking…';
  try{const r=await fetch(API+'?k='+encodeURIComponent(k)+'&t='+now());const j=await r.json();if(!j.ok){$('#ge').textContent='Wrong password';$('#gp').value='';return}K=k;me=n;try{localStorage.setItem('hl-k',k);localStorage.setItem('hl-me',n)}catch(err){}start()}catch(err){$('#ge').textContent='Can\'t connect. Try again.'}});
 if(K&&me)start();
