@@ -161,6 +161,7 @@ async function load(){try{const r=await fetch(API+'?k='+encodeURIComponent(K)+'&
 async function loadBoats(){try{const r=await fetch('boats-status.json?t='+now());const d=await r.json();const n={};for(const k in d)if(k!=='_maybe'&&d[k]&&d[k].s)n[k]=d[k];ST=n;render()}catch(e){}}
 async function start(){$('#gate').hidden=true;await load();loadBoats();setInterval(()=>{if(document.visibilityState==='visible'&&!cfm)load()},30000);setInterval(loadBoats,600000)}
 try{K=localStorage.getItem('hl-k')||'';me=localStorage.getItem('hl-me')||''}catch(e){}
+{const h=decodeURIComponent((location.hash||'').slice(1)).replace(/[^A-Za-z ]/g,'').trim();if(h){me=h.charAt(0).toUpperCase()+h.slice(1);try{localStorage.setItem('hl-me',me)}catch(e){}$('#gn').hidden=true}}
 if(me)$('#gn').value=me;
 $('#gf').addEventListener('submit',async e=>{e.preventDefault();const k=$('#gp').value.replace(/\D/g,''),n=$('#gn').value.trim();if(!n){$('#ge').textContent='Type your name';return}$('#ge').textContent='Checking…';
  try{const r=await fetch(API+'?k='+encodeURIComponent(k)+'&t='+now());const j=await r.json();if(!j.ok){$('#ge').textContent='Wrong password';$('#gp').value='';return}K=k;me=n;try{localStorage.setItem('hl-k',k);localStorage.setItem('hl-me',n)}catch(err){}start()}catch(err){$('#ge').textContent='Can\'t connect. Try again.'}});
