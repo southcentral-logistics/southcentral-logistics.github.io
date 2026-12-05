@@ -72,7 +72,7 @@ select,input{font:16px inherit;font-family:inherit;padding:8px 10px;border:1px s
 <div class="tabs" id="tabs"><button data-t="p" aria-pressed="true">Pending<em id="np"></em></button><button data-t="h" aria-pressed="false">On hold<em id="nh"></em></button><button data-t="s" aria-pressed="false">Sent<em id="ns"></em></button></div>
 <div id="list"><div class="empty">Loading…</div></div>
 <details class="add" id="add"><summary>+ Add a new LPO</summary>
-<form class="f" id="af"><input id="aL" placeholder="LPO number, e.g. 05401" inputmode="numeric"><input id="aI" placeholder="Island, e.g. M. Dhiggaru" list="isls"><datalist id="isls"></datalist><input id="aS" placeholder="Supplier"><input id="aP" placeholder="Supplier number(s), e.g. 7987222 / 3323564"><textarea id="aT" placeholder="Items, one per line, e.g. 3 Cupboard Filaa 18mm"></textarea><div class="err" id="aE"></div><button class="b g" type="submit">Add LPO</button></form></details>
+<form class="f" id="af"><label class="b o" style="justify-content:center;cursor:pointer">📷 Scan LPO (photo or PDF)<input id="scan" type="file" accept="image/*,application/pdf" hidden></label><div class="err" id="sE"></div><input id="aL" placeholder="LPO number, e.g. 05401" inputmode="numeric"><input id="aI" placeholder="Island, e.g. M. Dhiggaru" list="isls"><datalist id="isls"></datalist><input id="aS" placeholder="Supplier"><input id="aP" placeholder="Supplier number(s), e.g. 7987222 / 3323564"><textarea id="aT" placeholder="Items, one per line, e.g. 3 Cupboard Filaa 18mm"></textarea><div class="err" id="aE"></div><button class="b g" type="submit">Add LPO</button></form></details>
 </div>
 
 <div id="toast"></div>
@@ -159,6 +159,35 @@ document.addEventListener('submit',async e=>{
 $('#q').addEventListener('input',render);
 async function load(){try{const r=await fetch(API+'?k='+encodeURIComponent(K)+'&t='+now());const j=await r.json();if(!j.ok){if(j.err==='password'){K='';try{localStorage.removeItem('hl-k')}catch(e){}$('#gate').hidden=false}return}const n={};j.items.forEach(o=>n[o.l]=o);L=n;ready=true;render()}catch(e){if(!ready)$('#list').innerHTML='<div class="empty">Can\'t reach the list right now.</div>'}}
 async function loadBoats(){try{const r=await fetch('boats-status.json?t='+now());const d=await r.json();const n={};for(const k in d)if(k!=='_maybe'&&d[k]&&d[k].s)n[k]=d[k];ST=n;render()}catch(e){}}
+
+const SUPS={"Leo Stores and Supply":["9334893"],"Apollo Hardware":["7314994","3333800"],"Alia Store":["7372800","3329595"],"Alia Investment":["7987222","3323564"],"Veligaa Hardware":["3033000"],"Sonee Hardware":["7972828","3336699"],"Rainbow Buildware":["7389955","3340488"],"Rainbow Roofing":["7354466","3340466"],"STO":["7478585","3012631"],"Nalahiya Hardware":["3331999"],"Elm Engineering & Construction":["9767624"],"IHA Pvt Ltd":["7571854"],"Steel Hardware":["7381511","3341512"],"W.E.W Maldives":["7794353","3324353"],"Nayaa Hardware":["7867798","3307798"]};
+function parsePO(text,SUP,ISL){
+ const o={};let m=text.match(/LPO\s*\/\s*20\d\d\s*\/\s*(\d{5})/i);if(m)o.l=m[1];
+ const flat=text.toUpperCase().replace(/[\s.'’]/g,'');
+ for(const i of ISL){const sh=i.replace(/^[A-Za-z]+\.\s*/,'').toUpperCase();if(sh.length>4&&flat.includes(sh)){o.i=i;break}}
+ for(const n of Object.keys(SUP)){const w=n.split(/\s+/).slice(0,2).join('\\s+').replace(/[.&]/g,c=>'\\'+c);if(new RegExp('\\b'+w+'\\b','i').test(text)){o.s=n;o.p=(SUP[n]||[]).join(' / ');break}}
+ if(!o.s){const L=text.split('\n');const k=L.findIndex(x=>/^\s*Supplier\b/i.test(x));if(k>=0)for(let j=k+1;j<Math.min(L.length,k+6);j++){const seg=L[j].replace(/\s+$/,'');if(/^\S/.test(seg)){o.s=seg.split(/\s{3,}/)[0].replace(/\s+(Pvt\.?|Private)\s*(Ltd\.?|Limited)?$/i,'').trim();break}}}
+ const tc=s=>s.toLowerCase().replace(/\b([a-z])/g,c=>c.toUpperCase()).replace(/\b(Ms|Gi|Pvc|Hdpe|Led|Mcb|Lv|Ss|Ppr|Upvc|Ac|Dc)\b/g,x=>x.toUpperCase());
+ const items=[];
+ const re1=/^\s*[A-Z]{2,3}\d{4,6}\s+(.+?)\s{2,}([\d,]+(?:\.\d+)?)\s+([A-Za-z]{1,6})\s*$/;
+ const re2=/\b[A-Z]{2,3}\d{4,6}\s+(.+?)\s+([\d,]+(?:\.\d+)?)\s+(NOS|NO|PCS|BAGS?|KG|LTR|LTRS?|SETS?|ROLLS?|BOX|BOXES|MTRS?|M|PKTS?|PAIRS?|SHEETS?|LENGTHS?|EA)\b/i;
+ for(const line of text.split('\n')){const x=line.match(re1)||line.match(re2);if(x){const q=parseFloat(x[2].replace(/,/g,''));items.push(tc(x[1].trim())+' – '+(Number.isInteger(q)?q:q))}}
+ o.t=items;return o}
+
+const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function pdfText(file){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let out='';
+ for(let n=1;n<=Math.min(pdf.numPages,3);n++){const pg=await pdf.getPage(n);const c=await pg.getTextContent();const rows={};c.items.forEach(it=>{if(!it.str.trim())return;const y=Math.round(it.transform[5]/3);(rows[y]=rows[y]||[]).push(it)});
+  Object.keys(rows).map(Number).sort((a,b)=>b-a).forEach(y=>{let line='';rows[y].sort((a,b)=>a.transform[4]-b.transform[4]).forEach(it=>{const col=Math.round(it.transform[4]/4.5);line+=(line.length<col?' '.repeat(col-line.length):'  ')+it.str});out+=line+'\n'})}
+ return out}
+async function imgText(file){await loadJs('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js');const r=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text')$('#sE').textContent='Reading photo… '+Math.round(m.progress*100)+'%'}});return r.data.text}
+$('#scan').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#sE').textContent='Reading…';
+ try{const txt=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?await pdfText(f):await imgText(f);
+  const ISL=Object.keys(ROUTES).filter(i=>/^[A-Z][A-Za-z]*\. [A-Z][a-z]+$/.test(i));const o=parsePO(txt,SUPS,ISL);
+  if(o.l)$('#aL').value=o.l;if(o.i)$('#aI').value=o.i;if(o.s)$('#aS').value=o.s;if(o.p)$('#aP').value=o.p;if(o.t&&o.t.length)$('#aT').value=o.t.join('\n');
+  const miss=[!o.l&&'LPO number',!o.i&&'island',!o.s&&'supplier',!(o.t&&o.t.length)&&'items'].filter(Boolean);
+  $('#sE').textContent=miss.length?'Check and fill: '+miss.join(', '):'Check the details, then tap Add LPO'}
+ catch(err){$('#sE').textContent='Could not read this file. Type the details instead.'}});
 function prefill(){try{const q=new URLSearchParams(location.search);if(!q.get('lpo'))return;$('#aL').value=q.get('lpo')||'';$('#aI').value=q.get('isl')||'';$('#aS').value=q.get('sup')||'';$('#aP').value=q.get('tel')||'';$('#aT').value=(q.get('items')||'').split('|').join('\n');$('#add').open=true;setTimeout(()=>$('#add').scrollIntoView({behavior:'smooth',block:'center'}),400)}catch(e){}}
 async function start(){$('#gate').hidden=true;await load();prefill();loadBoats();setInterval(()=>{if(document.visibilityState==='visible'&&!cfm)load()},30000);setInterval(loadBoats,600000)}
 try{K=localStorage.getItem('hl-k')||'';me=localStorage.getItem('hl-me')||''}catch(e){}
