@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Heavy Load</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE work: the shared heavy-load desk for Shazly and Mumtaz
+   IDEA the dispatch clipboard: one slip per LPO, island first
+   PICTURE the slip itself, with the boats that can take it right under the items
+   COLOUR white ground, ink #14212b, dark orange #c2410c for islands, green #15803d for boats in Malé
+   TYPE IBM Plex Sans throughout, heavy weights for island names
+   LAYOUT title + sticky search, tabs, then slips in one column (two on wide screens) */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f8,#0e161c);--card:light-dark(#ffffff,#16222b);--ink:light-dark(#14212b,#e6eef3);--mut:light-dark(#5b6b77,#93a6b3);--line:light-dark(#d8e0e6,#273741);--or:light-dark(#c2410c,#fb923c);--orS:light-dark(#fff1e8,#3a2214);--gr:#15803d;--rem:light-dark(#fff0b3,#3a3210);--remI:light-dark(#3b2a00,#fbe7a1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding-block:12px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:1.6rem;font-weight:800;margin:0;line-height:1.1}
+.sub{margin:2px 0 0;color:var(--mut);font-size:.8rem;font-weight:600}
+.sq{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding-block:8px}
+#q{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;border:2px solid var(--or);border-radius:10px;background:var(--card);color:var(--ink)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.tabs button{border:0;background:none;color:var(--ink);font:600 14px inherit;font-family:inherit;padding:10px 4px;cursor:pointer}
+.tabs button+button{border-left:1px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--or);color:#fff}
+.tabs em{font-style:normal;font-size:.75rem;margin-left:4px;opacity:.85}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px;margin-top:12px;align-items:start}
+.slip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px}
+.slip.s{border-left:4px solid #1d4ed8}.slip.h,.slip.c{border-left:4px solid #9ca3af}
+.hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.isl{font-weight:800;font-size:1.4rem;line-height:1.1;color:var(--or)}
+.tag{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;background:#fff4dc;color:#8a5c00}
+.tag.s{background:#e0ebff;color:#1e40af}.tag.h,.tag.c{background:#eceef1;color:#4b5563}
+.sr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline;margin-top:3px}
+.sup{font-weight:700;font-size:1.05rem}.lpo{font-weight:600;font-size:.9rem;white-space:nowrap}
+.tel{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:4px}.tel a{color:var(--or);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.items{margin-top:8px;font-weight:500;line-height:1.6}
+.lab{margin-top:12px;font-size:.72rem;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+.lab.g{color:var(--gr)}
+textarea.rm{width:100%;margin-top:6px;min-height:52px;border:2px solid #d97706;border-radius:9px;padding:8px 10px;font:500 15px/1.45 inherit;font-family:inherit;background:var(--rem);color:var(--remI);resize:vertical}
+.rmt{margin-top:6px;padding:8px 10px;border-radius:9px;background:var(--rem);color:var(--remI);font-weight:500}
+.meta{font-size:.74rem;color:var(--mut);margin-top:3px;text-align:right}
+details.old{font-size:.8rem;color:var(--mut);margin-top:4px}details.old summary{cursor:pointer;font-weight:600}
+.old .l{max-height:190px;overflow-y:auto}.old .r{padding:6px 0;border-top:1px dashed var(--line);color:var(--ink)}.old .r b{display:block;font-size:.72rem;color:var(--mut);font-weight:600}
+.last{margin-top:8px;font-size:.78rem;color:var(--or);background:var(--orS);border-radius:6px;padding:4px 8px;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-grid;grid-template-columns:auto auto;grid-template-areas:'n p' 'w w';column-gap:12px;align-items:center;padding:6px 14px;border-radius:14px;border:1.5px solid var(--or);color:var(--or);background:var(--card)}
+.chip.av{background:var(--gr);border-color:var(--gr);color:#fff}
+.chip b{grid-area:n;font-size:.98rem}.chip a{grid-area:p;color:inherit;font-weight:600;font-size:.84rem;text-underline-offset:2px}.chip small{grid-area:w;font-size:.7rem;opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+select,input{font:16px inherit;font-family:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.row select{flex:1}
+.b{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px inherit;font-family:inherit;cursor:pointer}
+.b.o{border-color:var(--or);color:var(--or)}.b.k{background:#1d4ed8;border-color:#1d4ed8;color:#fff}.b.g{background:var(--gr);border-color:var(--gr);color:#fff}
+.cf{margin-top:8px;padding:10px;border-radius:10px;background:#e0ebff;color:#1e3a8a;font-weight:600}
+.cf .row{margin-top:6px}
+.nb{display:grid;grid-template-columns:1fr 9em auto;gap:6px;margin-top:6px}
+.add{background:var(--card);border:1px dashed var(--or);border-radius:12px;padding:10px 13px;margin-top:12px}
+.add summary{cursor:pointer;font-weight:700;color:var(--or)}
+.f{display:grid;gap:8px;margin-top:10px}.f textarea{min-height:80px;font:16px inherit;font-family:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.err{color:var(--or);font-size:.85rem;min-height:1em}
+.empty{padding:28px;text-align:center;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#14212b;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}#toast.on{opacity:1}
+@media(max-width:520px){.nb{grid-template-columns:1fr 1fr}.nb .b{grid-column:1/-1;justify-content:center}}
+[hidden]{display:none!important}
+#gate{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}#gate form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(100%,340px);display:grid;gap:10px;text-align:center}#gate h2{margin:0;color:var(--or);font-size:1.4rem}#gate #gp{text-align:center;font-size:22px;letter-spacing:.3em}
+.back{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;margin-bottom:8px;border-radius:999px;background:#0c2f66;color:#fff;font-weight:600;font-size:.86rem;text-decoration:none}
+</style></head><body>
+<div class="wrap">
+<a class="back" href="./">‹ Delivery Tracker</a>
+<h1>Heavy Load</h1>
+<p class="sub">South Regional Department · Logistic Unit</p>
+<div class="sq"><input id="q" type="search" placeholder="Search island, LPO, supplier, boat, number…" autocomplete="off"></div>
+<div class="tabs" id="tabs"><button data-t="p" aria-pressed="true">Pending<em id="np"></em></button><button data-t="h" aria-pressed="false">On hold<em id="nh"></em></button><button data-t="s" aria-pressed="false">Sent<em id="ns"></em></button></div>
+<div id="list"><div class="empty">Loading…</div></div>
+<details class="add" id="add"><summary>+ Add a new LPO</summary>
+<form class="f" id="af"><input id="aL" placeholder="LPO number, e.g. 05401" inputmode="numeric"><input id="aI" placeholder="Island, e.g. M. Dhiggaru" list="isls"><datalist id="isls"></datalist><input id="aS" placeholder="Supplier"><input id="aP" placeholder="Supplier number(s), e.g. 7987222 / 3323564"><textarea id="aT" placeholder="Items, one per line, e.g. 3 Cupboard Filaa 18mm"></textarea><div class="err" id="aE"></div><button class="b g" type="submit">Add LPO</button></form></details>
+</div>
+
+<div id="toast"></div>
+<div id="gate"><form id="gf"><h2>Heavy Load</h2><input id="gn" placeholder="Your name" autocomplete="off"><input id="gp" type="password" inputmode="numeric" placeholder="Password" autocomplete="off"><div class="err" id="ge"></div><button class="b g" style="justify-content:center">Open</button></form></div>
+<script>
+{
+const ROUTES={"AA. Feridhoo":[["Green Line","7241234"],["Mas Roadhi","9841395"],["Hivvaru 4",""]],"M. Dhiggaru":[["Bonus 2","7583346"],["Asurumaa K7",""]],"ADh. Mahibadhoo":[["Haisam","9999850"],["Verona","9115253"]],"ADh. Dhidhdhoo":[["KANDU ROADHI","7700053"],["Khazana","7891514"],["Water 1","7773896"],["Sea Queen","7870330"]],"F. Nilandhoo":[["Kaamiyaabu 7","9993282"],["Faseyha",""],["DMMA Express",""],["Sea Queen","7870330"]],"M. Veyvah":[["BONUS 2","7583346"],["Asurumaa K7",""]],"M. Raiymandhoo":[["Bonus 2","7583346"],["Asurumaa K7",""]],"ADh. Kunburudhoo":[["Haisam","9999850"],["Verona","9115253"]],"Head Office Store":[["Ali Nazim – inform before delivery","7766990"]],"ADh. Omadhoo":[["Haisam","9999850"],["Verona","9115253"]],"ADh. Hangnaameedhoo":[["Haisam","9999850"],["Verona","9115253"],["Detour Jupiter",""]],"F. Magoodhoo":[["DMMA Express",""],["Kaamiyaab 7","9993282"],["Sea Queen","7870330"]],"AA. Bodufolhudhoo":[["Azum 4",""]],"Dh. Kudahuvadhoo":[["Beach Cruiser",""],["Bankaru Express",""],["Violet Boat",""],["Aailaa",""]],"ADh. Dhangethi":[["BBC Supply",""],["Black Coral","7445429"],["BBC",""]],"F. Dharanboodhoo":[["Sea Queen","7870330"]],"Th. Thimarafushi":[["Thaaj Boat","7705583"],["Vidhuvaru",""],["Office Dhoani","7909655"],["Nafa N-10","7777937"]],"AA. Rasdhoo":[["Coral Searex",""],["Laser","9777268"]],"AA. Ukulhas":[["Laser","9777268"]],"Dh. Meedhoo":[["Endheri",""],["DMMA Express",""]],"Th. Hirilandhoo":[["Ummeedhu",""],["Office Dhoani","7909655"],["Ummeedhu N-13",""]],"AA. Thoddoo":[["Nasru-1",""],["Nasru Speed-12",""]],"M. Kolhufushi":[["Asurumaa K7",""]],"K. Guraidhoo":[["Golden Rose",""]],"Th. Dhiyamigili":[["Magufahi",""],["Noofaru",""],["Office Dhoani","7909655"]],"Th. Kandoodhoo":[["Vidhuvaru",""],["Office Dhoani","7909655"]],"Th. Vilufushi":[["Vidhuvaru",""],["Office Dhoani","7909655"]],"V. Thinadhoo":[["Dream Speed (Speed Launch)",""],["Raasthaa",""],["Dream Speed-2",""]],"V. Fulidhoo":[["Al Niumath",""]],"ADh. Mandhoo":[["Verona",""]],"AA. Mathiveri":[["Coral Cruiser (speed boat)",""],["Hivvaru 4",""]],"Th. Omadhoo":[["Verona",""],["Maal Express N-12","9127823"],["Office Dhoani","7909655"]],"M. Naalaafushi":[["Bonus 2","7583346"],["Asurumaa K7",""]],"Dh. Maaenboodhoo":[["Aailaa",""]],"V. Felidhoo":[["Raasthaa",""]],"V. Rakeedhoo":[["Raasthaa",""]],"AA. Maalhos":[["Green Line","7241234"],["Mas Roadhi","9841395"]],"ADh. Fenfushi":[["Kandu Roadhi","7700053"]],"M. Muli":[["Bonus 2","7583346"],["DMMA Express",""]],"Th. Kinbidhoo":[["Ummeedhu",""],["Office Dhoani","7909655"],["Nafa N-10","7777937"]],"Th. Veymandoo":[["Ummeedhu",""],["Office Dhoani","7909655"],["Nafa N-10","7777937"]],"Dh. Hulhudheli":[["DMMA Express",""]],"Dh. Bandidhoo":[["DMMA Express",""]],"AA. Himandhoo":[["Mas Roadhi","9841395"]],"Dh. Rinbudhoo":[["DMMA Express",""]],"M. Mulah":[["DMMA Express",""]],"South Central":[["DMMA Express",""]],"Th. Buruni":[["Nafa N-10","7777937"],["Office Dhoani","7909655"]],"Th. Madifushi":[["Ishqu Baaru","9219100"],["Office Dhoani","7909655"]],"Dh. Atoll (3 islands)":[["DMMA Express",""]],"K. Gulhifalhu":[["Office Dhoani","7909655"]],"Th. Guraidhoo":[["Office Dhoani","7909655"]],"Th. Atoll (12 islands)":[["Office Dhoani","7909655"]],"Th. Gaadhiffushi":[["Office Dhoani","7909655"]],"Th. Vandhoo":[["Office Dhoani","7909655"]],"F. Feeali":[["Sea Queen","7870330"]],"F. Bileiydhoo":[["Sea Queen","7870330"]],"M. Kolhufushi / M. Mulah":[["Asurumaa K7",""]],"M. Maduvvari":[["Asurumaa K7",""]]};
+const PL={north:'Malé North Harbour',sw:'Malé SW Harbour',male:'Malé Harbour',hulhumale:'Hulhumalé',thilafushi:'Thilafushi'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fmt=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+const hm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const API='';let K='',me='',L={},XB={},ST={},names={},tab='p',cfm=null,nbOpen=null,ready=false;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+const who=id=>id||'';
+const by=id=>who(id)?' · '+esc(who(id)):'';
+function boatsFor(i){const out=[],seen=new Set();const push=(n,p)=>{const k=p||slug(n);if(!n||seen.has(k))return;seen.add(k);out.push([n,p||''])};(ROUTES[i]||[]).forEach(([n,p])=>push(n,p));Object.values(XB).filter(b=>b.i===i).forEach(b=>push(b.n,b.p));return out}
+const stOf=n=>ST[slug(n)];
+const inMale=n=>{const s=stOf(n);return s&&PL[s.s]?s:null};
+function chips(h){const B=boatsFor(h.i);const av=B.filter(([n])=>inMale(n)),rec=B.filter(([n])=>!inMale(n));
+ const c=(n,p,cls,w)=>`<span class="chip ${cls}"><b>⛴ ${esc(n)}</b>${p?`<a href="tel:+960${esc(p)}">${esc(p)}</a>`:''}${w?`<small>${esc(w)}</small>`:''}</span>`;
+ const at=Math.max(0,...Object.values(ST).map(s=>s.at||0));
+ let o='';
+ if(av.length)o+=`<div class="lab g">Available in Malé now${at?' · '+esc(fmt(at)):''}</div><div class="chips">${av.map(([n,p])=>c(n,p,'av',PL[inMale(n).s])).join('')}</div>`;
+ if(rec.length)o+=`<div class="lab">Boats used recently</div><div class="chips">${rec.map(([n,p])=>{const s=stOf(n);return c(n,p,'',s&&s.s==='away'&&s.note?'Last seen '+s.note+(s.at?' · '+hm(s.at):''):s&&s.s==='none'?'Position not identified':'')}).join('')}</div>`;
+ return o}
+function card(h){
+ const st=h.st||'p',tg={p:'Pending',h:'On hold'+(h.holdAt?' · '+fmt(h.holdAt):''),s:'Sent'+(h.sentAt?' · '+fmt(h.sentAt):''),c:'Cancelled'+(h.canAt?' · '+fmt(h.canAt):'')}[st];
+ const B=boatsFor(h.i),cur=h.boat&&h.boat.n||'',log=(h.log||[]).filter(x=>x&&x.v);
+ let o=`<article class="slip ${st}" data-l="${esc(h.l)}"><div class="hd"><div class="isl">${esc(h.i)}</div><span class="tag ${st}">${esc(tg)}</span></div>
+ <div class="sr"><span class="sup">${esc(h.s)}</span><span class="lpo">LPO/2026/${esc(h.l)}</span></div>
+ ${(h.sp||[]).length?`<div class="tel">${h.sp.slice().sort((a,b)=>(a[0]==='3'?0:1)-(b[0]==='3'?0:1)).map(p=>`<a href="tel:+960${esc(p)}">${esc(p)}</a>`).join(' / ')}</div>`:''}
+ <div class="items">${(h.t||[]).map(esc).join('<br>')}</div>
+ <div class="lab">Remarks</div>`;
+ o+=st==='c'?(h.rem?`<div class="rmt">${esc(h.rem)}</div>`:''):`<textarea class="rm" data-rm="${esc(h.l)}" rows="2">${esc(h.rem||'')}</textarea>`;
+ if(h.remAt)o+=`<div class="meta">Updated ${esc(fmt(h.remAt))}${h.remBy&&who(h.remBy)?' · edited by '+esc(who(h.remBy)):''}</div>`;
+ if(log.length)o+=`<details class="old"><summary>Earlier remarks (${log.length})</summary><div class="l">${log.map(x=>`<div class="r"><b>${esc(x.t?fmt(x.t):'')}${x.by&&who(x.by)?' · '+esc(who(x.by)):''}</b>${esc(x.v)}</div>`).join('')}</div></details>`;
+ if(h.last)o+=`<div class="last">Last: ${esc(h.last.w)}${h.last.t?' · '+esc(fmt(h.last.t)):''}${by(h.last.by)}</div>`;
+ if(st==='c')return o+'</article>';
+ if(st!=='s')o+=chips(h);
+ o+=`<div class="lab">${st==='s'?'Sent on':'Loaded boat'}</div><div class="row"><select data-bs="${esc(h.l)}"><option value="">Choose boat…</option>${B.map(([n,p])=>`<option value="${esc(n)}|${esc(p)}"${n===cur?' selected':''}>${esc(n)}${p?' · '+esc(p):''}</option>`).join('')}${cur&&!B.some(([n])=>n===cur)?`<option selected value="${esc(cur)}|${esc(h.boat.p||'')}">${esc(cur)}</option>`:''}</select><button class="b o" data-nb="${esc(h.l)}">+ Boat</button></div>`;
+ if(nbOpen===h.l)o+=`<form class="nb" data-nf="${esc(h.l)}"><input id="nbN" placeholder="Boat name"><input id="nbP" placeholder="Number" inputmode="numeric"><button class="b g">Save</button></form>`;
+ if(cfm&&cfm.l===h.l){const bn=cur;o+=`<div class="cf">${cfm.a==='s'?(bn?`Sent on ${esc(bn)}?`:'No boat chosen. Mark as sent anyway?'):cfm.a==='u'?'Move back to Pending?':''}<div class="row"><button class="b k" data-yes="${esc(h.l)}">Yes</button><button class="b" data-no="1">Cancel</button></div></div>`}
+ else o+=`<div class="row">${st==='s'?`<button class="b" data-un="${esc(h.l)}">Undo sent</button>`:`<button class="b" data-ho="${esc(h.l)}">${st==='h'?'Back to pending':'Put on hold'}</button><button class="b k" data-se="${esc(h.l)}">✓ Mark sent</button>`}</div>`;
+ return o+'</article>'}
+function render(){
+ if(!ready)return;
+ const a=document.activeElement;if(a&&a.matches&&a.matches('textarea.rm,.nb input')){a.addEventListener('blur',()=>setTimeout(render,50),{once:true});return}
+ const q=$('#q').value.trim().toLowerCase(),A=Object.values(L);
+ const hay=h=>[h.l,'lpo/2026/'+h.l,h.i,h.s,(h.sp||[]).join(' '),(h.t||[]).join(' '),h.rem,h.boat&&h.boat.n,h.boat&&h.boat.p,boatsFor(h.i).map(x=>x.join(' ')).join(' ')].join(' ').toLowerCase();
+ const inTab=h=>tab==='s'?(h.st==='s'||h.st==='c'):(h.st||'p')===tab;
+ $('#np').textContent=A.filter(h=>(h.st||'p')==='p').length;$('#nh').textContent=A.filter(h=>h.st==='h').length;$('#ns').textContent=A.filter(h=>h.st==='s'||h.st==='c').length;
+ const R=A.filter(inTab).filter(h=>!q||hay(h).includes(q)).sort(tab==='s'?(x,y)=>(y.sentAt||y.canAt||0)-(x.sentAt||x.canAt||0):(x,y)=>x.i.localeCompare(y.i)||x.l.localeCompare(y.l));
+ $('#list').innerHTML=R.map(card).join('')||`<div class="empty">${q?'Nothing matches.':tab==='p'?'Nothing pending.':tab==='h'?'Nothing on hold.':'Nothing sent yet.'}</div>`;
+ $('#add').hidden=tab!=='p';
+ $('#isls').innerHTML=Object.keys(ROUTES).filter(i=>/^[A-Z][A-Za-z]*\. /.test(i)).sort().map(i=>`<option value="${esc(i)}">`).join('')}
+async function call(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({k:K},body))});const j=await r.json();if(!j.ok)throw new Error(j.err||'error');if(j.items){const n={};j.items.forEach(o=>n[o.l]=o);L=n;ready=true}return j}
+async function put(l,data,msg){Object.assign(L[l]||{},data);render();try{await call({op:'update',l,data});if(msg)toast(msg);render();return true}catch(e){toast('Could not save – check the connection');load();return false}}
+const now=()=>Date.now();const lastW=w=>({w,t:now(),by:me});
+document.addEventListener('change',e=>{
+ const r=e.target.closest('[data-rm]');if(r){const l=r.dataset.rm,h=L[l],v=r.value.trim();if(!h||v===(h.rem||'').trim())return;const log=(h.rem?[{v:h.rem,t:h.remAt||0,by:h.remBy||''}]:[]).concat(h.log||[]);put(l,{rem:v,remAt:now(),remBy:me,log,last:lastW('Remark updated')},'Remark saved');return}
+ const s=e.target.closest('[data-bs]');if(s){const l=s.dataset.bs,[n,p]=s.value.split('|');put(l,{boat:n?{n,p:p||''}:null,last:lastW(n?'Boat chosen: '+n:'Boat cleared')},n?'Boat saved':'')}
+});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;cfm=null;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render();return}
+ const nb=e.target.closest('[data-nb]');if(nb){nbOpen=nbOpen===nb.dataset.nb?null:nb.dataset.nb;render();const i=$('#nbN');if(i)i.focus();return}
+ const ho=e.target.closest('[data-ho]');if(ho){const l=ho.dataset.ho,h=L[l];h.st==='h'?put(l,{st:'p',holdAt:0,last:lastW('Back to pending')}):put(l,{st:'h',holdAt:now(),last:lastW('Put on hold')});return}
+ const se=e.target.closest('[data-se]');if(se){cfm={l:se.dataset.se,a:'s'};render();return}
+ const un=e.target.closest('[data-un]');if(un){cfm={l:un.dataset.un,a:'u'};render();return}
+ if(e.target.closest('[data-no]')){cfm=null;render();return}
+ const y=e.target.closest('[data-yes]');if(y){const l=y.dataset.yes,h=L[l],a=cfm&&cfm.a;cfm=null;
+  if(a==='s')put(l,{st:'s',sentAt:now(),sentBy:me,last:lastW('Marked sent'+(h.boat&&h.boat.n?' on '+h.boat.n:''))},'Marked sent');
+  else put(l,{st:'p',sentAt:0,sentBy:'',last:lastW('Sent undone')},'Back to pending');render()}
+});
+document.addEventListener('submit',async e=>{
+ const nf=e.target.closest('[data-nf]');if(nf){e.preventDefault();const l=nf.dataset.nf,h=L[l],n=$('#nbN').value.trim(),p=$('#nbP').value.replace(/\D/g,'');if(!n){toast('Type the boat name');return}if(p&&p.length!==7){toast('Number must be 7 digits');return}
+  nbOpen=null;await put(l,{boat:{n,p},last:lastW('Boat added: '+n)},'Boat saved');render();return}
+ if(e.target.id==='af'){e.preventDefault();const l=$('#aL').value.replace(/\D/g,''),i=$('#aI').value.trim(),s=$('#aS').value.trim(),sp=$('#aP').value.split(/[^0-9]+/).filter(x=>x.length===7),t=$('#aT').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  if(!l||!i||!s||!t.length){$('#aE').textContent='LPO number, island, supplier and items are needed.';return}
+  if(L[l]){$('#aE').textContent='LPO/2026/'+l+' is already on the list.';return}
+  try{await call({op:'add',o:{l,i,s,sp,t,st:'p',rem:'',remAt:0,remBy:'',log:[],boat:null,addAt:now(),addBy:me,last:lastW('Added')}});$('#af').reset();$('#aE').textContent='';$('#add').open=false;toast('LPO added');render()}catch(err){$('#aE').textContent=err.message==='exists'?'LPO/2026/'+l+' is already on the list.':'Could not add – check the connection.'}}
+});
+$('#q').addEventListener('input',render);
+async function load(){try{const r=await fetch(API+'?k='+encodeURIComponent(K)+'&t='+now());const j=await r.json();if(!j.ok){if(j.err==='password'){K='';try{localStorage.removeItem('hl-k')}catch(e){}$('#gate').hidden=false}return}const n={};j.items.forEach(o=>n[o.l]=o);L=n;ready=true;render()}catch(e){if(!ready)$('#list').innerHTML='<div class="empty">Can\'t reach the list right now.</div>'}}
+async function loadBoats(){try{const r=await fetch('boats-status.json?t='+now());const d=await r.json();const n={};for(const k in d)if(k!=='_maybe'&&d[k]&&d[k].s)n[k]=d[k];ST=n;render()}catch(e){}}
+async function start(){$('#gate').hidden=true;await load();loadBoats();setInterval(()=>{if(document.visibilityState==='visible'&&!cfm)load()},30000);setInterval(loadBoats,600000)}
+try{K=localStorage.getItem('hl-k')||'';me=localStorage.getItem('hl-me')||''}catch(e){}
+if(me)$('#gn').value=me;
+$('#gf').addEventListener('submit',async e=>{e.preventDefault();const k=$('#gp').value.replace(/\D/g,''),n=$('#gn').value.trim();if(!n){$('#ge').textContent='Type your name';return}$('#ge').textContent='Checking…';
+ try{const r=await fetch(API+'?k='+encodeURIComponent(k)+'&t='+now());const j=await r.json();if(!j.ok){$('#ge').textContent='Wrong password';$('#gp').value='';return}K=k;me=n;try{localStorage.setItem('hl-k',k);localStorage.setItem('hl-me',n)}catch(err){}start()}catch(err){$('#ge').textContent='Can\'t connect. Try again.'}});
+if(K&&me)start();
+}
+</script>
+</body></html>
