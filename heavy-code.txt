@@ -51,6 +51,7 @@ function out_(o) {
 }
 
 function doGet(e) {
+  if (e.parameter.view === '1') return out_({ok: true, items: items_(sheet_())});
   if ((e.parameter.k || '') !== PASS) return out_({ok: false, err: 'password'});
   return out_({ok: true, items: items_(sheet_())});
 }

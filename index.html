@@ -429,5 +429,32 @@ const bstat={};DATA.forEach(r=>{(bstat[r.boat]??={isl:new Set(),last:'',n:0});bs
 $('boats').innerHTML=boats.map(b=>`<div class="boat"><span class="bn">${esc(b)}</span>${CONTACTS[b]?`<span class="tel">${CONTACTS[b]}</span>`:'<span class="bs">No contact saved</span>'}<span class="bs">${[...bstat[b].isl].join(', ')}</span><span class="bs">Last sent ${bstat[b].last} · ${bstat[b].n} items</span></div>`).join('');
 $('foot').textContent=`Prepared by Shazly Ali, Assistant Officer · Checked by Mohamed Shafiu, Assistant Service Manager · Updated ${UPDATED}`;
 </script>
+<script>
+(function(){
+const API='https://script.google.com/macros/s/AKfycby0f5RCanDXvUWKzgqtW9vcSX4ehTdDUjcwiz6HzdX18cMFal5IYIClLO051VqwWahfSw/exec?view=1';
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const f=t=>{const d=new Date(t);return d.getDate()+' '+M[d.getMonth()]+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function apply(items){
+ HLD.BASE=items.map(x=>{const o={l:x.l,i:x.i,s:x.s,t:x.t||[]};if(x.st==='s'&&x.boat&&x.boat.n)o.sent=x.boat.n;return o});
+ HST.added=[];['marks','hold','cancel','notes','remt','act','remlog','boat'].forEach(k=>HST[k]={});
+ items.forEach(x=>{
+  if(x.sp&&x.sp.length)HLD.SUP[x.s]=x.sp;
+  if(x.boat&&x.boat.n){const B=HLD.BOATS[x.i]=HLD.BOATS[x.i]||[];let k=B.findIndex(b=>b[0].toLowerCase()===x.boat.n.toLowerCase()||(x.boat.p&&b[1]===x.boat.p));if(k<0){B.push([x.boat.n,x.boat.p||'']);k=B.length-1}HST.boat[x.l]=k}
+  if(x.st==='s')HST.marks[x.l]=x.sentAt?f(x.sentAt):'Sent';
+  if(x.st==='h')HST.hold[x.l]=x.holdAt?f(x.holdAt):'On hold';
+  if(x.st==='c')HST.cancel[x.l]=x.canAt?f(x.canAt):'Cancelled';
+  if(x.rem)HST.notes[x.l]=x.rem;
+  if(x.remAt)HST.remt[x.l]=x.remAt;
+  if(x.last&&x.last.w)HST.act[x.l]={t:x.last.t||0,w:x.last.w+(x.last.by?' · '+x.last.by:'')};
+  if(x.log&&x.log.length)HST.remlog[x.l]=x.log.map(g=>({t:g.t,v:g.v,by:g.by}));
+ });
+ HLD.ST=HST;HL.splice(0,HL.length,...HLD.BASE);
+ try{$('hn').textContent='· '+HL.filter(h=>!(h.sent||HST.marks[h.l]||HST.hold[h.l]||HST.cancel[h.l])).length+' pending'}catch(e){}
+ try{if(state.mode)render();else drawTabs()}catch(e){}
+}
+function load(){fetch(API,{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.items))apply(j.items)}).catch(()=>{})}
+load();setInterval(load,60000);
+})();
+</script>
 <script data-goatcounter="https://southcentral-logistics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
