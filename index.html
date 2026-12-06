@@ -327,7 +327,7 @@ function hMsg(h){const bt=hBoatOf(h),B=HLD.BOATS[h.i]||[];let w;
  else w=`Island: ${h.i}\nBoat Name: Will be informed soon`;
  const act=h.i==='Head Office Store'?'Please deliver the above items to the Head Office Store.':'Please load the above items to the boat.';
  return HLD.ST.rems[h.l]||`Regarding the following order:\n\nPO: LPO/2026/${h.l}\nItems:\n${h.t.map(qf).join('\n')}\n\n${w}\n\n${act}\nKindly inform me before or at the time of delivery.\n\nThank you.\nShazly Ali – STELCO Logistics\nContact: 7803278`}
-const EMAILED={"04959":"6 Dec","05314":"3 Dec","04626":"6 Dec","04486":"6 Dec","04918":"1 Dec","04517":"1 Dec","05044":"1 Dec","04205":"30 Nov","04495":"30 Nov","04507":"30 Nov","04627":"30 Nov","04637":"30 Nov","04639":"30 Nov","04397":"29 Nov"};
+const EMAILED={"05355":"6 Dec","04959":"6 Dec","05314":"3 Dec","04626":"6 Dec","04486":"6 Dec","04918":"1 Dec","04517":"1 Dec","05044":"1 Dec","04205":"30 Nov","04495":"30 Nov","04507":"30 Nov","04627":"30 Nov","04637":"30 Nov","04639":"30 Nov","04397":"29 Nov"};
 const MONF=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function hSentDay(h){const t=(HLD.ST.marks[h.l]||'')+' '+(h.n||'');const m=/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/.exec(t);if(!m){const r=(typeof DATA!=='undefined'?DATA:[]).find(r=>JSON.stringify(r).includes('/'+h.l));const d=r&&/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(r.date||'');return d?+d[1]+' '+MONF[+d[2]-1]+' '+d[3]:''}const mi=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[2]);return +m[1]+' '+MONF[mi]+' 2026'}
 function hChips(h,on){
