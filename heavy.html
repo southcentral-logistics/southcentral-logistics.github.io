@@ -94,7 +94,7 @@ const API='https://script.google.com/macros/s/AKfycby0f5RCanDXvUWKzgqtW9vcSX4ehT
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
 const who=id=>id||'';
 const by=id=>who(id)?' · '+esc(who(id)):'';
-function boatsFor(i){const out=[],seen=new Set();const push=(n,p)=>{const k=p||slug(n);if(!n||seen.has(k))return;seen.add(k);out.push([n,p||''])};(ROUTES[i]||[]).forEach(([n,p])=>push(n,p));Object.values(XB).filter(b=>b.i===i).forEach(b=>push(b.n,b.p));return out}
+function boatsFor(i){const out=[],seen=new Set();const push=(n,p)=>{const k=p||slug(n);if(!n||seen.has(k))return;seen.add(k);out.push([n,p||''])};(ROUTES[i]||[]).forEach(([n,p])=>push(n,p));Object.values(XB).filter(b=>b.i===i).forEach(b=>push(b.n,b.p));push('Office Dhoani (Handheygiri)','7909655');return out}
 const stOf=n=>ST[slug(n)];
 const inMale=n=>{const s=stOf(n);return s&&PL[s.s]?s:null};
 function chips(h){const B=boatsFor(h.i);const av=B.filter(([n])=>inMale(n)),rec=B.filter(([n])=>!inMale(n));
@@ -114,8 +114,7 @@ function card(h){
 `;
  if(st==='p'||st==='h')o+=itEd===h.l?`<textarea class="ited" data-it="${esc(h.l)}" rows="${Math.max(2,(h.t||[]).length+1)}">${esc((h.t||[]).join('\n'))}</textarea>`:`<button class="b ite" data-eit="${esc(h.l)}">✎ Items</button>`;
  const done=st==='s'||st==='c';
- if(!done||h.rem)o+=`<div class="lab">Remarks</div>`;
- o+=done?(h.rem?`<div class="rmt">${esc(h.rem)}</div>`:''):`<textarea class="rm" data-rm="${esc(h.l)}" rows="2">${esc(h.rem||'')}</textarea>`;
+ if(!done)o+=`<div class="lab">Remarks</div><textarea class="rm" data-rm="${esc(h.l)}" rows="2">${esc(h.rem||'')}</textarea>`;
  if(!done&&h.remAt)o+=`<div class="meta">Updated ${esc(fmt(h.remAt))}${h.remBy&&who(h.remBy)?' · edited by '+esc(who(h.remBy)):''}</div>`;
  if(!done&&log.length)o+=`<details class="old"><summary>Earlier remarks (${log.length})</summary><div class="l">${log.map(x=>`<div class="r"><b>${esc(x.t?fmt(x.t):'')}${x.by&&who(x.by)?' · '+esc(who(x.by)):''}</b>${esc(x.v)}</div>`).join('')}</div></details>`;
  if(!done&&h.last)o+=`<div class="last">Last: ${esc(h.last.w)}${h.last.t?' · '+esc(fmt(h.last.t)):''}${by(h.last.by)}</div>`;
