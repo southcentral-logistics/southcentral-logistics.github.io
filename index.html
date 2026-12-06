@@ -452,7 +452,7 @@ function apply(items){
  try{$('hn').textContent='· '+HL.filter(h=>!(h.sent||HST.marks[h.l]||HST.hold[h.l]||HST.cancel[h.l])).length+' pending'}catch(e){}
  try{if(state.mode)render();else drawTabs()}catch(e){}
 }
-function load(){fetch(API,{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.items))apply(j.items)}).catch(()=>{})}
+function load(){fetch(API+'&t='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok&&Array.isArray(j.items))apply(j.items)}).catch(()=>{})}
 load();setInterval(load,60000);
 })();
 </script>
