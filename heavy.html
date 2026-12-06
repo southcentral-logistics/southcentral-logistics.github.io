@@ -203,7 +203,7 @@ async function start(){$('#gate').hidden=true;await load();prefill();loadBoats()
 try{K=localStorage.getItem('hl-k')||'';me=localStorage.getItem('hl-me')||''}catch(e){}
 {const h=decodeURIComponent(new URLSearchParams(location.search).get('name')||(location.hash||'').slice(1)).replace(/[^A-Za-z ]/g,'').trim();if(h){me=h.charAt(0).toUpperCase()+h.slice(1);try{localStorage.setItem('hl-me',me)}catch(e){}$('#gn').readOnly=true}}
 if(me)$('#gn').value=me;
-if(/^shazly$/i.test(me))$('#back').hidden=false;
+if(/^(shazly|shafiu)$/i.test(me))$('#back').hidden=false;
 if(me)$('#bb').href='boats.html?from=heavy&name='+encodeURIComponent(me);
 $('#gf').addEventListener('submit',async e=>{e.preventDefault();const k=$('#gp').value.replace(/\D/g,''),n=$('#gn').value.trim();if(!n){$('#ge').textContent='Type your name';return}if(!API){$('#ge').textContent='Not connected to the sheet yet';return}$('#ge').textContent='Checking…';
  try{const r=await fetch(API+'?k='+encodeURIComponent(k)+'&t='+now());const j=await r.json();if(!j.ok){$('#ge').textContent='Wrong password';$('#gp').value='';return}K=k;me=n;try{localStorage.setItem('hl-k',k);localStorage.setItem('hl-me',n)}catch(err){}start()}catch(err){$('#ge').textContent='Can\'t connect. Try again.'}});
