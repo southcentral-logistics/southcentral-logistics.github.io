@@ -66,6 +66,7 @@ select.need{outline:3px solid #c2410c}
 #gate{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}#gate form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(100%,340px);display:grid;gap:10px;text-align:center}#gate h2{margin:0;color:var(--or);font-size:1.4rem}#gate #gp{text-align:center;font-size:22px;letter-spacing:.3em}
 .back{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;margin-bottom:8px;border-radius:999px;background:#0c2f66;color:#fff;font-weight:600;font-size:.86rem;text-decoration:none}
 .ite{margin-top:6px;font-size:.8rem;padding:4px 10px}.ited{width:100%;margin-top:6px;font:inherit;padding:8px;border:2px solid #c2410c;border-radius:8px;background:var(--card,#fff);color:inherit}
+.sentok{margin-top:10px;padding:10px 12px;border-radius:10px;background:#e8f5ec;color:#14532d;font-size:1rem;line-height:1.5}.sentok a{color:#14532d}
 </style></head><body>
 <div class="wrap">
 <div class="navb"><a class="back" id="back" href="./" hidden>‹ Delivery Tracker</a> <a class="back" id="bb" href="boats.html?from=heavy">⛴ Boat Board</a></div>
@@ -119,7 +120,7 @@ function card(h){
  if(!done&&log.length)o+=`<details class="old"><summary>Earlier remarks (${log.length})</summary><div class="l">${log.map(x=>`<div class="r"><b>${esc(x.t?fmt(x.t):'')}${x.by&&who(x.by)?' · '+esc(who(x.by)):''}</b>${esc(x.v)}</div>`).join('')}</div></details>`;
  if(!done&&h.last)o+=`<div class="last">Last: ${esc(h.last.w)}${h.last.t?' · '+esc(fmt(h.last.t)):''}${by(h.last.by)}</div>`;
  if(st==='c')return o+'</article>';
- if(st==='s'){o+=`<div class="lab">Sent on</div><div class="sb">${cur?esc(cur)+(h.boat.p?' · <a href="tel:+960'+esc(h.boat.p)+'">'+esc(h.boat.p)+'</a>':''):'—'}</div>`;
+ if(st==='s'){o+=`<div class="sentok">✅ Sent${cur?` on <b>${esc(cur)}</b>`+(h.boat.p?' (<a href="tel:+960'+esc(h.boat.p)+'">'+esc(h.boat.p)+'</a>)':''):''}${h.sentAt?`<br>on <b>${new Date(h.sentAt).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Indian/Maldives'})}</b>`:''}</div>`;
   if(h.sentBy&&who(h.sentBy))o+=`<div class="meta">Marked sent by ${esc(who(h.sentBy))}</div>`;
   o+=cfm&&cfm.l===h.l?`<div class="cf">Move back to Pending?<div class="row"><button class="b k" data-yes="${esc(h.l)}">Yes</button><button class="b" data-no="1">Cancel</button></div></div>`:`<div class="row"><button class="b" data-un="${esc(h.l)}">Undo sent</button></div>`;
   return o+'</article>'}
