@@ -17,7 +17,7 @@ h1{font-size:1.6rem;font-weight:800;margin:0;line-height:1.1}
 .sub{margin:2px 0 0;color:var(--mut);font-size:.8rem;font-weight:600}
 .sq{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);padding-block:8px}
 #q{width:100%;font:16px inherit;font-family:inherit;padding:11px 12px;border:2px solid var(--or);border-radius:10px;background:var(--card);color:var(--ink)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .tabs button{border:0;background:none;color:var(--ink);font:600 14px inherit;font-family:inherit;padding:10px 4px;cursor:pointer}
 .tabs button+button{border-left:1px solid var(--line)}
 .tabs button[aria-pressed=true]{background:var(--or);color:#fff}
@@ -73,7 +73,7 @@ select.need{outline:3px solid #c2410c}
 <h1>Heavy Load</h1>
 <p class="sub">South Regional Department · Logistic Unit</p>
 <div class="sq"><input id="q" type="search" placeholder="Search island, LPO, supplier, boat, number…" autocomplete="off"></div>
-<div class="tabs" id="tabs"><button data-t="p" aria-pressed="true">Pending<em id="np"></em></button><button data-t="h" aria-pressed="false">On hold<em id="nh"></em></button><button data-t="s" aria-pressed="false">Sent<em id="ns"></em></button></div>
+<div class="tabs" id="tabs"><button data-t="p" aria-pressed="true">Pending<em id="np"></em></button><button data-t="h" aria-pressed="false">On hold<em id="nh"></em></button><button data-t="s" aria-pressed="false">Sent<em id="ns"></em></button><button data-t="c" aria-pressed="false">Cancelled<em id="nc"></em></button></div>
 <div id="list"><div class="empty">Loading…</div></div>
 <details class="add" id="add"><summary>+ Add a new LPO</summary>
 <form class="f" id="af"><label class="b o" style="justify-content:center;cursor:pointer">📷 Scan LPO (photo or PDF)<input id="scan" type="file" accept="image/*,application/pdf" hidden></label><div class="err" id="sE"></div><input id="aL" placeholder="LPO number, e.g. 05401" inputmode="numeric"><input id="aI" placeholder="Island, e.g. M. Dhiggaru" list="isls"><datalist id="isls"></datalist><input id="aS" placeholder="Supplier"><input id="aP" placeholder="Supplier number(s), e.g. 7987222 / 3323564"><textarea id="aT" placeholder="Items, one per line, e.g. 3 Cupboard Filaa 18mm"></textarea><div class="err" id="aE"></div><button class="b g" type="submit">Add LPO</button></form></details>
@@ -135,10 +135,10 @@ function render(){
  const a=document.activeElement;if(a&&a.matches&&a.matches('textarea.rm,.nb input')){a.addEventListener('blur',()=>setTimeout(render,50),{once:true});return}
  const q=$('#q').value.trim().toLowerCase(),A=Object.values(L);
  const hay=h=>[h.l,'lpo/2026/'+h.l,h.i,h.s,(h.sp||[]).join(' '),(h.t||[]).join(' '),h.rem,h.boat&&h.boat.n,h.boat&&h.boat.p,boatsFor(h.i).map(x=>x.join(' ')).join(' ')].join(' ').toLowerCase();
- const inTab=h=>tab==='s'?(h.st==='s'||h.st==='c'):(h.st||'p')===tab;
- $('#np').textContent=A.filter(h=>(h.st||'p')==='p').length;$('#nh').textContent=A.filter(h=>h.st==='h').length;$('#ns').textContent=A.filter(h=>h.st==='s'||h.st==='c').length;
- const R=A.filter(inTab).filter(h=>!q||hay(h).includes(q)).sort(tab==='s'?(x,y)=>(y.sentAt||y.canAt||0)-(x.sentAt||x.canAt||0):(x,y)=>x.i.localeCompare(y.i)||x.l.localeCompare(y.l));
- $('#list').innerHTML=R.map(card).join('')||`<div class="empty">${q?'Nothing matches.':tab==='p'?'Nothing pending.':tab==='h'?'Nothing on hold.':'Nothing sent yet.'}</div>`;
+ const inTab=h=>(h.st||'p')===tab;
+ $('#np').textContent=A.filter(h=>(h.st||'p')==='p').length;$('#nh').textContent=A.filter(h=>h.st==='h').length;$('#ns').textContent=A.filter(h=>h.st==='s').length;$('#nc').textContent=A.filter(h=>h.st==='c').length;
+ const R=A.filter(inTab).filter(h=>!q||hay(h).includes(q)).sort(tab==='s'||tab==='c'?(x,y)=>(y.sentAt||y.canAt||0)-(x.sentAt||x.canAt||0):(x,y)=>x.i.localeCompare(y.i)||x.l.localeCompare(y.l));
+ $('#list').innerHTML=R.map(card).join('')||`<div class="empty">${q?'Nothing matches.':tab==='p'?'Nothing pending.':tab==='h'?'Nothing on hold.':tab==='c'?'Nothing cancelled.':'Nothing sent yet.'}</div>`;
  $('#add').hidden=tab!=='p';
  $('#isls').innerHTML=Object.keys(ROUTES).filter(i=>/^[A-Z][A-Za-z]*\. /.test(i)).sort().map(i=>`<option value="${esc(i)}">`).join('')}
 async function call(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({k:K},body))});const j=await r.json();if(!j.ok)throw new Error(j.err||'error');if(j.items){const n={};j.items.forEach(o=>n[o.l]=o);L=n;ready=true}return j}
