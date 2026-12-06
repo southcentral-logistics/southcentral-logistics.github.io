@@ -158,6 +158,7 @@ const GO=Object.keys(PL);
 const IC={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>',tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPD=b=>/speed/i.test(b.t||'')?1:0;
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const dayOf=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const today=()=>dayOf(Date.now());
@@ -190,7 +191,7 @@ function render(){
  const {ex,f}=match(q);const ex0=ex;
  const av=BOATS.filter(b=>st(b).k==='go'&&f(b));
  const HO={north:0,sw:1,other:1,hulhumale:2,thilafushi:3,male:0};
- av.sort((a,c)=>(HO[st(a).s.s]??9)-(HO[st(c).s.s]??9)||a.n.localeCompare(c.n));
+ av.sort((a,c)=>SPD(a)-SPD(c)||(HO[st(a).s.s]??9)-(HO[st(c).s.s]??9)||a.n.localeCompare(c.n));
  $('#bsub').innerHTML=cntTxt(av);
  {const d=new Date(),wd=d.toLocaleDateString('en-GB',{weekday:'long'}),el=$('#dt'),row=$('#tl');el.textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', '+wd;if(row.scrollWidth>row.clientWidth+1)el.textContent=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()+', '+wd;}
  const box=(b,go,ex2)=>{const ex=ex2===undefined?ex0:ex2;const {k,s}=st(b);return `<div class="bx${go?'':' off'}">
@@ -200,19 +201,19 @@ function render(){
  </div>`};
  if(q.includes(',')){
   const terms=[...new Set(q.split(',').map(s=>s.trim()).filter(Boolean))],tot=new Set();let html='';
-  terms.forEach(t=>{const m=match(t);const a=BOATS.filter(b=>st(b).k==='go'&&m.f(b)).sort((x,y)=>(HO[st(x).s.s]??9)-(HO[st(y).s.s]??9)||x.n.localeCompare(y.n));a.forEach(b=>tot.add(b.n));
+  terms.forEach(t=>{const m=match(t);const a=BOATS.filter(b=>st(b).k==='go'&&m.f(b)).sort((x,y)=>SPD(x)-SPD(y)||(HO[st(x).s.s]??9)-(HO[st(y).s.s]??9)||x.n.localeCompare(y.n));a.forEach(b=>tot.add(b.n));
    const lab=m.ex||t;html+=`<div class="gh" style="--ac:${ATC[atl(m.ex||'')]||'#2cc4c4'}">${esc(lab)}<span>${a.length?a.length+' boat'+(a.length>1?'s':'')+' in Malé':'no boat in Malé yet'}</span></div>`+a.map(b=>box(b,1,m.ex||null)).join('')});
   $('#avail').innerHTML=html;
   $('#bsub').innerHTML=cntTxt(BOATS.filter(b=>tot.has(b.n)));
   $('#legend').innerHTML=Object.keys(ATN).filter(a=>isl.some(i=>atl(i)===a)).map(a=>`<span class="ac" style="--ac:${ATC[a]}">${a}. ${ATN[a]}</span>`).join('');
   $('#oth').hidden=true;return;
  }
- const rest=q?BOATS.filter(b=>f(b)&&st(b).k!=='go').sort((a,c)=>(ex?a.i.indexOf(ex)-c.i.indexOf(ex):0)||c.k-a.k||a.n.localeCompare(c.n)):[];
+ const rest=q?BOATS.filter(b=>f(b)&&st(b).k!=='go').sort((a,c)=>SPD(a)-SPD(c)||(ex?a.i.indexOf(ex)-c.i.indexOf(ex):0)||c.k-a.k||a.n.localeCompare(c.n)):[];
  $('#avail').innerHTML=(av.length?grpHTML(av,box):`<div class="none">No boat in Malé today${ex?' for '+esc(ex):''} yet.</div>`)
   +(rest.length?`<div class="sub">Other boats${ex?' to '+esc(short(ex)):''}</div>`+rest.map(b=>box(b,0)).join(''):'')+maybeHTML(ex);
  $('#legend').innerHTML=Object.keys(ATN).filter(a=>isl.some(i=>atl(i)===a)).map(a=>`<span class="ac" style="--ac:${ATC[a]}">${a}. ${ATN[a]}</span>`).join('');
  const rank=b=>({go:1,none:0,away:2})[st(b).k];
- const list=BOATS.filter(b=>f(b)&&(master||st(b).k!=='go')).sort((a,c)=>rank(a)-rank(c)||(ex?a.i.indexOf(ex)-c.i.indexOf(ex):0)||c.k-a.k||a.n.localeCompare(c.n));
+ const list=BOATS.filter(b=>f(b)&&(master||st(b).k!=='go')).sort((a,c)=>SPD(a)-SPD(c)||rank(a)-rank(c)||(ex?a.i.indexOf(ex)-c.i.indexOf(ex):0)||c.k-a.k||a.n.localeCompare(c.n));
  $('#oth').hidden=!!q;
  $('#grid').innerHTML=list.map(b=>card(b,ex)).join('')||'<p class="meta">No boats match.</p>';
 }
