@@ -120,8 +120,8 @@ details[open] .osum{margin-bottom:14px}body.viewer .vo{display:block}body.viewer
 
 <div class="band"><div class="wrap">
  <div class="top">
-  <a class="back" id="bk" href="./">‹ Delivery Tracker</a>
- </div><script>(function(){var q=new URLSearchParams(location.search);if(q.get('from')==='heavy'){var a=document.getElementById('bk');var n=(q.get('name')||'').replace(/[^A-Za-z ]/g,'');a.href='heavy.html'+(n?'?name='+encodeURIComponent(n):'');a.textContent='‹ Heavy Load'}})()</script>
+  <a class="back" id="bk" href="./" hidden>‹ Delivery Tracker</a>
+ </div><script>(function(){var q=new URLSearchParams(location.search);var a=document.getElementById('bk');if(q.get('from')==='tracker')a.hidden=false;if(q.get('from')==='heavy'){a.hidden=false;var n=(q.get('name')||'').replace(/[^A-Za-z ]/g,'');a.href='heavy.html'+(n?'?name='+encodeURIComponent(n):'');a.textContent='‹ Heavy Load'}})()</script>
   <div class="hdr">
    <h1>AVAILABLE BOATS<span class="tl" id="tl"><span class="td">TODAY</span> <span class="dt" id="dt"></span></span></h1>
    <p class="lead" id="bsub">Boats in Malé</p>
