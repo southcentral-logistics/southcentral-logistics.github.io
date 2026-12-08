@@ -3,7 +3,7 @@
  "name": "SC Delivery Tracker",
  "short_name": "SC Tracker",
  "start_url": "./index.html",
- "scope": "./",
+ "scope": "./index.html",
  "display": "standalone",
  "background_color": "#ffffff",
  "theme_color": "#0b5f8a",

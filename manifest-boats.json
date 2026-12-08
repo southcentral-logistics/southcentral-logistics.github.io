@@ -3,7 +3,7 @@
  "name": "SC Boat Board",
  "short_name": "SC Boats",
  "start_url": "./boats.html",
- "scope": "./",
+ "scope": "./boats.html",
  "display": "standalone",
  "background_color": "#ffffff",
  "theme_color": "#15803d",
