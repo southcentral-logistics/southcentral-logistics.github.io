@@ -94,7 +94,7 @@ const API='https://script.google.com/macros/s/AKfycby0f5RCanDXvUWKzgqtW9vcSX4ehT
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
 const who=id=>id||'';
 const by=id=>who(id)?' · '+esc(who(id)):'';
-function boatsFor(i){const out=[],seen=new Set();const push=(n,p)=>{const k=p||slug(n);if(!n||seen.has(k))return;seen.add(k);out.push([n,p||''])};(ROUTES[i]||[]).forEach(([n,p])=>push(n,p));Object.values(XB).filter(b=>b.i===i).forEach(b=>push(b.n,b.p));push('Office Dhoani (Handheygiri)','7909655');return out}
+function boatsFor(i){const out=[],seen=new Set();const push=(n,p)=>{const k=p||slug(n);if(!n||seen.has(k)||/speed|launch|coral cruiser|coral searex|endheri goma|senora wake/i.test(n))return;seen.add(k);out.push([n,p||''])};(ROUTES[i]||[]).forEach(([n,p])=>push(n,p));Object.values(XB).filter(b=>b.i===i).forEach(b=>push(b.n,b.p));push('Office Dhoani (Handheygiri)','7909655');return out}
 const stOf=n=>ST[slug(n)];
 const inMale=n=>{const s=stOf(n);return s&&PL[s.s]?s:null};
 function chips(h){const B=boatsFor(h.i);const av=B.filter(([n])=>inMale(n)),rec=B.filter(([n])=>!inMale(n));
