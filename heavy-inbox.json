@@ -1,3 +1,35 @@
 [
- {"l":"05315","i":"AA. Ukulhas","s":"Alia Store","sp":["7372800","3329595"],"t":["GI Pipe 1½\" (2mm thickness, 5.8 m each, 58 m) – 10"],"rem":"8 Dec: PO received (GSR-26-15966, due 12.12.2026). Not sent yet."}
+ {
+  "l": "05315",
+  "i": "AA. Ukulhas",
+  "s": "Alia Store",
+  "sp": [
+   "7372800",
+   "3329595"
+  ],
+  "t": [
+   "GI Pipe 1½\" (2mm thickness, 5.8 m each, 58 m) – 10"
+  ],
+  "rem": "8 Dec: PO received (GSR-26-15966, due 12.12.2026). Not sent yet."
+ },
+ {
+  "l": "GSR-26-19670",
+  "i": "AA. Feridhoo",
+  "s": "M. Veyvah (stock transfer)",
+  "sp": [],
+  "t": [
+   "Fine Sand – 20"
+  ],
+  "rem": "8 Dec: GSR received – transfer of fine sand mistakenly procured for M. Veyvah (ref GSR-26-01707). Not sent yet."
+ },
+ {
+  "l": "GSR-26-19679",
+  "i": "M. Maduvvari",
+  "s": "M. Veyvah (stock transfer)",
+  "sp": [],
+  "t": [
+   "Fine Sand – 20"
+  ],
+  "rem": "8 Dec: GSR received – transfer of fine sand mistakenly procured for M. Veyvah (ref GSR-26-01707). Not sent yet."
+ }
 ]
