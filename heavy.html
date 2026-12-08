@@ -75,8 +75,8 @@ select.need{outline:3px solid #c2410c}
 <div class="sq"><input id="q" type="search" placeholder="Search island, LPO, supplier, boat, number…" autocomplete="off"></div>
 <div class="tabs" id="tabs"><button data-t="p" aria-pressed="true">Pending<em id="np"></em></button><button data-t="h" aria-pressed="false">On hold<em id="nh"></em></button><button data-t="s" aria-pressed="false">Sent<em id="ns"></em></button><button data-t="c" aria-pressed="false">Cancelled<em id="nc"></em></button></div>
 <div id="list"><div class="empty">Loading…</div></div>
-<details class="add" id="add"><summary>+ Add a new LPO</summary>
-<form class="f" id="af"><label class="b o" style="justify-content:center;cursor:pointer">📷 Scan LPO (photo or PDF)<input id="scan" type="file" accept="image/*,application/pdf" hidden></label><div class="err" id="sE"></div><input id="aL" placeholder="LPO number, e.g. 05401" inputmode="numeric"><input id="aI" placeholder="Island, e.g. M. Dhiggaru" list="isls"><datalist id="isls"></datalist><input id="aS" placeholder="Supplier"><input id="aP" placeholder="Supplier number(s), e.g. 7987222 / 3323564"><textarea id="aT" placeholder="Items, one per line, e.g. 3 Cupboard Filaa 18mm"></textarea><div class="err" id="aE"></div><button class="b g" type="submit">Add LPO</button></form></details>
+<details class="add" id="add"><summary>+ Add a new LPO or GSR</summary>
+<form class="f" id="af"><label class="b o" style="justify-content:center;cursor:pointer">📷 Scan LPO (photo or PDF)<input id="scan" type="file" accept="image/*,application/pdf" hidden></label><div class="err" id="sE"></div><input id="aL" placeholder="LPO or GSR number, e.g. 05401 or GSR-26-19670"><input id="aI" placeholder="Island, e.g. M. Dhiggaru" list="isls"><datalist id="isls"></datalist><input id="aS" placeholder="Supplier"><input id="aP" placeholder="Supplier number(s), e.g. 7987222 / 3323564"><textarea id="aT" placeholder="Items, one per line, e.g. 3 Cupboard Filaa 18mm"></textarea><div class="err" id="aE"></div><button class="b g" type="submit">Add LPO</button></form></details>
 </div>
 
 <div id="toast"></div>
@@ -166,10 +166,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',async e=>{
  const nf=e.target.closest('[data-nf]');if(nf){e.preventDefault();const l=nf.dataset.nf,h=L[l],n=$('#nbN').value.trim(),p=$('#nbP').value.replace(/\D/g,'');if(!n){toast('Type the boat name');return}if(p&&p.length!==7){toast('Number must be 7 digits');return}
   nbOpen=null;await put(l,{boat:{n,p},last:lastW('Boat added: '+n)},'Boat saved');render();return}
- if(e.target.id==='af'){e.preventDefault();const l=$('#aL').value.replace(/\D/g,''),i=$('#aI').value.trim(),s=$('#aS').value.trim(),sp=$('#aP').value.split(/[^0-9]+/).filter(x=>x.length===7),t=$('#aT').value.split('\n').map(x=>x.trim()).filter(Boolean);
-  if(!l||!i||!s||!t.length){$('#aE').textContent='LPO number, island, supplier and items are needed.';return}
-  if(L[l]){$('#aE').textContent='LPO/2026/'+l+' is already on the list.';return}
-  try{await call({op:'add',o:{l,i,s,sp,t,st:'p',rem:'',remAt:0,remBy:'',log:[],boat:null,addAt:now(),addBy:me,last:lastW('Added')}});$('#af').reset();$('#aE').textContent='';$('#add').open=false;toast('LPO added');render()}catch(err){$('#aE').textContent=err.message==='exists'?'LPO/2026/'+l+' is already on the list.':'Could not add – check the connection.'}}
+ if(e.target.id==='af'){e.preventDefault();const lv=$('#aL').value.trim(),gm=lv.match(/GSR[\s\-\/]*(\d{2})[\s\-\/]*(\d{5})/i),l=gm?'GSR-'+gm[1]+'-'+gm[2]:lv.replace(/\D/g,''),i=$('#aI').value.trim(),s=$('#aS').value.trim(),sp=$('#aP').value.split(/[^0-9]+/).filter(x=>x.length===7),t=$('#aT').value.split('\n').map(x=>x.trim()).filter(Boolean);
+  if(!l||!i||!s||!t.length){$('#aE').textContent='LPO or GSR number, island, supplier and items are needed.';return}
+  if(L[l]){$('#aE').textContent=LNO(l)+' is already on the list.';return}
+  try{await call({op:'add',o:{l,i,s,sp,t,st:'p',rem:'',remAt:0,remBy:'',log:[],boat:null,addAt:now(),addBy:me,last:lastW('Added')}});$('#af').reset();$('#aE').textContent='';$('#add').open=false;toast(LNO(l)+' added');load()}catch(err){$('#aE').textContent=err.message==='exists'?LNO(l)+' is already on the list.':'Could not add – check the connection.'}}
 });
 $('#q').addEventListener('input',render);
 let INB=false;async function inbox(){if(INB||!K)return;INB=true;let added=0;try{const r=await fetch('heavy-inbox.json?t='+now(),{cache:'no-store'});if(!r.ok)return;const a=await r.json();for(const x of (Array.isArray(a)?a:[])){if(!x||!x.l||L[x.l])continue;const t=now();try{await call({op:'add',o:{l:String(x.l),i:x.i||'',s:x.s||'',sp:(x.sp||[]).filter(v=>/^\d{7}$/.test(v)),t:(x.t&&x.t.length)?x.t:['Items not entered'],st:'p',rem:x.rem||'',remAt:x.rem?t:0,remBy:x.rem?'Claude':'',log:[],boat:null,addAt:t,addBy:'Claude',last:{w:'Added by Claude',t,by:'Claude'}}});added++}catch(e){}}}catch(e){}finally{INB=false}if(added){toast(added+' LPO'+(added>1?'s':'')+' added from Claude');load()}}
@@ -178,7 +178,7 @@ async function loadBoats(){try{const r=await fetch('boats-status.json?t='+now())
 
 const SUPS={"Leo Stores and Supply":["9334893"],"Apollo Hardware":["7314994","3333800"],"Alia Store":["7372800","3329595"],"Alia Investment":["7987222","3323564"],"Veligaa Hardware":["3033000"],"Sonee Hardware":["7972828","3336699"],"Rainbow Buildware":["7389955","3340488"],"Rainbow Roofing":["7354466","3340466"],"STO":["7478585","3012631"],"Nalahiya Hardware":["3331999"],"Elm Engineering & Construction":["9767624"],"IHA Pvt Ltd":["7571854"],"Steel Hardware":["7381511","3341512"],"W.E.W Maldives":["7794353","3324353"],"Nayaa Hardware":["7867798","3307798"]};
 function parsePO(text,SUP,ISL){
- const o={};let m=text.match(/LPO\s*\/\s*20\d\d\s*\/\s*(\d{5})/i);if(m)o.l=m[1];
+ const o={};let m=text.match(/LPO\s*\/\s*20\d\d\s*\/\s*(\d{5})/i);if(m)o.l=m[1];else{const g=text.match(/GSR\s*-\s*(\d{2})\s*-\s*(\d{5})/i);if(g)o.l='GSR-'+g[1]+'-'+g[2]}
  const flat=text.toUpperCase().replace(/[\s.'’]/g,'');
  for(const i of ISL){const sh=i.replace(/^[A-Za-z]+\.\s*/,'').toUpperCase();if(sh.length>4&&flat.includes(sh)){o.i=i;break}}
  for(const n of Object.keys(SUP)){const w=n.split(/\s+/).slice(0,2).join('\\s+').replace(/[.&]/g,c=>'\\'+c);if(new RegExp('\\b'+w+'\\b','i').test(text)){o.s=n;o.p=(SUP[n]||[]).join(' / ');break}}
@@ -201,7 +201,7 @@ $('#scan').addEventListener('change',async e=>{const f=e.target.files[0];e.targe
  try{const txt=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?await pdfText(f):await imgText(f);
   const ISL=Object.keys(ROUTES).filter(i=>/^[A-Z][A-Za-z]*\. [A-Z][a-z]+$/.test(i));const o=parsePO(txt,SUPS,ISL);
   if(o.l)$('#aL').value=o.l;if(o.i)$('#aI').value=o.i;if(o.s)$('#aS').value=o.s;if(o.p)$('#aP').value=o.p;if(o.t&&o.t.length)$('#aT').value=o.t.join('\n');
-  const miss=[!o.l&&'LPO number',!o.i&&'island',!o.s&&'supplier',!(o.t&&o.t.length)&&'items'].filter(Boolean);
+  const miss=[!o.l&&'LPO or GSR number',!o.i&&'island',!o.s&&'supplier',!(o.t&&o.t.length)&&'items'].filter(Boolean);
   $('#sE').textContent=miss.length?'Check and fill: '+miss.join(', '):'Check the details, then tap Add LPO'}
  catch(err){$('#sE').textContent='Could not read this file. Type the details instead.'}});
 function prefill(){try{const q=new URLSearchParams(location.search);if(!q.get('lpo'))return;$('#aL').value=q.get('lpo')||'';$('#aI').value=q.get('isl')||'';$('#aS').value=q.get('sup')||'';$('#aP').value=q.get('tel')||'';$('#aT').value=(q.get('items')||'').split('|').join('\n');$('#add').open=true;setTimeout(()=>$('#add').scrollIntoView({behavior:'smooth',block:'center'}),400)}catch(e){}}
