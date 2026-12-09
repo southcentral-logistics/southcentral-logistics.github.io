@@ -12,7 +12,7 @@ OURS = {4990:"laser",18942:"dmma-express",18029:"bonus-2",18090:"asurumaa-k7",11
  12901:"udhuhey-thari",18477:"hmhi-travels-07",18316:"haisam",17821:"ummeedhu-n-13",14587:"beach-cruiser",12013:"green-line",
  6985:"kaamiyaabu-7",18684:"bbc-supply",15586:"bankaru-express",11081:"hivvaru-4",18409:"azum-4",18506:"coral-searex",
  18472:"detour-jupiter",8989:"dream-speed-2",18747:"dream-speed-4",10757:"endheri-goma",14155:"ishqu-baaru",
- 19248:"maal-express-n-12",17888:"magufahi",18811:"nasru-speed-12",9700:"noofaru",14208:"senora-wake",17894:"thaaj-boat",17381:"violet-boat"}
+ 19248:"maal-express-n-12",17888:"magufahi",18811:"nasru-speed-12",9700:"noofaru",11680:"ramzu-2",14208:"senora-wake",17894:"thaaj-boat",17381:"violet-boat"}
 ISLANDS = "Bodufolhudhoo Feridhoo Gangehi Himandhoo Maalhos Mathiveri Rasdhoo Thoddoo Ukulhas Dhangethi Dhidhdhoo Dhigurah Fenfushi Hangnaameedhoo Kunburudhoo Mahibadhoo Mandhoo Omadhoo Bandidhoo Hulhudheli Kudahuvadhoo Maaenboodhoo Meedhoo Rinbudhoo Bileiydhoo Dharanboodhoo Feeali Magoodhoo Nilandhoo Guraidhoo Dhiggaru Kolhufushi Maduvvari Mulah Muli Naalaafushi Raiymandhoo Veyvah Buruni Dhiyamigili Gaadhiffushi Hirilandhoo Kandoodhoo Kinbidhoo Madifushi Thimarafushi Vandhoo Veymandoo Vilufushi Felidhoo Fulidhoo Rakeedhoo Thinadhoo".split()
 PREFIX = {"HA":"HA.","HDH":"HDh.","SH":"Sh.","N":"N.","R":"R.","B":"B.","LH":"Lh.","K":"K.","AA":"AA.","ADH":"ADh.","AD":"ADh.",
  "V":"V.","M":"M.","F":"F.","DH":"Dh.","TH":"Th.","L":"L.","GA":"GA.","GDH":"GDh.","GN":"Gn.","S":"S."}
@@ -79,6 +79,8 @@ def age_h(v):
 
 st = json.load(open("boats-status.json"))
 byid = {int(v["id"]): v for v in V if str(v.get("id", "")).isdigit()}
+for _p in (11680,):
+    print("PROBE", _p, json.dumps({k: v for k, v in (byid.get(_p) or {}).items() if k not in ("path", "track")}, ensure_ascii=False)[:600])
 seen = []
 for vid, slug in OURS.items():
     v = byid.get(vid)
