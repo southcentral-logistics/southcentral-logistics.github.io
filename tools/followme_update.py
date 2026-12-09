@@ -79,8 +79,6 @@ def age_h(v):
 
 st = json.load(open("boats-status.json"))
 byid = {int(v["id"]): v for v in V if str(v.get("id", "")).isdigit()}
-for _p in (11680,):
-    print("PROBE", _p, json.dumps({k: v for k, v in (byid.get(_p) or {}).items() if k not in ("path", "track")}, ensure_ascii=False)[:600])
 seen = []
 for vid, slug in OURS.items():
     v = byid.get(vid)
