@@ -333,7 +333,7 @@ const MONF=['January','February','March','April','May','June','July','August','S
 function hSentDay(h){const t=(HLD.ST.marks[h.l]||'')+' '+(h.n||'');const m=/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/.exec(t);if(!m){const r=(typeof DATA!=='undefined'?DATA:[]).find(r=>JSON.stringify(r).includes('/'+h.l));const d=r&&/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(r.date||'');return d?+d[1]+' '+MONF[+d[2]-1]+' '+d[3]:''}const mi=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(m[2]);return +m[1]+' '+MONF[mi]+' 2026'}
 function hChips(h,on){
  if(h.i==='Head Office Store')return `<div class="hmlab">Deliver to</div><div class="hchips"><span class="hchip sel">🏢 Head Office Store · Ali Nazim 7766990</span></div>`;
- if(on){const b=h.sent||hBoatOf(h),d=hSentDay(h),em=EMAILED[h.l];return `<div class="hsentok">✅ Sent${b?` on <b>${esc(b)}</b>${hBoatT(b)?' ('+hBoatT(b)+')':''}`:''}${d?`<br>on <b>${d}</b>`:''}</div><div class="hemail ${em?'y':'n'}">${em?'📧 Delivery note emailed · '+esc(em):'📧 Delivery note not emailed yet'}</div>`}
+ if(on){const b=h.sent||hBoatOf(h),d=hSentDay(h),em=EMAILED[h.l];return `<div class="hsentok">✅ Sent${b?` on <b>${esc(b)}</b>${hBoatT(b)?' ('+hBoatT(b)+')':''}`:''}${d?`<br>on <b>${d}</b>`:''}${(HST.sby||{})[h.l]?` (Sent by ${esc(HST.sby[h.l])})`:''}</div><div class="hemail ${em?'y':'n'}">${em?'📧 Delivery note emailed · '+esc(em):'📧 Delivery note not emailed yet'}</div>`}
  const B=HLD.BOATS[h.i]||[];if(!B.length)return `<div class="hmlab">Boats used recently</div><div class="hchips"><span class="hchip">⛴ Boat to be decided</span></div>`;
  const s=hBoatOf(h);
  return `<div class="hcols"><div>${hAvail(h)}</div><div><div class="hmlab">Boats used recently</div><div class="hchips">${B.map(([n,p],k)=>hIsAv(n)?'':PUBLIC?`<span class="hchip ${s===n?'sel':s?'dull':''}"><b class="bn2">${HIC.boat}${esc(n)}</b>${p?`<span class="bp" data-tel="${p}" role="link" title="Call ${p}">${HIC.tel}${p}</span>`:''}${hWhere(n)}</span>`:`<button class="hchip ${s===n?'sel':s?'dull':''}" data-hbt="${h.l}" data-hbk="${k}"><b class="bn2">${HIC.boat}${esc(n)}</b>${p?`<span class="bp" data-tel="${p}" role="link" title="Call ${p}">${HIC.tel}${p}</span>`:''}${hWhere(n)}</button>${s===n?`<a class="hb c" href="tel:+960${p}">📞</a>`:''}`).join('')}</div></div></div>`}
@@ -448,7 +448,7 @@ function apply(items){
  items.forEach(x=>{
   if(x.sp&&x.sp.length)HLD.SUP[x.s]=x.sp;
   if(x.boat&&x.boat.n){const B=HLD.BOATS[x.i]=HLD.BOATS[x.i]||[];let k=B.findIndex(b=>b[0].toLowerCase()===x.boat.n.toLowerCase()||(x.boat.p&&b[1]===x.boat.p));if(k<0){B.push([x.boat.n,x.boat.p||'']);k=B.length-1}HST.boat[x.l]=k}
-  if(x.st==='s')HST.marks[x.l]=x.sentAt?f(x.sentAt):'Sent';
+  if(x.st==='s')HST.marks[x.l]=x.sentAt?f(x.sentAt):'Sent';if(x.st==='s'&&x.sentBy){HST.sby=HST.sby||{};HST.sby[x.l]=x.sentBy}
   if(x.st==='h')HST.hold[x.l]=x.holdAt?f(x.holdAt):'On hold';
   if(x.st==='c')HST.cancel[x.l]=x.canAt?f(x.canAt):'Cancelled';
   if(x.rem)HST.notes[x.l]=x.rem;
