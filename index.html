@@ -208,7 +208,7 @@ header p{display:block;width:100%;margin:1px 0 0;line-height:1.2;font-size:.78re
 <p class="hvnote" id="hvn" hidden="" style="display:none"></p>
 <div class="stats" id="stats"></div>
 <div class="count" id="count"></div>
-<div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
+<div id="cyc" style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--card)"></div><div id="list" style="display:flex;flex-direction:column;gap:10px"></div>
 <button id="more" hidden="">Show more notes</button>
 <h2 hidden>Boats used</h2>
 <div class="boats" id="boats" hidden></div>
@@ -465,4 +465,4 @@ load();setInterval(load,60000);
 })();
 </script>
 <script data-goatcounter="https://southcentral-logistics.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body></html>
+<script>{const R=/Cyclone Preparedness/,c={};for(const x of DATA){if(!R.test(x.ref))continue;if(!/Petrol Pump|Submersible Pump/.test(x.item))continue;const k=x.item+'|'+x.date;c[k]=(c[k]||0)+x.qty}const g=(i,d)=>c[i+'|'+d]||0;const p8=g('Petrol Pump','08.12.2026'),p9=g('Petrol Pump','09.12.2026'),s8=g('Submersible Pump','08.12.2026');document.getElementById('cyc').innerHTML=`<div style="font-weight:700;margin-bottom:4px">Urgent Dispatch for Cyclone Preparedness</div><div>Petrol pumps: <strong>${p8+p9}</strong> (08.12.2026: ${p8} · 09.12.2026: ${p9})</div><div>Submersible pumps: <strong>${s8}</strong> (08.12.2026)</div>`}</script></body></html>
