@@ -443,6 +443,7 @@ const API='https://script.google.com/macros/s/AKfycby0f5RCanDXvUWKzgqtW9vcSX4ehT
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const f=t=>{const d=new Date(t);return d.getDate()+' '+M[d.getMonth()]+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 function apply(items){
+ items=(items||[]).filter(x=>x.st!=='x');
  HLD.BASE=items.map(x=>{const o={l:x.l,i:x.i,s:x.s,t:x.t||[]};if(x.st==='s'&&x.boat&&x.boat.n)o.sent=x.boat.n;return o});
  HST.added=[];['marks','hold','cancel','notes','remt','act','remlog','boat'].forEach(k=>HST[k]={});
  items.forEach(x=>{

@@ -91,7 +91,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const fmt=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
 const hm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-const API='https://script.google.com/macros/s/AKfycby0f5RCanDXvUWKzgqtW9vcSX4ehTdDUjcwiz6HzdX18cMFal5IYIClLO051VqwWahfSw/exec';let itEd=null,K='',me='',L={},XB={},ST={},names={},tab='p',cfm=null,nbOpen=null,ready=false;
+const API='https://script.google.com/macros/s/AKfycby0f5RCanDXvUWKzgqtW9vcSX4ehTdDUjcwiz6HzdX18cMFal5IYIClLO051VqwWahfSw/exec';let edOpen=null,itEd=null,K='',me='',L={},XB={},ST={},names={},tab='p',cfm=null,nbOpen=null,ready=false;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
 const who=id=>id||'';
 const by=id=>who(id)?' · '+esc(who(id)):'';
@@ -113,7 +113,8 @@ function card(h){
  ${(h.sp||[]).length?`<div class="tel">${h.sp.slice().sort((a,b)=>(a[0]==='3'?0:1)-(b[0]==='3'?0:1)).map(p=>`<a href="tel:+960${esc(p)}">${esc(p)}</a>`).join(' / ')}</div>`:''}
  <div class="items">${(h.t||[]).map(esc).join('<br>')}</div>
 `;
- if(st==='p'||st==='h')o+=itEd===h.l?`<textarea class="ited" data-it="${esc(h.l)}" rows="${Math.max(2,(h.t||[]).length+1)}">${esc((h.t||[]).join('\n'))}</textarea>`:`<button class="b ite" data-eit="${esc(h.l)}">✎ Items</button>`;
+ if(st==='p'||st==='h')o+=itEd===h.l?`<textarea class="ited" data-it="${esc(h.l)}" rows="${Math.max(2,(h.t||[]).length+1)}">${esc((h.t||[]).join('\n'))}</textarea>`:`<div class="row"><button class="b ite" data-eit="${esc(h.l)}">✎ Items</button><button class="b ite" data-ed="${esc(h.l)}">✎ Edit</button><button class="b ite o" data-del="${esc(h.l)}">🗑 Delete</button></div>`;
+ if((st==='p'||st==='h')&&edOpen===h.l)o+=`<form class="nb" data-ef="${esc(h.l)}"><input id="eI" list="isls" value="${esc(h.i)}" placeholder="Island"><input id="eS" value="${esc(h.s)}" placeholder="Supplier"><input id="eP" value="${esc((h.sp||[]).join(' / '))}" placeholder="Supplier numbers" inputmode="numeric"><button class="b g">Save</button></form>`;
  const done=st==='s'||st==='c';
  if(!done)o+=`<div class="lab">Remarks</div><textarea class="rm" data-rm="${esc(h.l)}" rows="2">${esc(h.rem||'')}</textarea>`;
  if(!done&&h.remAt)o+=`<div class="meta">Updated ${esc(fmt(h.remAt))}${h.remBy&&who(h.remBy)?' · edited by '+esc(who(h.remBy)):''}</div>`;
@@ -126,7 +127,7 @@ function card(h){
  o+=chips(h);
  o+=`<div class="lab">Loaded boat</div><div class="row"><select data-bs="${esc(h.l)}"><option value="">Choose boat…</option>${B.map(([n,p])=>`<option value="${esc(n)}|${esc(p)}"${n===cur?' selected':''}>${esc(n)}${p?' · '+esc(p):''}</option>`).join('')}${cur&&!B.some(([n])=>n===cur)?`<option selected value="${esc(cur)}|${esc(h.boat.p||'')}">${esc(cur)}</option>`:''}</select><button class="b o" data-nb="${esc(h.l)}">+ Boat</button></div>`;
  if(nbOpen===h.l)o+=`<form class="nb" data-nf="${esc(h.l)}"><input id="nbN" placeholder="Boat name"><input id="nbP" placeholder="Number" inputmode="numeric"><button class="b g">Save</button></form>`;
- if(cfm&&cfm.l===h.l){const bn=cur;o+=`<div class="cf">${cfm.a==='s'?`Sent on ${esc(bn)}?`:cfm.a==='h'?'Put on hold?':cfm.a==='p'?'Move back to Pending?':''}<div class="row"><button class="b k" data-yes="${esc(h.l)}">Yes</button><button class="b" data-no="1">Cancel</button></div></div>`}
+ if(cfm&&cfm.l===h.l){const bn=cur;o+=`<div class="cf">${cfm.a==='s'?`Sent on ${esc(bn)}?`:cfm.a==='h'?'Put on hold?':cfm.a==='p'?'Move back to Pending?':cfm.a==='d'?`Delete ${esc(LNO(h.l))} from the list?`:''}<div class="row"><button class="b k" data-yes="${esc(h.l)}">Yes</button><button class="b" data-no="1">Cancel</button></div></div>`}
  else o+=`<div class="row">${st==='s'?`<button class="b" data-un="${esc(h.l)}">Undo sent</button>`:`<button class="b" data-ho="${esc(h.l)}">${st==='h'?'Back to pending':'Put on hold'}</button><button class="b k" data-se="${esc(h.l)}">✓ Mark sent</button>`}</div>`;
  return o+'</article>'}
 function render(){
@@ -152,6 +153,8 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;cfm=null;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b===t));render();return}
  const ei=e.target.closest('[data-eit]');if(ei){itEd=ei.dataset.eit;render();const a=document.querySelector('[data-it]');if(a)a.focus();return}
  const nb=e.target.closest('[data-nb]');if(nb){nbOpen=nbOpen===nb.dataset.nb?null:nb.dataset.nb;render();const i=$('#nbN');if(i)i.focus();return}
+ const ed=e.target.closest('[data-ed]');if(ed){edOpen=edOpen===ed.dataset.ed?null:ed.dataset.ed;render();const i=$('#eI');if(i)i.focus();return}
+ const dl=e.target.closest('[data-del]');if(dl){cfm={l:dl.dataset.del,a:'d'};render();return}
  const ho=e.target.closest('[data-ho]');if(ho){const l=ho.dataset.ho;cfm={l,a:L[l].st==='h'?'p':'h'};render();return}
  const se=e.target.closest('[data-se]');if(se){const l=se.dataset.se;if(!(L[l].boat&&L[l].boat.n)){toast('Choose the boat first');const sel=document.querySelector('[data-bs="'+l+'"]');if(sel){sel.classList.add('need');sel.focus()}return}cfm={l,a:'s'};render();return}
  const un=e.target.closest('[data-un]');if(un){cfm={l:un.dataset.un,a:'u'};render();return}
@@ -160,9 +163,11 @@ document.addEventListener('click',e=>{
   if(a==='s')put(l,{st:'s',sentAt:now(),sentBy:me,last:lastW('Marked sent'+(h.boat&&h.boat.n?' on '+h.boat.n:''))},'Marked sent');
   else if(a==='h')put(l,{st:'h',holdAt:now(),last:lastW('Put on hold')},'Put on hold');
   else if(a==='p')put(l,{st:'p',holdAt:0,last:lastW('Back to pending')},'Back to pending');
+  else if(a==='d')put(l,{st:'x',delAt:now(),delBy:me,last:lastW('Deleted')},LNO(l)+' deleted');
   else if(a==='u')put(l,{st:'p',sentAt:0,sentBy:'',last:lastW('Sent undone')},'Back to pending');render()}
 });
 document.addEventListener('submit',async e=>{
+ const ef=e.target.closest('[data-ef]');if(ef){e.preventDefault();const l=ef.dataset.ef,i=$('#eI').value.trim(),sp2=$('#eS').value.trim(),ph=$('#eP').value.split(/[^0-9]+/).filter(x=>x.length===7);if(!i||!sp2){toast('Island and supplier are needed');return}edOpen=null;await put(l,{i,s:sp2,sp:ph,last:lastW('Edited')},'Saved');render();return}
  const nf=e.target.closest('[data-nf]');if(nf){e.preventDefault();const l=nf.dataset.nf,h=L[l],n=$('#nbN').value.trim(),p=$('#nbP').value.replace(/\D/g,'');if(!n){toast('Type the boat name');return}if(p&&p.length!==7){toast('Number must be 7 digits');return}
   nbOpen=null;await put(l,{boat:{n,p},last:lastW('Boat added: '+n)},'Boat saved');render();return}
  if(e.target.id==='af'){e.preventDefault();const lv=$('#aL').value.trim(),gm=lv.match(/GSR[\s\-\/]*(\d{2})[\s\-\/]*(\d{5})/i),l=gm?'GSR-'+gm[1]+'-'+gm[2]:lv.replace(/\D/g,''),i=$('#aI').value.trim(),s=$('#aS').value.trim(),sp=$('#aP').value.split(/[^0-9]+/).filter(x=>x.length===7),t=$('#aT').value.split('\n').map(x=>x.trim()).filter(Boolean);
@@ -181,12 +186,12 @@ function parsePO(text,SUP,ISL){
  const flat=text.toUpperCase().replace(/[\s.'’]/g,'');
  for(const i of ISL){const sh=i.replace(/^[A-Za-z]+\.\s*/,'').toUpperCase();if(sh.length>4&&flat.includes(sh)){o.i=i;break}}
  for(const n of Object.keys(SUP)){const w=n.split(/\s+/).slice(0,2).join('\\s+').replace(/[.&]/g,c=>'\\'+c);if(new RegExp('\\b'+w+'\\b','i').test(text)){o.s=n;o.p=(SUP[n]||[]).join(' / ');break}}
- if(!o.s){const L=text.split('\n');const k=L.findIndex(x=>/^\s*Supplier\b/i.test(x));if(k>=0)for(let j=k+1;j<Math.min(L.length,k+6);j++){const seg=L[j].replace(/\s+$/,'');if(/^\S/.test(seg)){o.s=seg.split(/\s{3,}/)[0].replace(/\s+(Pvt\.?|Private)\s*(Ltd\.?|Limited)?$/i,'').trim();break}}}
+ if(!o.s){const L=text.split('\n');const k=L.findIndex(x=>/^\s*Supplier\b/i.test(x));if(k>=0)for(let j=k+1;j<Math.min(L.length,k+6);j++){const seg=L[j].replace(/\s+$/,'');if(/^\S/.test(seg)){const bad=/central\s*store|state\s*electric|stelco|delivery|invoicing|ameenee|k\.?\s*mal[eé]|republic|reference|quotation/i;const c=seg.split(/\s{3,}/).map(x=>x.trim()).filter(x=>x&&!bad.test(x))[0];if(c){o.s=c;break}}}}
  const tc=s=>s.toLowerCase().replace(/\b([a-z])/g,c=>c.toUpperCase()).replace(/\b(Ms|Gi|Pvc|Hdpe|Led|Mcb|Lv|Ss|Ppr|Upvc|Ac|Dc)\b/g,x=>x.toUpperCase());
  const items=[];
  const re1=/^\s*[A-Z]{2,3}\d{4,6}\s+(.+?)\s{2,}([\d,]+(?:\.\d+)?)\s+([A-Za-z]{1,6})\s*$/;
  const re2=/\b[A-Z]{2,3}\d{4,6}\s+(.+?)\s+([\d,]+(?:\.\d+)?)\s+(NOS|NO|PCS|BAGS?|KG|LTR|LTRS?|SETS?|ROLLS?|BOX|BOXES|MTRS?|M|PKTS?|PAIRS?|SHEETS?|LENGTHS?|EA)\b/i;
- for(const line of text.split('\n')){const x=line.match(re1)||line.match(re2);if(x){const q=parseFloat(x[2].replace(/,/g,''));items.push(tc(x[1].trim())+' – '+(Number.isInteger(q)?q:q))}}
+ for(const line of text.split('\n')){const x=line.match(re1)||line.match(re2);if(x){const q=parseFloat(x[2].replace(/,/g,''));items.push((x[1].trim())+' – '+(Number.isInteger(q)?q:q))}}
  o.t=items;return o}
 
 const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
