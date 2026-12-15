@@ -173,12 +173,6 @@
   "at": 1797336400193,
   "by": "FollowMe API"
  },
- "noofaru": {
-  "s": "none",
-  "note": "",
-  "at": 1797336400193,
-  "by": "FollowMe API"
- },
  "senora-wake": {
   "s": "away",
   "note": "AA. Feridhoo",
@@ -239,6 +233,12 @@
  },
  "ramzu-2": {
   "s": "thilafushi",
+  "note": "",
+  "at": 1797336400193,
+  "by": "FollowMe API"
+ },
+ "noofaru-express": {
+  "s": "none",
   "note": "",
   "at": 1797336400193,
   "by": "FollowMe API"
