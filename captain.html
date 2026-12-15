@@ -1,47 +1,50 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Handheygiri – Delivery List 14.12.2026</title>
+<title>Distribution List – Handheygiri 14.12.2026</title>
 <style>
-:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--ok:#15803d;--okb:#dcfce7;--acc:#1d4ed8;--wait:#c2410c}
-*{box-sizing:border-box}body{margin:0;font:16px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f8fafc}
-header{background:#0b3a6e;color:#fff;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,5vw) 16px}
-h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.85;font-size:14px}
-.bar{display:flex;gap:16px;margin-top:12px;font-size:14px}.bar b{font-size:20px;display:block}
-main{padding:12px max(12px,4vw) 120px;max-width:720px;margin:auto}
-.atl{margin:18px 4px 6px;font-weight:700;color:var(--mut);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-.row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:6px 0;cursor:pointer;user-select:none}
-.row .box{width:30px;height:30px;border:2px solid #94a3b8;border-radius:8px;flex:none;display:grid;place-items:center;font-size:20px;color:#fff}
-.row.on{background:var(--okb);border-color:#86efac}.row.on .box{background:var(--ok);border-color:var(--ok)}
-.row.cf{cursor:default}.isl{font-weight:600;flex:1;min-width:0}.isl small{display:block;font-weight:400;color:var(--mut);font-size:13px}
-.q{text-align:right;font-size:14px;color:var(--mut);white-space:nowrap}.q b{color:var(--ink);font-size:16px}
-.tag{font-size:12px;color:var(--ok);font-weight:600}
-footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px max(12px,4vw) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center}
-.btn{flex:1;max-width:420px;text-align:center;background:#16a34a;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;text-decoration:none}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:15px/1.35 Arial,Helvetica,sans-serif}
+.wrap{max-width:820px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(14px,4vw) 110px}
+h1{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}.sub{font-size:13px;color:#333;margin:0 0 4px}
+.cnt{display:flex;gap:18px;margin:12px 0;font-size:13px}.cnt b{font-size:20px;display:block}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #333;padding:7px 8px}th{font-size:12.5px;background:#f3f4f6}thead th{border-bottom:2px solid #000}
+td.n,td.c{text-align:center}tr.on td{background:#e7f6ec}
+td.d{text-align:center;width:96px}
+.ck{width:28px;height:28px;accent-color:#15803d;cursor:pointer;vertical-align:middle}
+.t{display:block;font-size:11px;color:#15803d;margin-top:2px}
+tfoot td{font-weight:700;border-top:2px solid #000}
+.note{font-size:12.5px;color:#333;margin-top:10px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px max(12px,4vw) calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+.btn{width:100%;max-width:460px;text-align:center;background:#16a34a;color:#fff;border-radius:10px;padding:13px;font-weight:700;text-decoration:none}
 .btn.off{background:#cbd5e1;pointer-events:none}
-</style></head><body>
-<header><h1>Handheygiri – Delivery List</h1><p>Office Dhoani · Loaded 14.12.2026 · Faafu, Dhaalu, Thaa</p>
-<div class="bar"><div><b id="dn">0</b>Delivered</div><div><b id="lf">24</b>Left</div><div><b>534</b>Boiler suits</div><div><b>21</b>Paint</div></div></header>
-<main id="m"></main>
+</style></head><body><div class="wrap">
+<h1>DISTRIBUTION LIST – HANDHEYGIRI</h1>
+<p class="sub">Office Dhoani · Loaded: 14.12.2026 · Faafu, Dhaalu and Thaa Atoll Powerhouses</p>
+<p class="sub">Tick the box when the powerhouse box is delivered.</p>
+<div class="cnt"><div><b id="dn">0</b>Delivered</div><div><b id="lf">24</b>Left</div></div>
+<div class="tw"><table><thead><tr><th>No.</th><th style="text-align:left">Island (Powerhouse)</th><th>Boiler suits<br>(pcs)</th><th>Paint<br>(tins)</th><th>Delivered</th></tr></thead>
+<tbody id="tb"></tbody><tfoot><tr><td></td><td>Total</td><td class="c">534</td><td class="c">21</td><td></td></tr></tfoot></table></div>
+<p class="note">Paint: Nippon exterior paint – colours Blue Bell and Deep Sea.<br>Prepared by: Shazly Ali, Logistics Unit (Staff ID 220241) · Contact: 7803278</p>
+</div>
 <footer><a id="wa" class="btn off" href="#">Send update to Shazly (WhatsApp)</a></footer>
 <script>
-const L=[["F. Bileiydhoo", 29, 0], ["F. Dharanboodhoo", 18, 0], ["F. Feeali", 18, 0], ["F. Magoodhoo", 27, 0], ["F. Nilandhoo", 15, 0], ["Dh. Bandidhoo", 16, 0], ["Dh. Hulhudheli", 23, 0], ["Dh. Kudahuvadhoo", 28, 0], ["Dh. Maaenboodhoo", 20, 0], ["Dh. Meedhoo", 18, 0], ["Dh. Rinbudhoo", 13, 0], ["Th. Buruni", 9, 7], ["Th. Dhiyamigili", 23, 1], ["Th. Gaadhiffushi", 17, 0], ["Th. Guraidhoo", 22, 0], ["Th. Hirilandhoo", 35, 0], ["Th. Kandoodhoo", 18, 0], ["Th. Kinbidhoo", 32, 6], ["Th. Madifushi", 20, 0], ["Th. Omadhoo", 29, 0], ["Th. Thimarafushi", 25, 0], ["Th. Vandhoo", 24, 0], ["Th. Veymandoo", 22, 4], ["Th. Vilufushi", 33, 3]];
-const K='hh1412';let T={};try{T=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const L=[["F. Bileiydhoo", 29, 0], ["F. Dharanboodhoo", 18, 0], ["F. Feeali", 18, 0], ["F. Magoodhoo", 27, 0], ["F. Nilandhoo", 15, 0], ["Dh. Bandidhoo", 16, 0], ["Dh. Hulhudheli", 23, 0], ["Dh. Kudahuvadhoo", 28, 0], ["Dh. Maaenboodhoo", 20, 0], ["Dh. Meedhoo", 18, 0], ["Dh. Rinbudhoo", 13, 0], ["Th. Buruni", 9, 7], ["Th. Dhiyamigili", 23, 1], ["Th. Gaadhiffushi", 17, 0], ["Th. Guraidhoo", 22, 0], ["Th. Hirilandhoo", 35, 0], ["Th. Kandoodhoo", 18, 0], ["Th. Kinbidhoo", 32, 6], ["Th. Madifushi", 20, 0], ["Th. Omadhoo", 29, 0], ["Th. Thimarafushi", 25, 0], ["Th. Vandhoo", 24, 0], ["Th. Veymandoo", 22, 4], ["Th. Vilufushi", 33, 3]];const K='hh1412';let T={};try{T=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 let C={};
 const now=()=>new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Indian/Maldives'}).replace(',','');
 function save(){try{localStorage.setItem(K,JSON.stringify(T))}catch(e){}}
-function draw(){const m=document.getElementById('m');m.textContent='';let at='',n=0;
- L.forEach(([i,b,p])=>{const a=i.split(' ')[0];if(a!==at){at=a;const h=document.createElement('div');h.className='atl';h.textContent={'F.':'Faafu Atoll','Dh.':'Dhaalu Atoll','Th.':'Thaa Atoll'}[a];m.append(h)}
-  const cf=C[i],on=!!(cf||T[i]);if(on)n++;
-  const r=document.createElement('div');r.className='row'+(on?' on':'')+(cf?' cf':'');
-  const bx=document.createElement('div');bx.className='box';bx.textContent=on?'✓':'';
-  const s=document.createElement('div');s.className='isl';s.textContent=i;const sm=document.createElement('small');
-  sm.textContent=cf?'Confirmed delivered · '+cf:(T[i]?'Ticked · '+T[i]:'Not delivered yet');s.append(sm);
-  const q=document.createElement('div');q.className='q';q.innerHTML='<b></b> suits'+(p?'<br><b class="p"></b> paint':'');q.querySelector('b').textContent=b;if(p)q.querySelector('.p').textContent=p;
-  r.append(bx,s,q);if(!cf)r.onclick=()=>{if(T[i])delete T[i];else T[i]=now();save();draw()};m.append(r)});
+function draw(){const tb=document.getElementById('tb');tb.textContent='';let n=0;
+ L.forEach(([i,b,p],k)=>{const cf=C[i],on=!!(cf||T[i]);if(on)n++;
+  const tr=document.createElement('tr');if(on)tr.className='on';
+  const c=v=>{const td=document.createElement('td');td.textContent=v;return td};
+  const a=c(k+1);a.className='n';const s=c(i);const x=c(b);x.className='c';const y=c(p||'–');y.className='c';
+  const d=document.createElement('td');d.className='d';const cb=document.createElement('input');cb.type='checkbox';cb.className='ck';cb.checked=on;cb.disabled=!!cf;
+  cb.onchange=()=>{if(cb.checked)T[i]=now();else delete T[i];save();draw()};d.append(cb);
+  if(on){const t=document.createElement('span');t.className='t';t.textContent=cf?'Confirmed '+cf:T[i];d.append(t)}
+  tr.append(a,s,x,y,d);tb.append(tr)});
  document.getElementById('dn').textContent=n;document.getElementById('lf').textContent=L.length-n;
  const nw=Object.keys(T).filter(i=>!C[i]);const w=document.getElementById('wa');
  if(nw.length){w.classList.remove('off');w.textContent='Send update to Shazly ('+nw.length+')';
-  const txt='Handheygiri – delivered (14.12.2026 load):\n'+nw.map(i=>'✓ '+i+' – '+T[i]).join('\n')+'\n\nLeft: '+(L.length-n);
-  w.href='https://wa.me/9607803278?text='+encodeURIComponent(txt)}else{w.classList.add('off');w.textContent='Send update to Shazly (WhatsApp)'}}
+  w.href='https://wa.me/9607803278?text='+encodeURIComponent('Handheygiri – delivered (14.12.2026 load):\n'+nw.map(i=>'✓ '+i+' – '+T[i]).join('\n')+'\n\nLeft: '+(L.length-n))}
+ else{w.classList.add('off');w.textContent='Send update to Shazly (WhatsApp)'}}
 draw();
 fetch('captain-1412.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{C=j.delivered||{};draw()}).catch(()=>{});
 </script></body></html>
