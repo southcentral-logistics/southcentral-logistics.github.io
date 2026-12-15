@@ -55,7 +55,13 @@ def tidy(loc):
     return loc
 
 req = urllib.request.Request("https://followme.mv/api/v6/public/", headers={"Authorization": "Bearer " + KEY, "User-Agent": "southcentral-logistics"})
-raw = json.load(urllib.request.urlopen(req, timeout=60))
+try:
+    raw = json.load(urllib.request.urlopen(req, timeout=60))
+except urllib.error.HTTPError as e:
+    body = e.read()[:500].decode("utf-8", "replace")
+    print("FollowMe API error", e.code, e.reason, "| answer:", body)
+    print("Boat Board left unchanged (last checked places kept).")
+    sys.exit(1)
 
 def vessels(o):
     if isinstance(o, list) and o and isinstance(o[0], dict) and "id" in o[0]: return o
