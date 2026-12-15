@@ -166,7 +166,8 @@ const short=i=>i.replace(/^[A-Za-z]+\.\s*/,'');
 let ST={},names={},db=null,user=null,me=null,master=false;
 const isl=[...new Set(BOATS.flatMap(b=>b.i))].sort((a,b)=>short(a).localeCompare(short(b)));
 
-try{$('#q').value=localStorage.getItem('bb-q')||''}catch(e){}
+$('#q').value='';try{localStorage.removeItem('bb-q')}catch(e){}
+addEventListener('pageshow',()=>{if($('#q').value){$('#q').value='';$('#q').dispatchEvent(new Event('input'))}});
 
 function st(b){const s=ST[slug(b.n)];if(!s||!s.at||!s.s||s.s==='none')return {k:'none',s:null};return {k:GO.includes(s.s)?'go':'away',s}}
 function where(s){return s.s==='other'&&s.note?s.note:PL[s.s]||''}
@@ -186,7 +187,7 @@ function match(q){
 const cntTxt=L=>{const c={m:0,h:0,t:0,sp:0};L.forEach(b=>{const s=st(b).s.s;SPD(b)?c.sp++:s==='hulhumale'?c.h++:s==='thilafushi'?c.t++:c.m++});const p=[];const w=(n,pl,col)=>`<span class="cr" style="grid-column:${col}"><small>${pl}</small><b>${n}</b></span>`;p.push(w(c.m,'Malé',1));if(c.h)p.push(w(c.h,'Hulhumalé',2));if(c.t)p.push(w(c.t,'Thilafushi',3));if(c.sp)p.push(w(c.sp,'Speedboats',4));return p.join('')};const plc=b=>{const s=st(b).s.s;return s==='hulhumale'?'Hulhumalé':s==='thilafushi'?'Thilafushi':'Malé'};const grpHTML=(L0,box)=>{const L=L0.filter(b=>!SPD(b)),S=L0.filter(b=>SPD(b));let o='',last='Malé';const n={};L.forEach(b=>{const k=plc(b);n[k]=(n[k]||0)+1});L.forEach(b=>{const k=plc(b);if(k!==last){o+=`<div class="ph">${n[k]} boat${n[k]===1?'':'s'} in ${k}</div>`;last=k}o+=box(b,1)});if(S.length)o+=`<div class="ph">${S.length} speedboat${S.length===1?'':'s'}</div>`+S.map(b=>box(b,1)).join('');return o};
 function render(){
  const q=$('#q').value.trim().toLowerCase();
- try{localStorage.setItem('bb-q',$('#q').value)}catch(e){}
+
  const {ex,f}=match(q);const ex0=ex;
  const av=BOATS.filter(b=>st(b).k==='go'&&f(b));
  const HO={north:0,sw:1,other:1,hulhumale:2,thilafushi:3,male:0};
