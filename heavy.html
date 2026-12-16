@@ -137,6 +137,7 @@ function render(){
  const q=$('#q').value.trim().toLowerCase(),A=Object.values(L);
  const hay=h=>[h.l,'lpo/2026/'+h.l,h.i,h.s,(h.sp||[]).join(' '),(h.t||[]).join(' '),h.rem,h.boat&&h.boat.n,h.boat&&h.boat.p,boatsFor(h.i).map(x=>x.join(' ')).join(' ')].join(' ').toLowerCase();
  const inTab=h=>(h.st||'p')===tab;
+ if(q){const st=h=>h.st||'p',has=t=>A.some(h=>st(h)===t&&hay(h).includes(q));if(!has(tab)){const t=['p','h','s','c'].find(has);if(t){tab=t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t))}}}
  $('#np').textContent=A.filter(h=>(h.st||'p')==='p').length;$('#nh').textContent=A.filter(h=>h.st==='h').length;$('#ns').textContent=A.filter(h=>h.st==='s').length;$('#nc').textContent=A.filter(h=>h.st==='c').length;
  const R=A.filter(inTab).filter(h=>!q||hay(h).includes(q)).sort(tab==='s'||tab==='c'?(x,y)=>(y.sentAt||y.canAt||0)-(x.sentAt||x.canAt||0):(x,y)=>x.i.localeCompare(y.i)||x.l.localeCompare(y.l));
  $('#list').innerHTML=R.map(card).join('')||`<div class="empty">${q?'Nothing matches.':tab==='p'?'Nothing pending.':tab==='h'?'Nothing on hold.':tab==='c'?'Nothing cancelled.':'Nothing sent yet.'}</div>`;
