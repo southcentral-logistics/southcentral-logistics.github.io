@@ -16,10 +16,12 @@ tfoot td{font-weight:700;border-top:2px solid #000}
 footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px max(12px,4vw) calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
 .btn{width:100%;max-width:460px;text-align:center;background:#16a34a;color:#fff;border-radius:10px;padding:13px;font-weight:700;text-decoration:none}
 .btn.off{background:#cbd5e1;pointer-events:none}
+@keyframes fl{0%,100%{background:#e7f6ec}50%{background:#fdba74}}tr.last td{animation:fl 1.1s ease-in-out infinite}.lb{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#9a3412}
+body.view .ck{display:none}body.view footer{display:none}.vt{font-size:20px;color:#15803d}
 </style></head><body><div class="wrap">
 <h1>DISTRIBUTION LIST – HANDHEYGIRI</h1>
 <p class="sub">Office Dhoani · Loaded: 14.12.2026 · Faafu, Dhaalu and Thaa Atoll Powerhouses</p>
-<p class="sub">Tick the box when the powerhouse box is delivered.</p>
+<p class="sub" id="mode">Tick the box when the powerhouse box is delivered.</p>
 <div class="cnt"><div><b id="dn">0</b>Delivered</div><div><b id="lf">24</b>Left</div></div>
 <div class="tw"><table><thead><tr><th>No.</th><th style="text-align:left">Island (Powerhouse)</th><th>Boiler suits<br>(pcs)</th><th>Paint<br>(tins)</th><th>Delivered</th></tr></thead>
 <tbody id="tb"></tbody><tfoot><tr><td></td><td>Total</td><td class="c">534</td><td class="c">21</td><td></td></tr></tfoot></table></div>
@@ -27,16 +29,18 @@ footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px sol
 </div>
 <footer><a id="wa" class="btn off" href="#">Send update to Shazly (WhatsApp)</a></footer>
 <script>
+const TICK=new URLSearchParams(location.search).get('tick')==='hh1412c';if(!TICK){document.body.classList.add('view');document.getElementById('mode').textContent='Office Dhoani – ongoing trip update';}
+let LAST='';
 const L=[["F. Bileiydhoo", 29, 0], ["F. Dharanboodhoo", 18, 0], ["F. Feeali", 18, 0], ["F. Magoodhoo", 27, 0], ["F. Nilandhoo", 15, 0], ["Dh. Bandidhoo", 16, 0], ["Dh. Hulhudheli", 23, 0], ["Dh. Kudahuvadhoo", 28, 0], ["Dh. Maaenboodhoo", 20, 0], ["Dh. Meedhoo", 18, 0], ["Dh. Rinbudhoo", 13, 0], ["Th. Buruni", 9, 7], ["Th. Dhiyamigili", 23, 1], ["Th. Gaadhiffushi", 17, 0], ["Th. Guraidhoo", 22, 0], ["Th. Hirilandhoo", 35, 0], ["Th. Kandoodhoo", 18, 0], ["Th. Kinbidhoo", 32, 6], ["Th. Madifushi", 20, 0], ["Th. Omadhoo", 29, 0], ["Th. Thimarafushi", 25, 0], ["Th. Vandhoo", 24, 0], ["Th. Veymandoo", 22, 4], ["Th. Vilufushi", 33, 3]];const K='hh1412';let T={};try{T=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 let C={};
 const now=()=>new Date().toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Indian/Maldives'}).replace(',','');
 function save(){try{localStorage.setItem(K,JSON.stringify(T))}catch(e){}}
 function draw(){const tb=document.getElementById('tb');tb.textContent='';let n=0;
- L.forEach(([i,b,p],k)=>{const cf=C[i],on=!!(cf||T[i]);if(on)n++;
-  const tr=document.createElement('tr');if(on)tr.className='on';
+ L.forEach(([i,b,p],k)=>{const cf=C[i],on=!!(cf||(TICK&&T[i]));if(cf||(TICK&&T[i]))n++;
+  const tr=document.createElement('tr');tr.className=(on?'on':'')+(i===LAST?' last':'');
   const c=v=>{const td=document.createElement('td');td.textContent=v;return td};
-  const a=c(k+1);a.className='n';const s=c(i);const x=c(b);x.className='c';const y=c(p||'–');y.className='c';
-  const d=document.createElement('td');d.className='d';const cb=document.createElement('input');cb.type='checkbox';cb.className='ck';cb.checked=on;cb.disabled=!!cf;
+  const a=c(k+1);a.className='n';const s=c(i);if(i===LAST){const lb=document.createElement('span');lb.className='lb';lb.textContent='⚓ last unloaded';s.append(lb)}const x=c(b);x.className='c';const y=c(p||'–');y.className='c';
+  const d=document.createElement('td');d.className='d';const cb=document.createElement('input');cb.type='checkbox';cb.className='ck';cb.checked=on;cb.disabled=!!cf;if(!TICK&&cf){const v=document.createElement('span');v.className='vt';v.textContent='✓';d.append(v)}
   cb.onchange=()=>{if(cb.checked)T[i]=now();else delete T[i];save();draw()};d.append(cb);
   if(on){const t=document.createElement('span');t.className='t';t.textContent=cf?'Confirmed '+cf:T[i];d.append(t)}
   tr.append(a,s,x,y,d);tb.append(tr)});
@@ -46,5 +50,5 @@ function draw(){const tb=document.getElementById('tb');tb.textContent='';let n=0
   w.href='https://wa.me/9607803278?text='+encodeURIComponent('Handheygiri – delivered (14.12.2026 load):\n'+nw.map(i=>'✓ '+i+' – '+T[i]).join('\n')+'\n\nLeft: '+(L.length-n))}
  else{w.classList.add('off');w.textContent='Send update to Shazly (WhatsApp)'}}
 draw();
-fetch('captain-1412.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{C=j.delivered||{};draw()}).catch(()=>{});
+fetch('captain-1412.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{C=j.delivered||{};LAST=j.last||'';draw()}).catch(()=>{});
 </script></body></html>
