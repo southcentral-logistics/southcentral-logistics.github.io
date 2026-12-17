@@ -23,8 +23,10 @@
   "Th. Veymandoo": "16.12.2026",
   "Th. Guraidhoo": "16.12.2026",
   "Th. Dhiyamigili": "16.12.2026",
-  "Th. Madifushi": "16.12.2026"
+  "Th. Madifushi": "16.12.2026",
+  "Th. Vilufushi": "17.12.2026"
  },
- "last": "Th. Madifushi",
- "next": "Th. Vilufushi (17.12.2026)"
+ "last": "Th. Vilufushi",
+ "done": "Trip finished · Office Dhoani heading back to Malé",
+ "until": "2026-12-17T15:00:00+05:00"
 }
