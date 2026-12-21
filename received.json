@@ -1,15 +1,39 @@
 {
- "08.12.2026|Th. Omadhoo": "Adam Shameem, Assistant Manager (264378)",
- "08.12.2026|Th. Veymandoo": "Mohamed Rifau, Station Manager (264497)",
- "08.12.2026|Th. Vilufushi": "Ibrahim Shaneez, Station Manager (264544)",
- "08.12.2026|Th. Madifushi": "Abdulla Afzal, Station Manager (264344)",
+ "08.12.2026|Th. Omadhoo": {
+  "by": "Adam Shameem, Assistant Manager (264378)",
+  "on": "09.12.2026",
+  "via": "WhatsApp – TLT group"
+ },
+ "08.12.2026|Th. Veymandoo": {
+  "by": "Mohamed Rifau, Station Manager (264497)",
+  "on": "09.12.2026",
+  "via": "WhatsApp – TLT group"
+ },
+ "08.12.2026|Th. Vilufushi": {
+  "by": "Ibrahim Shaneez, Station Manager (264544)",
+  "on": "09.12.2026",
+  "via": "WhatsApp – TLT group"
+ },
+ "08.12.2026|Th. Madifushi": {
+  "by": "Abdulla Afzal, Station Manager (264344)",
+  "on": "09.12.2026",
+  "via": "WhatsApp – TLT group"
+ },
  "08.12.2026|Th. Buruni": "Asim Mahamood, Station Manager (264078)",
  "08.12.2026|Th. Dhiyamigili": "Hussain Areesh, Station Manager (264115)",
  "08.12.2026|Th. Guraidhoo": "Hamid Hassan Manik, Station Manager (264175)",
  "08.12.2026|Th. Vandhoo": "Inayath Hassan, Supervisor (264450)",
  "08.12.2026|Th. Gaadhiffushi": "Adil Abdulla Sadiq, Station Manager (264137)",
- "08.12.2026|Th. Kandoodhoo": "Adam Naseer Moosa, Station Manager (264252)",
- "08.12.2026|Th. Hirilandhoo": "Ahmed Faris Mohamed, Senior Technician, in charge (264237)",
+ "08.12.2026|Th. Kandoodhoo": {
+  "by": "Adam Naseer Moosa, Station Manager (264252)",
+  "on": "09.12.2026",
+  "via": "WhatsApp – TLT group"
+ },
+ "08.12.2026|Th. Hirilandhoo": {
+  "by": "Ahmed Faris Mohamed, Senior Technician, in charge (264237)",
+  "on": "09.12.2026",
+  "via": "WhatsApp – TLT group"
+ },
  "08.12.2026|Th. Thimarafushi": "Mohamed Ashraf, Station Manager (264410)",
  "08.12.2026|AA. Rasdhoo": "Fathuhullah Adam, Assistant Station Manager (240249)",
  "08.12.2026|Dh. Kudahuvadhoo": "Ibrahim Ahmed (263911), Station Manager",
@@ -28,14 +52,17 @@
  "09.12.2026|ADh. Mandhoo": "Mumtaz Saud, Station Supervisor (160035)",
  "12.12.2026|Th. Kandoodhoo": {
   "by": "Adam Naseer Moosa, Station Manager (264252)",
-  "on": "17.12.2026"
+  "on": "17.12.2026",
+  "via": "WhatsApp – TLT group"
  },
  "14.12.2026|Th. Kandoodhoo": {
   "by": "Adam Naseer Moosa, Station Manager (264252)",
-  "on": "16.12.2026"
+  "on": "16.12.2026",
+  "via": "WhatsApp – TLT group"
  },
  "16.12.2026|M. Muli": {
   "by": "Ismail Rasheed, Supervisor",
-  "on": "18.12.2026"
+  "on": "18.12.2026",
+  "via": "WhatsApp – TLT group"
  }
 }
