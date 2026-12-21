@@ -1,38 +1,41 @@
 {
- "08.12.2026|Th. Madifushi": {
-  "by": "Abdulla Afzal (St. Manager)",
-  "on": "09.12.2026"
- },
- "08.12.2026|Th. Vilufushi": {
-  "by": "Ibrahim Shaneez (St. Manager)",
-  "on": "09.12.2026"
- },
- "08.12.2026|Th. Hirilandhoo": {
-  "by": "Ahmed Faris Mohamed (Sr. Technician)",
-  "on": "09.12.2026"
- },
- "08.12.2026|Th. Omadhoo": {
-  "by": "Adam Shameem (Asst. Manager)",
-  "on": "09.12.2026"
- },
- "08.12.2026|Th. Veymandoo": {
-  "by": "Mohamed Rifau (St. Manager)",
-  "on": "09.12.2026"
- },
- "08.12.2026|Th. Kandoodhoo": {
-  "by": "Adam Naseer Moosa (St. Manager)",
-  "on": "09.12.2026"
- },
- "14.12.2026|Th. Kandoodhoo": {
-  "by": "Adam Naseer Moosa (St. Manager)",
-  "on": "16.12.2026"
- },
+ "08.12.2026|Th. Omadhoo": "Adam Shameem, Assistant Manager (264378)",
+ "08.12.2026|Th. Veymandoo": "Mohamed Rifau, Station Manager (264497)",
+ "08.12.2026|Th. Vilufushi": "Ibrahim Shaneez, Station Manager (264544)",
+ "08.12.2026|Th. Madifushi": "Abdulla Afzal, Station Manager (264344)",
+ "08.12.2026|Th. Buruni": "Asim Mahamood, Station Manager (264078)",
+ "08.12.2026|Th. Dhiyamigili": "Hussain Areesh, Station Manager (264115)",
+ "08.12.2026|Th. Guraidhoo": "Hamid Hassan Manik, Station Manager (264175)",
+ "08.12.2026|Th. Vandhoo": "Inayath Hassan, Supervisor (264450)",
+ "08.12.2026|Th. Gaadhiffushi": "Adil Abdulla Sadiq, Station Manager (264137)",
+ "08.12.2026|Th. Kandoodhoo": "Adam Naseer Moosa, Station Manager (264252)",
+ "08.12.2026|Th. Hirilandhoo": "Ahmed Faris Mohamed, Senior Technician, in charge (264237)",
+ "08.12.2026|Th. Thimarafushi": "Mohamed Ashraf, Station Manager (264410)",
+ "08.12.2026|AA. Rasdhoo": "Fathuhullah Adam, Assistant Station Manager (240249)",
+ "08.12.2026|Dh. Kudahuvadhoo": "Ibrahim Ahmed (263911), Station Manager",
+ "08.12.2026|Dh. Bandidhoo": "Shafiu Hamza (263857), Senior Supervisor",
+ "08.12.2026|F. Nilandhoo": "Raniyya Naseer, Station Manager (263824)",
+ "08.12.2026|Dh. Rinbudhoo": "Hussain Afsal, Station Manager (264048)",
+ "09.12.2026|V. Fulidhoo": "Moosa Faiz, Station Manager (240043)",
+ "09.12.2026|V. Rakeedhoo": "Hussain Samee, Senior Engine Operator (110113)",
+ "09.12.2026|V. Felidhoo": "Ahmed Fawaz, Station Manager (240004)",
+ "08.12.2026|Th. Kinbidhoo": "Adhil Mohamed, Station Manager (264290)",
+ "09.12.2026|V. Keyodhoo": "Hassan Hussain, Station Supervisor (120097)",
+ "09.12.2026|ADh. Dhangethi": "Fathmath Anwar, Station Manager (160037)",
+ "09.12.2026|V. Thinadhoo": "Ibrahim Shahid, Engine Operator (250162)",
+ "09.12.2026|ADh. Omadhoo": "Hassan Najmee, Station Manager (240177)",
+ "09.12.2026|ADh. Fenfushi": "Ahmed Abdul Muhusin, Station Manager (240148)",
+ "09.12.2026|ADh. Mandhoo": "Mumtaz Saud, Station Supervisor (160035)",
  "12.12.2026|Th. Kandoodhoo": {
-  "by": "Adam Naseer Moosa (St. Manager)",
+  "by": "Adam Naseer Moosa, Station Manager (264252)",
   "on": "17.12.2026"
  },
+ "14.12.2026|Th. Kandoodhoo": {
+  "by": "Adam Naseer Moosa, Station Manager (264252)",
+  "on": "16.12.2026"
+ },
  "16.12.2026|M. Muli": {
-  "by": "Ismail Rasheed (Supervisor)",
+  "by": "Ismail Rasheed, Supervisor",
   "on": "18.12.2026"
  }
 }
