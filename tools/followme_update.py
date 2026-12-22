@@ -90,6 +90,7 @@ for vid, slug in OURS.items():
     v = byid.get(vid)
     loc = (v or {}).get("location") or ""
     if not v or not loc.strip() or age_h(v) > STALE_H:
+        print("NO-POS", slug, "in-list" if v else "missing", repr(loc)[:60], round(age_h(v),1) if v else "", {k: v.get(k) for k in ("time","speed","status","last_seen","updated") if v and k in v} if v else "")
         doc = {"s": "none", "note": ""}           # Position not identified
     else:
         code = place_code(loc)
