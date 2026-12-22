@@ -89,8 +89,13 @@ seen = []
 for vid, slug in OURS.items():
     v = byid.get(vid)
     loc = (v or {}).get("location") or ""
-    if not v or not loc.strip() or age_h(v) > STALE_H:
-        print("NO-POS", slug, "in-list" if v else "missing", repr(loc)[:60], round(age_h(v),1) if v else "", json.dumps(v, ensure_ascii=False)[:700] if v else "")
+    prev = st.get(slug) or {}
+    HN = {"north": "Malé North Harbour", "sw": "Malé SW Harbour", "male": "Malé Harbour", "hulhumale": "Hulhumalé", "thilafushi": "K. Thilafushi"}
+    if v and not loc.strip() and age_h(v) <= STALE_H and v.get("lat") and float(v.get("speed") or 0) > MOVING_KN:
+        # under way between places: FollowMe gives no place name, only a position
+        last = HN.get(prev.get("s")) or (prev.get("note", "").replace("near ", "") if prev.get("s") == "away" and not prev.get("note", "").startswith(("left", "under way")) else "")
+        doc = {"s": "away", "note": ("left " + last if last else "under way") + f" · {int(float(v.get('speed') or 0))} knots"}
+    elif not v or not loc.strip() or age_h(v) > STALE_H:
         doc = {"s": "none", "note": ""}           # Position not identified
     else:
         code = place_code(loc)
