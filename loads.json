@@ -1,6 +1,5 @@
-{"updated":"2026-12-23T11:25:00+05:00","rule":"latest loads per staff (Ali Nazim, Alim Abdul Wahhab, Ahmed Mumthaz) from Daily Worksheets","loads":[
- {"boat":"BBC Supply","slug":"bbc-supply","by":"Ahmed Mumthaz","what":"aluminium door","isl":["ADh. Dhangethi"],"date":"22.12.2026"},
- {"boat":"Khazana","slug":"khazaana-ferry-maamigili","by":"Ahmed Mumthaz","what":"GI pipes","isl":["ADh. Dhidhdhoo"],"date":"22.12.2026"},
- {"boat":"Nasru 5","slug":"nasru-5","by":"Alim Abdul Wahhab","what":"ladder and filters","isl":["AA. Bodufolhudhoo","AA. Feridhoo"],"date":"21.12.2026"},
- {"boat":"Nasru 5","slug":"nasru-5","by":"Ali Nazim","what":"chlorine","isl":["AA. Feridhoo"],"date":"21.12.2026"}
+{"updated":"2026-12-24T12:30:00+05:00","rule":"last load per staff: most recent TLT post first; if none in TLT, the last Daily Worksheet; one line per staff (two boats → most recent or heaviest)","loads":[
+ {"boat":"Ishqu Baaru","slug":"ishqu-baaru","by":"Ali Nazim","what":"items","isl":["M. Dhiggaru","M. Kolhufushi"],"date":"23.12.2026"},
+ {"boat":"HMHI Travels 07","slug":"hmhi-travels-07","by":"Alim","what":"CS items","isl":["ADh. Hangnaameedhoo"],"date":"23.12.2026"},
+ {"boat":"Khazana","slug":"khazaana-ferry-maamigili","by":"Mumthaz","what":"GI pipes","isl":["ADh. Dhidhdhoo"],"date":"22.12.2026"}
 ]}
