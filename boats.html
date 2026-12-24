@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Available Boats Today – South Central Logistics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>.ph.ph0{opacity:.45;filter:grayscale(1)}</style>
 <style>
 /* VOICE work: a dispatcher's board for Ali Nazim, Shazly and Shafiu
    IDEA the departure board at the Malé jetty: island, boat, where it is lying
@@ -192,7 +193,7 @@ function match(q){
  const f=b=>!q||(ex?b.i.includes(ex):((b.n+' '+(b.a||'')).toLowerCase().includes(q)||(b.p||'').includes(q.replace(/\D/g,'')||'#')||b.i.some(i=>i.toLowerCase().includes(q))));
  return {ex,f};
 }
-const cntTxt=L=>{const c={m:0,h:0,t:0,sp:0};L.forEach(b=>{const s=st(b).s.s;SPD(b)?c.sp++:s==='hulhumale'?c.h++:s==='thilafushi'?c.t++:c.m++});const p=[];const w=(n,pl,col)=>`<span class="cr" style="grid-column:${col}"><small>${pl}</small><b>${n}</b></span>`;p.push(w(c.m,'Malé',1));if(c.h)p.push(w(c.h,'Hulhumalé',2));if(c.t)p.push(w(c.t,'Thilafushi',3));if(c.sp)p.push(w(c.sp,'Speedboats',4));return p.join('')};const plc=b=>{const k=st(b).s.s;return k==='hulhumale'?'Hulhumalé':k==='thilafushi'?'Thilafushi':'Malé'};const grpHTML=(L0,box)=>{const L=L0.filter(b=>!SPD(b)),S=L0.filter(b=>SPD(b));let o='',last=null;const n={};L.forEach(b=>{const k=plc(b);n[k]=(n[k]||0)+1});const H=(k,c,w)=>`<div class="ph">${esc(k)}<span>${c} ${w}${c===1?'':'s'}</span></div>`;L.forEach(b=>{const k=plc(b);if(k!==last){o+=H(k,n[k],'boat');last=k}o+=box(b,1)});if(S.length)o+=H('Speedboats',S.length,'speedboat')+S.map(b=>box(b,1)).join('');return o};
+const cntTxt=L=>{const c={m:0,h:0,t:0,sp:0};L.forEach(b=>{const s=st(b).s.s;SPD(b)?c.sp++:s==='hulhumale'?c.h++:s==='thilafushi'?c.t++:c.m++});const p=[];const w=(n,pl,col)=>`<span class="cr" style="grid-column:${col}"><small>${pl}</small><b>${n}</b></span>`;p.push(w(c.m,'Malé',1));if(c.h)p.push(w(c.h,'Hulhumalé',2));if(c.t)p.push(w(c.t,'Thilafushi',3));if(c.sp)p.push(w(c.sp,'Speedboats',4));return p.join('')};const plc=b=>{const k=st(b).s.s;return k==='hulhumale'?'Hulhumalé':k==='thilafushi'?'Thilafushi':'Malé'};const grpHTML=(L0,box)=>{const L=L0.filter(b=>!SPD(b)),S=L0.filter(b=>SPD(b));const q0=!($('#q').value||'').trim();let o='';const H=(k,c,w)=>`<div class="ph">${esc(k)}<span>${c} ${w}${c===1?'':'s'}</span></div>`;for(const k of ['Malé','Hulhumalé','Thilafushi']){const G=L.filter(b=>plc(b)===k);if(G.length)o+=H(k,G.length,'boat')+G.map(b=>box(b,1)).join('');else if(q0&&k!=='Malé')o+=H(k,0,'boat').replace('class="ph"','class="ph ph0"')}if(S.length)o+=H('Speedboats',S.length,'speedboat')+S.map(b=>box(b,1)).join('');return o};
 function render(){
  const q=$('#q').value.trim().toLowerCase();
 
