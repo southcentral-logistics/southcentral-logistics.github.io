@@ -82,6 +82,7 @@ def vessels(o):
             if r: return r
     return None
 V = vessels(raw)
+if isinstance(raw, dict): print("FollowMe account info:", {k: v for k, v in raw.items() if not isinstance(v, (list, dict))})
 if V: print("FollowMe fields:", sorted(V[0].keys()))
 if not V:
     print("Unexpected API answer:", str(raw)[:300]); sys.exit(1)
