@@ -107,7 +107,7 @@ for vid, slug in OURS.items():
     if v and not loc.strip() and age_h(v) <= STALE_H and v.get("lat") and float(v.get("speed") or 0) > MOVING_KN:
         # under way between places: FollowMe gives no place name, only a position
         last = HN.get(prev.get("s")) or (prev.get("note", "").replace("near ", "") if prev.get("s") == "away" and not prev.get("note", "").startswith(("left", "under way")) else "")
-        doc = {"s": "away", "note": ("left " + last if last else "under way") + f" · {int(float(v.get('speed') or 0))} knots"}
+        doc = {"s": "away", "note": ("left " + last if last else "under way") + f" · {round(float(v.get('speed') or 0) * 1.852)} km/h"}
     elif not v or not loc.strip() or age_h(v) > STALE_H:
         doc = {"s": "none", "note": ""}           # Position not identified
     else:
