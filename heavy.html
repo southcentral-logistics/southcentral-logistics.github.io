@@ -81,6 +81,7 @@ select.need{outline:3px solid #c2410c}
 
 <div id="toast"></div>
 <div id="gate"><form id="gf"><h2>Heavy Load</h2><input id="gn" placeholder="Your name" autocomplete="off"><input id="gp" type="password" inputmode="numeric" placeholder="Password" autocomplete="off"><div class="err" id="ge"></div><button class="b g" style="justify-content:center">Open</button></form></div>
+<style>@keyframes hdfl{0%,100%{background:#fff7ed;color:#9a3412}50%{background:#fdba74;color:#7c2d12}}.hdm{display:block;margin-top:3px;padding:1px 6px;border-radius:5px;font-size:12px;font-weight:700;animation:hdfl 1.2s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.hdm{animation:none;background:#fdba74;color:#7c2d12}}</style>
 <script>function LNO(l){l=String(l);return /^[a-z]/i.test(l)?l:'LPO/2026/'+l}
 
 {
@@ -99,11 +100,11 @@ function boatsFor(i){const out=[],seen=new Set();const push=(n,p)=>{const k=p||s
 const stOf=n=>ST[slug(n)];
 const inMale=n=>{const s=stOf(n);return s&&PL[s.s]?s:null};
 function chips(h){const B=boatsFor(h.i);const av=B.filter(([n])=>inMale(n)),rec=B.filter(([n])=>!inMale(n));
- const c=(n,p,cls,w)=>`<span class="chip ${cls}"><b>⛴ ${esc(n)}</b>${p?`<a href="tel:+960${esc(p)}">${esc(p)}</a>`:''}${w?`<small>${esc(w)}</small>`:''}</span>`;
+ const c=(n,p,cls,w)=>`<span class="chip ${cls}"><b>⛴ ${esc(n)}</b>${p?`<a href="tel:+960${esc(p)}">${esc(p)}</a>`:''}${(()=>{if(!w)return '';const[a,h]=w.split('\u0001HM');return (a?`<small>${esc(a)}</small>`:'')+(h!==undefined?`<span class="hdm">➜ Heading to Malé${esc(h)}</span>`:'')})()}</span>`;
  const at=Math.max(0,...Object.values(ST).map(s=>s.at||0));
  let o='';
  if(av.length)o+=`<div class="lab g">Available in Malé now${at?' · '+esc(fmt(at)):''}</div><div class="chips">${av.map(([n,p])=>c(n,p,'av',PL[inMale(n).s])).join('')}</div>`;
- if(rec.length)o+=`<div class="lab">Boats used recently</div><div class="chips">${rec.map(([n,p])=>{const s=stOf(n);return c(n,p,'',s&&s.s==='away'&&s.note?'Last seen '+s.note+(s.at?' · '+hm(s.at):''):s&&s.s==='none'?'Position not identified':'')}).join('')}</div>`;
+ if(rec.length)o+=`<div class="lab">Boats used recently</div><div class="chips">${rec.map(([n,p])=>{const s=stOf(n);const hd=s&&s.dir==='to-male'&&s.at&&Date.now()-s.at<12*3600e3;return c(n,p,'',(s&&s.s==='away'&&s.note?'Last seen '+s.note+(s.at?' · '+hm(s.at):''):s&&s.s==='none'?'Position not identified':'')+(hd?'\u0001HM'+(s.lp&&!/mal[eé]|hulhumal|thilafushi/i.test(s.lp)?' from '+s.lp:''):''))}).join('')}</div>`;
  return o}
 function card(h){
  const st=h.st||'p',tg={p:'Pending',h:'On hold'+(h.holdAt?' · '+fmt(h.holdAt):''),s:'Sent'+(h.sentAt?' · '+fmt(h.sentAt):''),c:'Cancelled'+(h.canAt?' · '+fmt(h.canAt):'')}[st];

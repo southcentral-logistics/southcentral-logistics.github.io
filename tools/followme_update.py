@@ -31,6 +31,17 @@ def male_name(loc):
     for k, v in (("north", "Malé North Harbour"), ("south", "Malé South Harbour"), ("sw", "Malé SW Harbour")):
         if k in l and "male" in l: return v
     return {"male harbour": "Malé Harbour", "hulhumale": "Hulhumalé", "k. thilafushi": "K. Thilafushi", "thilafushi": "K. Thilafushi"}.get(l, loc)
+import math
+MALE = (4.1755, 73.5093)
+def km(a, b, c, d):
+    p = math.pi / 180
+    h = math.sin((c - a) * p / 2) ** 2 + math.cos(a * p) * math.cos(c * p) * math.sin((d - b) * p / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+def brg(a, b, c, d):
+    p = math.pi / 180
+    y = math.sin((d - b) * p) * math.cos(c * p)
+    x = math.cos(a * p) * math.sin(c * p) - math.sin(a * p) * math.cos(c * p) * math.cos((d - b) * p)
+    return (math.atan2(y, x) / p + 360) % 360
 STALE_H = 12   # a position older than this is not trusted
 MOVING_KN = 3  # faster than this = under way, not available
 
@@ -71,6 +82,7 @@ def vessels(o):
             if r: return r
     return None
 V = vessels(raw)
+if V: print("FollowMe fields:", sorted(V[0].keys()))
 if not V:
     print("Unexpected API answer:", str(raw)[:300]); sys.exit(1)
 
@@ -104,6 +116,35 @@ for vid, slug in OURS.items():
             doc = {"s": code, "note": ""}
         else:
             doc = {"s": "away", "note": ("near " if moving else "") + tidy(loc)}
+    # direction: heading to Malé or going out (course if FollowMe gives it, else distance change since last check)
+    if v and v.get("lat") and (v.get("lon") is not None or v.get("lng") is not None) and age_h(v) <= STALE_H:
+        try:
+            la, lo = float(v.get("lat")), float(v.get("lon") if v.get("lon") is not None else v.get("lng"))
+            dm = km(la, lo, *MALE)
+            doc.update({"lat": round(la, 5), "lon": round(lo, 5), "dm": round(dm, 1)})
+            spd = float(v.get("speed") or 0)
+            crs = next((v.get(k) for k in ("course", "cog", "heading", "hdg", "direction", "bearing") if v.get(k) not in (None, "")), None)
+            d = ""
+            if spd > MOVING_KN and dm > 3:
+                if crs is not None:
+                    try:
+                        diff = abs((float(crs) - brg(la, lo, *MALE) + 180) % 360 - 180)
+                        d = "to-male" if diff <= 45 else ("from-male" if diff >= 135 else "")
+                    except Exception: d = ""
+                if not d and prev.get("dm") is not None:
+                    ch = dm - float(prev["dm"])
+                    d = "to-male" if ch < -2 else ("from-male" if ch > 2 else prev.get("dir", ""))
+            doc["dir"] = d
+        except Exception:
+            pass
+    # last place the boat stopped at (for "heading to Malé from …")
+    if doc["s"] != "away" and doc["s"] != "none":
+        doc["lp"] = HN.get(doc["s"], doc["s"])
+    elif doc["s"] == "away" and doc.get("note") and not doc["note"].startswith(("near ", "left", "under way")):
+        doc["lp"] = doc["note"]
+    else:
+        pn = prev.get("note", "")
+        doc["lp"] = prev.get("lp") or HN.get(prev.get("s"), "") or (pn if prev.get("s") == "away" and pn and not pn.startswith(("near ", "left", "under way")) else "")
     doc.update({"at": now_ms, "by": "FollowMe API"})
     st[slug] = doc
     seen.append(f"{slug}: {doc['s']} {doc['note']}")
