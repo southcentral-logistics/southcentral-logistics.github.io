@@ -176,7 +176,7 @@ const isl=[...new Set(BOATS.flatMap(b=>b.i))].sort((a,b)=>short(a).localeCompare
 $('#q').value='';try{localStorage.removeItem('bb-q')}catch(e){}
 addEventListener('pageshow',()=>{if($('#q').value){$('#q').value='';$('#q').dispatchEvent(new Event('input'))}});
 
-const MALEW=x=>/mal[eé]|hulhumal|thilafushi/i.test(x||'');function hdg(b){const s=ST[slug(b.n)];if(!s||!s.dir||!s.at||Date.now()-s.at>12*3600e3)return '';const t=hm(s.at);if(s.dir==='to-male')return `<div class="hdw"><span class="hdm">➜ Heading to Malé${s.lp&&!MALEW(s.lp)?' from '+esc(s.lp):''}${s.dm?' · '+Math.round(s.dm)+' km away':''} · ${esc(t)}</span></div>`;if(s.dir==='from-male')return `<div><span class="hdo">Going out from Malé to the islands · ${esc(t)}</span></div>`;return ''}
+const MALEW=x=>/mal[eé]|hulhumal|thilafushi/i.test(x||'');function hdg(b){const s=ST[slug(b.n)];if(!s||!s.dir||!s.at||Date.now()-s.at>12*3600e3)return '';const t=hm(s.at);if(s.dir==='to-male')return `<div class="hdw"><span class="hdm">➜ Heading to Malé${s.lp&&!MALEW(s.lp)?' from '+esc(s.lp):''}${s.dm?' · '+Math.round(s.dm)+' km away':''} · ${esc(t)}</span></div>`;return ''}
 function st(b){const s=ST[slug(b.n)];if(!s||!s.at||!s.s||s.s==='none')return {k:'none',s:null};return {k:GO.includes(s.s)?'go':'away',s}}
 function where(s){return s.s==='other'&&s.note?s.note:PL[s.s]||''}
 function who(s){const w=s.by&&names[s.by];return 'marked '+hm(s.at)+(w?' by '+w:'')}

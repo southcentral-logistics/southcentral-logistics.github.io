@@ -1,7 +1,7 @@
 name: Boat places from FollowMe
 on:
   schedule:
-    - cron: "37 2,10 * * *"   # 7:37 AM and 3:37 PM Maldives time, every day
+    - cron: "37 2-18 * * *"   # every hour, 7:37 AM to 11:37 PM Maldives time
   workflow_dispatch: {}        # "Run workflow" button for a check any time
 permissions:
   contents: write
