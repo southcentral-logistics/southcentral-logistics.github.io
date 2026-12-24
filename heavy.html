@@ -91,7 +91,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const fmt=t=>{if(!t)return '';const d=new Date(t);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
 const hm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-const API='https://script.google.com/macros/s/AKfycby0f5RCanDXvUWKzgqtW9vcSX4ehTdDUjcwiz6HzdX18cMFal5IYIClLO051VqwWahfSw/exec';let edOpen=null,itEd=null,K='',me='',L={},XB={},ST={},names={},tab='p',cfm=null,nbOpen=null,ready=false;
+const API='https://script.google.com/macros/s/AKfycby0f5RCanDXvUWKzgqtW9vcSX4ehTdDUjcwiz6HzdX18cMFal5IYIClLO051VqwWahfSw/exec';let scanG='',edOpen=null,itEd=null,K='',me='',L={},XB={},ST={},names={},tab='p',cfm=null,nbOpen=null,ready=false;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
 const who=id=>id||'';
 const by=id=>who(id)?' · '+esc(who(id)):'';
@@ -172,10 +172,10 @@ document.addEventListener('submit',async e=>{
  const ef=e.target.closest('[data-ef]');if(ef){e.preventDefault();const l=ef.dataset.ef,i=$('#eI').value.trim(),sp2=$('#eS').value.trim(),ph=$('#eP').value.split(/[^0-9]+/).filter(x=>x.length===7);if(!i||!sp2){toast('Island and supplier are needed');return}edOpen=null;await put(l,{i,s:sp2,sp:ph,edBy:me,edAt:now(),last:lastW('Edited')},'Saved');render();return}
  const nf=e.target.closest('[data-nf]');if(nf){e.preventDefault();const l=nf.dataset.nf,h=L[l],n=$('#nbN').value.trim(),p=$('#nbP').value.replace(/\D/g,'');if(!n){toast('Type the boat name');return}if(p&&p.length!==7){toast('Number must be 7 digits');return}
   nbOpen=null;await put(l,{boat:{n,p},last:lastW('Boat added: '+n)},'Boat saved');render();return}
- if(e.target.id==='af'){e.preventDefault();const lv=$('#aL').value.trim(),gm=lv.match(/GSR[\s\-\/]*(\d{2})[\s\-\/]*(\d{5})/i),l=gm?'GSR-'+gm[1]+'-'+gm[2]:lv.replace(/\D/g,''),i=$('#aI').value.trim(),s=$('#aS').value.trim(),sp=$('#aP').value.split(/[^0-9]+/).filter(x=>x.length===7),t=$('#aT').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(e.target.id==='af'){e.preventDefault();const lv=$('#aL').value.trim(),gm=lv.match(/GSR[\s\-\/]*(\d{2})[\s\-\/]*(\d{5})/i),lm=lv.match(/(?:L\s*P\s*O\s*[\/\-]\s*20\d\d\s*[\/\-]\s*)?(\d{4,5})\s*$/i),l=gm?'GSR-'+gm[1]+'-'+gm[2]:(lm?lm[1].padStart(5,'0'):lv.replace(/\D/g,'')),i=$('#aI').value.trim(),s=$('#aS').value.trim(),sp=$('#aP').value.split(/[^0-9]+/).filter(x=>x.length===7),t=$('#aT').value.split('\n').map(x=>x.trim()).filter(Boolean);
   if(!l||!i||!s||!t.length){$('#aE').textContent='LPO or GSR number, island, supplier and items are needed.';return}
   if(L[l]){$('#aE').textContent=LNO(l)+' is already on the list.';return}
-  try{await call({op:'add',o:{l,i,s,sp,t,st:'p',rem:'',remAt:0,remBy:'',log:[],boat:null,addAt:now(),addBy:me,last:lastW('Added')}});$('#af').reset();$('#aE').textContent='';$('#add').open=false;toast(LNO(l)+' added');load()}catch(err){$('#aE').textContent=err.message==='exists'?LNO(l)+' is already on the list.':'Could not add – check the connection.'}}
+  try{await call({op:'add',o:{l,i,s,sp,t,st:'p',rem:scanG&&!gm?scanG:'',remAt:scanG&&!gm?now():0,remBy:scanG&&!gm?me:'',log:[],boat:null,addAt:now(),addBy:me,last:lastW('Added')}});$('#af').reset();scanG='';$('#aE').textContent='';$('#add').open=false;toast(LNO(l)+' added');load()}catch(err){$('#aE').textContent=err.message==='exists'?LNO(l)+' is already on the list.':'Could not add – check the connection.'}}
 });
 $('#q').addEventListener('input',render);
 let INB=false;async function inbox(){if(INB||!K)return;INB=true;let added=0;try{const r=await fetch('heavy-inbox.json?t='+now(),{cache:'no-store'});if(!r.ok)return;const a=await r.json();for(const x of (Array.isArray(a)?a:[])){if(!x||!x.l||L[x.l])continue;const t=now();try{await call({op:'add',o:{l:String(x.l),i:x.i||'',s:x.s||'',sp:(x.sp||[]).filter(v=>/^\d{7}$/.test(v)),t:(x.t&&x.t.length)?x.t:['Items not entered'],st:'p',rem:x.rem||'',remAt:x.rem?t:0,remBy:x.rem?'Claude':'',log:[],boat:null,addAt:t,addBy:'Claude',last:{w:'Added by Claude',t,by:'Claude'}}});added++}catch(e){}}}catch(e){}finally{INB=false}if(added){toast(added+' LPO'+(added>1?'s':'')+' added from Claude');load()}}
@@ -184,17 +184,27 @@ async function loadBoats(){try{const r=await fetch('boats-status.json?t='+now())
 
 const SUPS={"Leo Stores and Supply":["9334893"],"Apollo Hardware":["7314994","3333800"],"Alia Store":["7372800","3329595"],"Alia Investment":["7987222","3323564"],"Veligaa Hardware":["3033000"],"Sonee Hardware":["7972828","3336699"],"Rainbow Buildware":["7389955","3340488"],"Rainbow Roofing":["7354466","3340466"],"STO":["7478585","3012631"],"Nalahiya Hardware":["3331999"],"Elm Engineering & Construction":["9767624"],"IHA Pvt Ltd":["7571854"],"Steel Hardware":["7381511","3341512"],"W.E.W Maldives":["7794353","3324353"],"Nayaa Hardware":["7867798","3307798"],"Ego Timber":[],"Kasinji Hakatha":[]};
 function parsePO(text,SUP,ISL){
- const o={};let m=text.match(/LPO\s*\/\s*20\d\d\s*\/\s*(\d{5})/i);if(m)o.l=m[1];else{const g=text.match(/GSR\s*-\s*(\d{2})\s*-\s*(\d{5})/i);if(g)o.l='GSR-'+g[1]+'-'+g[2]}
+ const o={};let m=text.match(/L\s*P\s*O\s*[\/\-]\s*20\d\d\s*[\/\-]\s*(\d{4,5})\b/i);const g=text.match(/GSR\s*[\-\/]\s*(\d{2})\s*[\-\/]\s*(\d{4,5})\b/i);if(g)o.g='GSR-'+g[1]+'-'+g[2].padStart(5,'0');if(m)o.l=m[1].padStart(5,'0');else if(o.g)o.l=o.g;const rl=text.match(/Requesting\s*Location\s*:?\s*([A-Z][A-Za-z\.\s]{3,25})/i);o.rl=rl?rl[1].trim().split(/\s{2,}/)[0]:'';
  const flat=text.toUpperCase().replace(/[\s.'’]/g,'');
- for(const i of ISL){const sh=i.replace(/^[A-Za-z]+\.\s*/,'').toUpperCase();if(sh.length>4&&flat.includes(sh)){o.i=i;break}}
- for(const n of Object.keys(SUP)){const w=n.split(/\s+/).slice(0,2).join('\\s+').replace(/[.&]/g,c=>'\\'+c);if(new RegExp('\\b'+w+'\\b','i').test(text)){o.s=n;o.p=(SUP[n]||[]).join(' / ');break}}
+ const shn=i=>i.replace(/^[A-Za-z]+\.\s*/,'').toUpperCase().replace(/[\s.'’]/g,'');if(o.rl){const r=o.rl.toUpperCase().replace(/[\s.'’]/g,'');for(const i of ISL){const sh=shn(i);if(sh.length>3&&(r.startsWith(sh)||sh.startsWith(r)&&r.length>5)){o.i=i;break}}}if(!o.i){let best=null;for(const i of ISL){const sh=shn(i);if(sh.length>4&&flat.includes(sh)&&(!best||sh.length>shn(best).length))best=i}if(best)o.i=best}
+ for(const n of Object.keys(SUP).sort((a,b)=>b.length-a.length)){const w=n.split(/\s+/).slice(0,2).join('\\s+').replace(/[.&()]/g,c=>'\\'+c);if(new RegExp('\\b'+w+'\\b','i').test(text)){o.s=n;break}}
  if(!o.s){const L=text.split('\n');const k=L.findIndex(x=>/^\s*Supplier\b/i.test(x));if(k>=0)for(let j=k+1;j<Math.min(L.length,k+6);j++){const seg=L[j].replace(/\s+$/,'');if(/^\S/.test(seg)){const bad=/central\s*store|state\s*electric|stelco|delivery|invoicing|ameenee|k\.?\s*mal[eé]|republic|reference|quotation/i;const adr=/^(ma|h|g|m|s|k)\.\s|\b(magu|hingun|goalhi|road|street|lane|floor|building|plot|block|mal[eé]|hulhumal[eé]|villimal[eé]|thilafushi|gulhifalhu|maldives|tel|phone|fax|email|tin|gst)\b|\d{5}|@/i;const c=seg.split(/\s{3,}/).map(x=>x.trim()).filter(x=>x&&!bad.test(x)&&!adr.test(x))[0];if(c){o.s=c===c.toUpperCase()?c.toLowerCase().replace(/\b([a-z])/g,x=>x.toUpperCase()):c;break}}}}
  const tc=s=>s.toLowerCase().replace(/\b([a-z])/g,c=>c.toUpperCase()).replace(/\b(Ms|Gi|Pvc|Hdpe|Led|Mcb|Lv|Ss|Ppr|Upvc|Ac|Dc)\b/g,x=>x.toUpperCase());
  const items=[];
  const re1=/^\s*[A-Z]{2,3}\d{4,6}\s+(.+?)\s{2,}([\d,]+(?:\.\d+)?)\s+([A-Za-z]{1,6})\s*$/;
  const re2=/\b[A-Z]{2,3}\d{4,6}\s+(.+?)\s+([\d,]+(?:\.\d+)?)\s+(NOS|NO|PCS|BAGS?|KG|LTR|LTRS?|SETS?|ROLLS?|BOX|BOXES|MTRS?|M|PKTS?|PAIRS?|SHEETS?|LENGTHS?|EA)\b/i;
  for(const line of text.split('\n')){const x=line.match(re1)||line.match(re2);if(x){const q=parseFloat(x[2].replace(/,/g,''));items.push((x[1].trim())+' – '+(Number.isInteger(q)?q:q))}}
- o.t=items;return o}
+ o.t=items;o.p=pickPhones(text,o.s?(SUP[o.s]||[]):[]);return o}
+const OURNUM=new Set(['3320982','3320983','3320984','1545','7750354','7766990','7803278','7355372','9589434','9757505']);
+function pickPhones(text,known){const found=[];const lines=text.split('\n');
+ lines.forEach((ln,ix)=>{if(/\b(a\/?c|account|acc\s*no|iban|swift|tin|gst|reg\.?\s*no|invoice|delivery\s*no|do\s*number|po\s*no|lpo|gsr|qty|total|mvr|usd)\b/i.test(ln)&&!/\b(tel|phone|mob|mobile|contact|hotline|viber|call)\b/i.test(ln))return;
+  const t=ln.replace(/\+?\s*960[\s\-]*/g,' ').replace(/(\d)[\s\-](?=\d)/g,'$1');
+  const raw=ln.replace(/\+?\s*960[\s\-]*/g,' ');const fx=/(fax|\bF)\s*[:.#]?\s*$/i;let mm;const re7=/(?<!\d)[379]\d{6}(?!\d)/g;const nums=[];while((mm=re7.exec(t)))nums.push(mm);nums.filter(x=>{const before=t.slice(0,x.index);return !fx.test(before.replace(/[\d\s\-]*$/,'').trimEnd()+(/[\s\-]$/.test(before)?'':'')) && !fx.test(before)}).map(x=>x[0]).forEach(n=>{if(OURNUM.has(n)||/^3338\d{3}$/.test(n)||/^33209\d\d$/.test(n))return;const lab=/\b(tel|phone|mob|mobile|contact|hotline|viber|call)\b/i.test(ln)?2:0;found.push({n,sc:(ix<lines.length*0.35?2:0)+lab+(/^[79]/.test(n)?1:0)})})});
+ const seen={};found.forEach(f=>{seen[f.n]=Math.max(seen[f.n]||0,f.sc)});
+ let out=Object.keys(seen).sort((a,b)=>seen[b]-seen[a]);
+ const onPaper=known.filter(k=>seen[k]!==undefined),notOn=known.filter(k=>seen[k]===undefined);
+ out=[...onPaper,...out.filter(n=>!onPaper.includes(n)),...notOn];
+ return [...new Set(out)].slice(0,3).join(' / ')}
 
 const loadJs=src=>new Promise((ok,no)=>{if(document.querySelector('script[src="'+src+'"]'))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 async function pdfText(file){await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -205,9 +215,9 @@ async function pdfText(file){await loadJs('https://cdnjs.cloudflare.com/ajax/lib
 async function imgText(file){await loadJs('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js');const r=await Tesseract.recognize(file,'eng',{logger:m=>{if(m.status==='recognizing text')$('#sE').textContent='Reading photo… '+Math.round(m.progress*100)+'%'}});return r.data.text}
 $('#scan').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#sE').textContent='Reading…';
  try{const txt=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?await pdfText(f):await imgText(f);
-  const ISL=Object.keys(ROUTES).filter(i=>/^[A-Z][A-Za-z]*\. [A-Z][a-z]+$/.test(i));const o=parsePO(txt,SUPS,ISL);
-  if(o.l)$('#aL').value=o.l;if(o.i)$('#aI').value=o.i;if(o.s)$('#aS').value=o.s;if(o.p)$('#aP').value=o.p;if(o.t&&o.t.length)$('#aT').value=o.t.join('\n');
-  const miss=[!o.l&&'LPO or GSR number',!o.i&&'island',!o.s&&'supplier',!(o.t&&o.t.length)&&'items'].filter(Boolean);
+  const ISL=[...new Set([...Object.keys(ROUTES),...Object.values(L).map(h=>h.i||'')])].filter(i=>/^[A-Z][A-Za-z]*\. [A-Z][a-z]+$/.test(i));const SUP2=Object.assign({},SUPS);Object.values(L).forEach(h=>{if(h.s&&h.sp&&h.sp.length&&!/stock\s*transfer|^[A-Z]{1,3}\.\s/i.test(h.s)){SUP2[h.s]=[...new Set([...(SUP2[h.s]||[]),...h.sp])]}});const o=parsePO(txt,SUP2,ISL);scanG=o.g&&o.l!==o.g?o.g:'';
+  if(o.l)$('#aL').value=/^\d/.test(o.l)?'LPO/2026/'+o.l:o.l;if(o.i)$('#aI').value=o.i;if(o.s)$('#aS').value=o.s;if(o.p)$('#aP').value=o.p;if(o.t&&o.t.length)$('#aT').value=o.t.join('\n');
+  const miss=[!o.l&&'LPO or GSR number',!o.i&&'island',!o.s&&'supplier',!o.p&&'supplier number',!(o.t&&o.t.length)&&'items'].filter(Boolean);
   $('#sE').textContent=miss.length?'Check and fill: '+miss.join(', '):'Check the details, then tap Add LPO'}
  catch(err){$('#sE').textContent='Could not read this file. Type the details instead.'}});
 function prefill(){try{const q=new URLSearchParams(location.search);if(!q.get('lpo'))return;$('#aL').value=q.get('lpo')||'';$('#aI').value=q.get('isl')||'';$('#aS').value=q.get('sup')||'';$('#aP').value=q.get('tel')||'';$('#aT').value=(q.get('items')||'').split('|').join('\n');$('#add').open=true;setTimeout(()=>$('#add').scrollIntoView({behavior:'smooth',block:'center'}),400)}catch(e){}}
