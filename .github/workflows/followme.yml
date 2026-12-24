@@ -2,8 +2,7 @@ name: Boat places from FollowMe
 on:
   schedule:
     - cron: "7 2 * * 0-4,6"    # 7:07 AM Maldives time, not on Fridays (ready before 8 AM; GitHub can start late)
-    - cron: "37 10 * * 0-4,6"  # 3:37 PM Maldives time, not on Fridays
-    - cron: "7 8 * * 5"        # Friday: one check only, 1:07 PM Maldives time
+    - cron: "37 10 * * *"      # 3:37 PM Maldives time, every day incl. Friday
   workflow_dispatch: {}        # "Run workflow" button for a check any time
 permissions:
   contents: write
