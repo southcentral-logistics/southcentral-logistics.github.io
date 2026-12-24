@@ -1,5 +1,38 @@
-{"updated":"2026-12-24T12:35:00+05:00","rule":"last load per staff: most recent TLT post first; if none in TLT, the last Daily Worksheet; one line per staff (two boats → most recent or heaviest)","loads":[
- {"boat":"DMMA Express-10","slug":"dmma-express-10","by":"Ali Nazim","what":"a pump and lime powder","isl":["F. Nilandhoo","Dh. Meedhoo"],"date":"24.12.2026"},
- {"boat":"HMHI Travels 07","slug":"hmhi-travels-07","by":"Alim","what":"CS items","isl":["ADh. Hangnaameedhoo"],"date":"23.12.2026"},
- {"boat":"Khazana","slug":"khazaana-ferry-maamigili","by":"Mumthaz","what":"GI pipes","isl":["ADh. Dhidhdhoo"],"date":"22.12.2026"}
-]}
+{
+ "updated": "2026-12-24T12:35:00+05:00",
+ "rule": "last load per staff: most recent TLT post first; if none in TLT, the last Daily Worksheet; one line per staff (two boats → most recent or heaviest)",
+ "loads": [
+  {
+   "boat": "DMMA Express-10",
+   "slug": "dmma-express-10",
+   "by": "Ali Nazim",
+   "what": "a pump and lime powder",
+   "isl": [
+    "F. Nilandhoo",
+    "Dh. Meedhoo"
+   ],
+   "date": "24.12.2026",
+   "time": "11:53 AM"
+  },
+  {
+   "boat": "HMHI Travels 07",
+   "slug": "hmhi-travels-07",
+   "by": "Alim",
+   "what": "CS items",
+   "isl": [
+    "ADh. Hangnaameedhoo"
+   ],
+   "date": "23.12.2026"
+  },
+  {
+   "boat": "Khazana",
+   "slug": "khazaana-ferry-maamigili",
+   "by": "Mumthaz",
+   "what": "GI pipes",
+   "isl": [
+    "ADh. Dhidhdhoo"
+   ],
+   "date": "22.12.2026"
+  }
+ ]
+}
