@@ -81,6 +81,7 @@ select.need{outline:3px solid #c2410c}
 
 <div id="toast"></div>
 <div id="gate"><form id="gf"><h2>Heavy Load</h2><input id="gn" placeholder="Your name" autocomplete="off"><input id="gp" type="password" inputmode="numeric" placeholder="Password" autocomplete="off"><div class="err" id="ge"></div><button class="b g" style="justify-content:center">Open</button></form></div>
+<style>.rmro{white-space:pre-wrap;padding:8px 10px;border-radius:8px;background:#fef9c3;border:1px solid #fde047;color:#422006;font-size:.95rem}</style>
 <style>@keyframes hdfl{0%,100%{background:#fff7ed;color:#9a3412}50%{background:#fdba74;color:#7c2d12}}.hdm{display:block;margin-top:3px;padding:1px 6px;border-radius:5px;font-size:12px;font-weight:700;animation:hdfl 1.2s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.hdm{animation:none;background:#fdba74;color:#7c2d12}}</style>
 <script>function LNO(l){l=String(l);return /^[a-z]/i.test(l)?l:'LPO/2026/'+l}
 
@@ -118,8 +119,9 @@ function card(h){
  if((st==='p'||st==='h')&&edOpen===h.l)o+=`<form class="nb" data-ef="${esc(h.l)}"><input id="eI" list="isls" value="${esc(h.i)}" placeholder="Island"><input id="eS" value="${esc(h.s)}" placeholder="Supplier"><input id="eP" value="${esc((h.sp||[]).join(' / '))}" placeholder="Supplier numbers" inputmode="numeric"><button class="b g">Save</button></form>`;
  const done=st==='s'||st==='c';
  if(!done)o+=`<div class="lab">Remarks</div><textarea class="rm" data-rm="${esc(h.l)}" rows="2">${esc(h.rem||'')}</textarea>`;
- if(!done&&h.remAt)o+=`<div class="meta">Updated ${esc(fmt(h.remAt))}${h.remBy&&who(h.remBy)?' · edited by '+esc(who(h.remBy)):''}</div>`;
- if(!done&&log.length)o+=`<details class="old"><summary>Earlier remarks (${log.length})</summary><div class="l">${log.map(x=>`<div class="r"><b>${esc(x.t?fmt(x.t):'')}${x.by&&who(x.by)?' · '+esc(who(x.by)):''}</b>${esc(x.v)}</div>`).join('')}</div></details>`;
+ if(done&&(h.rem||'').trim())o+=`<div class="lab">Remarks</div><div class="rmro">${esc(h.rem)}</div>`;
+ if(h.remAt&&(!done||(h.rem||'').trim()))o+=`<div class="meta">Updated ${esc(fmt(h.remAt))}${h.remBy&&who(h.remBy)?' · edited by '+esc(who(h.remBy)):''}</div>`;
+ if(log.length)o+=`<details class="old"><summary>Earlier remarks (${log.length})</summary><div class="l">${log.map(x=>`<div class="r"><b>${esc(x.t?fmt(x.t):'')}${x.by&&who(x.by)?' · '+esc(who(x.by)):''}</b>${esc(x.v)}</div>`).join('')}</div></details>`;
  {const ad=h.addBy&&who(h.addBy)?'Added by '+esc(who(h.addBy))+(h.addAt?' · '+esc(fmt(h.addAt)):''):'';const ed=(h.edBy&&who(h.edBy))?'Edited by '+esc(who(h.edBy))+(h.edAt?' · '+esc(fmt(h.edAt)):''):'';if(ad||ed)o+=`<div class="meta">${[ad,ed].filter(Boolean).join('<br>')}</div>`}
  if(!done&&h.last)o+=`<div class="last">Last: ${esc(h.last.w)}${h.last.t?' · '+esc(fmt(h.last.t)):''}${by(h.last.by)}</div>`;
  if(st==='c')return o+'</article>';
