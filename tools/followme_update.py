@@ -20,9 +20,14 @@ DUE = set()
 if ONLY_HEADING:
     import re as _re
     _st = json.load(open("boats-status.json"))
+    try:  # speedboats are never followed as "heading to Malé" (user, 26 Dec)
+        _h = open("boats.html", encoding="utf-8").read()
+        _SPD = {_re.sub(r"^-|-$", "", _re.sub(r"[^a-z0-9]+", "-", n.lower())) for n, t in _re.findall(r'"n": "([^"]+)"[^}]*?"t": "([^"]*)"', _h) if "speed" in t.lower()}
+    except Exception:
+        _SPD = set()
     _now = time.time() * 1000
     for _k, _v in _st.items():
-        if not isinstance(_v, dict) or _v.get("dir") != "to-male" or not _v.get("at"): continue
+        if not isinstance(_v, dict) or _k in _SPD or _v.get("dir") != "to-male" or not _v.get("at"): continue
         _m = _re.search(r"(\d+(?:\.\d+)?)\s*km/h", _v.get("note", ""))
         _spd = float(_m.group(1)) if _m else 0
         _eta = _v["at"] + (_v["dm"] * 1.15 / _spd * 3600e3 if _spd >= 3 and _v.get("dm") else 0)
