@@ -13,6 +13,23 @@ OURS = {8962:"nasru-speed-cr7",19200:"kinan-express",8580:"seafly-express-thaa-a
  6985:"kaamiyaabu-7",18684:"bbc-supply",15586:"bankaru-express",11081:"hivvaru-4",18409:"azum-4",18506:"coral-searex",
  18472:"detour-jupiter",8989:"dream-speed-2",18747:"dream-speed-4",10757:"endheri-goma",14155:"ishqu-baaru",
  19248:"maal-express-n-12",17888:"magufahi",18811:"nasru-speed-12",9700:"noofaru-express",11680:"ramzu-2",14208:"senora-wake",17894:"thaaj-boat",17381:"violet-boat",19371:"misraab",13565:"khazaana-ferry-maamigili",18871:"neo-queen"}
+# Follow-up checks (hourly run): only the boats heading to Malé, once their approx. arrival time + 1 hour has passed;
+# keep checking them each hour after that until they are in Malé. Nothing due -> do nothing.
+ONLY_HEADING = os.environ.get("ONLY_HEADING") == "1"
+DUE = set()
+if ONLY_HEADING:
+    import re as _re
+    _st = json.load(open("boats-status.json"))
+    _now = time.time() * 1000
+    for _k, _v in _st.items():
+        if not isinstance(_v, dict) or _v.get("dir") != "to-male" or not _v.get("at"): continue
+        _m = _re.search(r"(\d+(?:\.\d+)?)\s*km/h", _v.get("note", ""))
+        _spd = float(_m.group(1)) if _m else 0
+        _eta = _v["at"] + (_v["dm"] * 1.15 / _spd * 3600e3 if _spd >= 3 and _v.get("dm") else 0)
+        if _now >= _eta + 3600e3: DUE.add(_k)
+    if not DUE:
+        print("No boat heading to Malé is due for a follow-up check."); sys.exit(0)
+    print("Follow-up check for:", sorted(DUE))
 ISLANDS = "Bodufolhudhoo Feridhoo Gangehi Himandhoo Maalhos Mathiveri Rasdhoo Thoddoo Ukulhas Dhangethi Dhidhdhoo Dhigurah Fenfushi Hangnaameedhoo Kunburudhoo Mahibadhoo Mandhoo Omadhoo Bandidhoo Hulhudheli Kudahuvadhoo Maaenboodhoo Meedhoo Rinbudhoo Bileiydhoo Dharanboodhoo Feeali Magoodhoo Nilandhoo Guraidhoo Dhiggaru Kolhufushi Maduvvari Mulah Muli Naalaafushi Raiymandhoo Veyvah Buruni Dhiyamigili Gaadhiffushi Hirilandhoo Kandoodhoo Kinbidhoo Madifushi Thimarafushi Vandhoo Veymandoo Vilufushi Felidhoo Fulidhoo Rakeedhoo Thinadhoo".split()
 PREFIX = {"HA":"HA.","HDH":"HDh.","SH":"Sh.","N":"N.","R":"R.","B":"B.","LH":"Lh.","K":"K.","AA":"AA.","ADH":"ADh.","AD":"ADh.",
  "V":"V.","M":"M.","F":"F.","DH":"Dh.","TH":"Th.","L":"L.","GA":"GA.","GDH":"GDh.","GN":"Gn.","S":"S."}
@@ -100,6 +117,7 @@ st = json.load(open("boats-status.json"))
 byid = {int(v["id"]): v for v in V if str(v.get("id", "")).isdigit()}
 seen = []
 for vid, slug in OURS.items():
+    if ONLY_HEADING and slug not in DUE: continue
     v = byid.get(vid)
     loc = (v or {}).get("location") or ""
     prev = st.get(slug) or {}
@@ -159,7 +177,7 @@ for vid, v in byid.items():
     hit = next((i for i in ISLANDS if i.lower() in nm.lower()), None)
     if hit:
         maybe.append({"id": vid, "n": nm, "p": PHONES.get(vid, ""), "where": male_name(loc), "isl": ATOLL.get(hit, hit), "sp": vid in SPEED})
-st["_maybe"] = {"at": now_ms, "boats": maybe}
+if not ONLY_HEADING: st["_maybe"] = {"at": now_ms, "boats": maybe}
 
 json.dump(st, open("boats-status.json", "w"), indent=1, ensure_ascii=False)
 print("\n".join(seen)); print("may be used:", len(maybe))

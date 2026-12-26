@@ -3,6 +3,7 @@ on:
   schedule:
     - cron: "7 2 * * 0-4,6"    # 7:07 AM Maldives time, not on Fridays (ready before 8 AM; GitHub can start late)
     - cron: "37 10 * * *"      # 3:37 PM Maldives time, every day incl. Friday
+    - cron: "17 * * * *"       # every hour: follow-up check of boats heading to Malé (only when due: approx. arrival + 1 hour, until in Malé)
   workflow_dispatch: {}        # "Run workflow" button for a check any time
 permissions:
   contents: write
@@ -14,10 +15,13 @@ jobs:
       - name: Read FollowMe
         env:
           FOLLOWME_KEY: ${{ secrets.FOLLOWME_KEY }}
+          ONLY_HEADING: ${{ github.event.schedule == '17 * * * *' && '1' || '' }}
         run: python3 tools/followme_update.py
       - name: Save
+        env:
+          ONLY_HEADING: ${{ github.event.schedule == '17 * * * *' && '1' || '' }}
         run: |
           git config user.name "FollowMe update"
           git config user.email "actions@users.noreply.github.com"
           git add boats-status.json
-          git diff --cached --quiet || (git commit -m "Boat places from FollowMe, $(TZ=Indian/Maldives date '+%d.%m.%Y %H:%M')" && git push)
+          git diff --cached --quiet || (git commit -m "Boat places from FollowMe$([ -n "$ONLY_HEADING" ] && echo ' (heading to Malé follow-up)'), $(TZ=Indian/Maldives date '+%d.%m.%Y %H:%M')" && git push)
