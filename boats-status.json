@@ -187,14 +187,14 @@
   "by": "FollowMe API"
  },
  "kandu-roadhi": {
-  "s": "away",
-  "note": "left K. Thilafushi · 9 km/h",
-  "lat": 4.18629,
-  "lon": 73.47941,
-  "dm": 3.5,
-  "dir": "to-male",
-  "lp": "K. Thilafushi",
-  "at": 1798391092292,
+  "s": "north",
+  "note": "",
+  "lat": 4.18018,
+  "lon": 73.50848,
+  "dm": 0.5,
+  "dir": "",
+  "lp": "Malé North Harbour",
+  "at": 1798410012986,
   "by": "FollowMe API"
  },
  "black-coral": {
