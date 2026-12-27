@@ -1,5 +1,5 @@
 {
- "updated": "27.12.2026 08:12",
+ "updated": "27.12.2026 11:42",
  "rule": "last load per staff: most recent TLT post first; if none in TLT, the last Daily Worksheet; one line per staff (two boats → most recent or heaviest)",
  "loads": [
   {
@@ -14,17 +14,6 @@
    "time": "2:16 PM"
   },
   {
-   "boat": "Nafa N-10",
-   "slug": "nafa-n-10",
-   "by": "Mumthaz",
-   "what": "ridge caps and flashings",
-   "isl": [
-    "Th. Thimarafushi"
-   ],
-   "date": "26.12.2026",
-   "time": "4:14 PM"
-  },
-  {
    "boat": "Udhuhey Thari",
    "slug": "udhuhey-thari",
    "by": "Alim",
@@ -34,6 +23,17 @@
    ],
    "date": "24.12.2026",
    "time": "3:39 PM"
+  },
+  {
+   "boat": "Haisam",
+   "slug": "haisam",
+   "by": "Mumthaz",
+   "what": "steel deform bars",
+   "isl": [
+    "ADh. Mahibadhoo"
+   ],
+   "date": "27.12.2026",
+   "time": "11:26 AM"
   }
  ]
 }
