@@ -1,5 +1,5 @@
 {
- "updated": "27.12.2026 11:42",
+ "updated": "27.12.2026 20:45",
  "rule": "last load per staff: most recent TLT post first; if none in TLT, the last Daily Worksheet; one line per staff (two boats → most recent or heaviest)",
  "loads": [
   {
@@ -27,13 +27,106 @@
   {
    "boat": "Haisam",
    "slug": "haisam",
-   "by": "Mumthaz",
-   "what": "steel deform bars",
+   "by": "Ali Nazim",
+   "what": "valves, fittings, welding rods and deform bars",
    "isl": [
     "ADh. Mahibadhoo"
    ],
    "date": "27.12.2026",
-   "time": "11:26 AM"
+   "time": "6:05 PM"
+  },
+  {
+   "boat": "Black Coral",
+   "slug": "black-coral",
+   "by": "Alim",
+   "what": "MCBs and cable",
+   "isl": [
+    "ADh. Dhangethi"
+   ],
+   "date": "27.12.2026",
+   "time": "3:00 PM"
+  },
+  {
+   "boat": "Black Coral",
+   "slug": "black-coral",
+   "by": "Ali Nazim",
+   "what": "an EF welding machine",
+   "isl": [
+    "ADh. Dhigurah"
+   ],
+   "date": "27.12.2026",
+   "time": "7:57 PM"
+  },
+  {
+   "boat": "Mas Roadhi",
+   "slug": "mas-roadhi",
+   "by": "Alim",
+   "what": "cable",
+   "isl": [
+    "AA. Maalhos"
+   ],
+   "date": "27.12.2026",
+   "time": "3:12 PM"
+  },
+  {
+   "boat": "Maal Express N-12",
+   "slug": "maal-express-n-12",
+   "by": "Alim",
+   "what": "network maintenance items and tools",
+   "isl": [
+    "Th. Veymandoo"
+   ],
+   "date": "27.12.2026",
+   "time": "3:00 PM"
+  },
+  {
+   "boat": "Maal Express N-12",
+   "slug": "maal-express-n-12",
+   "by": "Alim",
+   "what": "float switches",
+   "isl": [
+    "Th. Omadhoo"
+   ],
+   "date": "27.12.2026",
+   "time": "3:00 PM"
+  },
+  {
+   "boat": "Maal Express N-12",
+   "slug": "maal-express-n-12",
+   "by": "Ali Nazim",
+   "what": "air conditioners and exhaust fans",
+   "isl": [
+    "Th. Hirilandhoo"
+   ],
+   "date": "27.12.2026",
+   "time": "7:58 PM"
+  },
+  {
+   "boat": "DMMA Express-10",
+   "slug": "dmma-express-10",
+   "by": "Ali Nazim",
+   "what": "safety shoes",
+   "isl": [
+    "F. Magoodhoo",
+    "F. Nilandhoo",
+    "Dh. Bandidhoo",
+    "Dh. Hulhudheli",
+    "Dh. Meedhoo",
+    "Dh. Rinbudhoo"
+   ],
+   "date": "27.12.2026",
+   "time": "7:58 PM"
+  },
+  {
+   "boat": "DMMA Express-10",
+   "slug": "dmma-express-10",
+   "by": "Ali Nazim",
+   "what": "filters",
+   "isl": [
+    "F. Nilandhoo"
+   ],
+   "date": "27.12.2026",
+   "time": "7:58 PM"
   }
  ]
 }
