@@ -28,7 +28,7 @@
    "boat": "Haisam",
    "slug": "haisam",
    "by": "Ali Nazim",
-   "what": "valves, fittings, welding rods and deform bars",
+   "what": "valves, fittings and welding rods",
    "isl": [
     "ADh. Mahibadhoo"
    ],
@@ -127,6 +127,17 @@
    ],
    "date": "27.12.2026",
    "time": "7:58 PM"
+  },
+  {
+   "boat": "Haisam",
+   "slug": "haisam",
+   "by": "Mumthaz",
+   "what": "steel deform bars",
+   "isl": [
+    "ADh. Mahibadhoo"
+   ],
+   "date": "27.12.2026",
+   "time": "11:26 AM"
   }
  ]
 }
