@@ -7,7 +7,7 @@
   "dm": 5.5,
   "dir": "",
   "lp": "Hulhumalé",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "nafa-n-10": {
@@ -18,7 +18,7 @@
   "dm": 0.5,
   "dir": "",
   "lp": "Malé North Harbour",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "maal-express-n-12": {
@@ -29,7 +29,7 @@
   "dm": 0.5,
   "dir": "",
   "lp": "Malé North Harbour",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "beach-cruiser": {
@@ -40,40 +40,40 @@
   "dm": 180.2,
   "dir": "",
   "lp": "Dh. Kudahuvadhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "ishqu-baaru": {
   "s": "away",
   "note": "Th. Vilufushi",
-  "lat": 2.5031,
-  "lon": 73.30604,
+  "lat": 2.50309,
+  "lon": 73.30605,
   "dm": 187.3,
   "dir": "",
   "lp": "Th. Vilufushi",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "kaamiyaabu-7": {
   "s": "hulhumale",
   "note": "",
-  "lat": 4.21643,
-  "lon": 73.53685,
+  "lat": 4.21641,
+  "lon": 73.53681,
   "dm": 5.5,
   "dir": "",
   "lp": "Hulhumalé",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "hivvaru-4": {
   "s": "away",
-  "note": "left Hulhumalé · 20 km/h",
+  "note": "under way · 20 km/h",
   "lat": 4.13329,
   "lon": 73.27178,
   "dm": 26.8,
   "dir": "from-male",
   "lp": "Hulhumalé",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "nasru-1": {
@@ -84,18 +84,18 @@
   "dm": 67.2,
   "dir": "",
   "lp": "AA. Thoddoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "sea-queen": {
   "s": "none",
   "note": "",
-  "lat": 3.06016,
-  "lon": 72.88904,
+  "lat": 3.06019,
+  "lon": 72.88901,
   "dm": 141.8,
   "dir": "",
   "lp": "F. Dharaboodhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "bonus-2": {
@@ -106,7 +106,7 @@
   "dm": 0.6,
   "dir": "",
   "lp": "Malé North Harbour",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "asurumaa-k7": {
@@ -117,18 +117,18 @@
   "dm": 0.6,
   "dir": "",
   "lp": "Malé North Harbour",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "verona": {
   "s": "away",
   "note": "ADh. Mahibadhoo",
   "lat": 3.75609,
-  "lon": 72.96743,
+  "lon": 72.96744,
   "dm": 76.1,
   "dir": "",
   "lp": "ADh. Mahibadhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "haisam": {
@@ -139,18 +139,18 @@
   "dm": 71.6,
   "dir": "",
   "lp": "ADh. Hangnaameedhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "laser": {
   "s": "away",
   "note": "AA. Ukulhas",
-  "lat": 4.21783,
-  "lon": 72.8639,
+  "lat": 4.21779,
+  "lon": 72.86389,
   "dm": 71.7,
   "dir": "",
   "lp": "AA. Ukulhas",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "mas-roadhi": {
@@ -161,7 +161,7 @@
   "dm": 89.6,
   "dir": "",
   "lp": "AA. Himandhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "green-line": {
@@ -172,7 +172,7 @@
   "dm": 90.1,
   "dir": "",
   "lp": "AA. Maalhos",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "azum-4": {
@@ -183,29 +183,29 @@
   "dm": 5.5,
   "dir": "",
   "lp": "Hulhumalé",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "kandu-roadhi": {
   "s": "north",
   "note": "",
-  "lat": 4.18016,
-  "lon": 73.50849,
+  "lat": 4.18015,
+  "lon": 73.50848,
   "dm": 0.5,
   "dir": "",
   "lp": "Malé North Harbour",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "black-coral": {
   "s": "away",
   "note": "ADh. Dhigurah",
   "lat": 3.53854,
-  "lon": 72.93195,
+  "lon": 72.93196,
   "dm": 95.5,
   "dir": "",
   "lp": "ADh. Dhigurah",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "bbc-supply": {
@@ -216,7 +216,7 @@
   "dm": 87.8,
   "dir": "",
   "lp": "ADh. Dhangethi",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "dmma-express-10": {
@@ -227,29 +227,29 @@
   "dm": 0.5,
   "dir": "",
   "lp": "Malé North Harbour",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "ummeedhu-n-13": {
   "s": "away",
-  "note": "left Th. Omadhoo · 15 km/h",
-  "lat": 2.20556,
-  "lon": 73.07563,
-  "dm": 224.3,
+  "note": "under way · 15 km/h",
+  "lat": 2.23539,
+  "lon": 73.03729,
+  "dm": 222.0,
   "dir": "to-male",
   "lp": "Th. Omadhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "raasthaa": {
   "s": "away",
   "note": "V. Keyodhoo",
-  "lat": 3.4635,
+  "lat": 3.46351,
   "lon": 73.5506,
   "dm": 79.3,
   "dir": "",
   "lp": "V. Keyodhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "aailaa": {
@@ -260,7 +260,7 @@
   "dm": 5.1,
   "dir": "",
   "lp": "Dh. Kudahuvadhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "hmhi-travels-07": {
@@ -271,18 +271,18 @@
   "dm": 75.6,
   "dir": "",
   "lp": "ADh. Mahibadhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "coral-searex": {
   "s": "away",
-  "note": "under way · 70 km/h",
-  "lat": 4.20418,
-  "lon": 73.4189,
-  "dm": 10.5,
-  "dir": "to-male",
+  "note": "under way · 65 km/h",
+  "lat": 4.20211,
+  "lon": 73.5251,
+  "dm": 3.4,
+  "dir": "from-male",
   "lp": "AA. Ukulhas",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "dream-speed-4": {
@@ -293,18 +293,18 @@
   "dm": 78.3,
   "dir": "",
   "lp": "V. Felidhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "endheri-goma": {
   "s": "away",
-  "note": "under way · 59 km/h",
-  "lat": 3.79036,
-  "lon": 73.1591,
-  "dm": 57.8,
+  "note": "under way · 65 km/h",
+  "lat": 4.03475,
+  "lon": 73.3603,
+  "dm": 22.8,
   "dir": "to-male",
   "lp": "ADh. Dhangethi",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "magufahi": {
@@ -315,7 +315,7 @@
   "dm": 264.3,
   "dir": "",
   "lp": "L. Hithadhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "senora-wake": {
@@ -326,29 +326,29 @@
   "dm": 87.8,
   "dir": "",
   "lp": "AA. Feridhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "violet-boat": {
   "s": "away",
   "note": "Dh. Kudahuvadhoo",
   "lat": 2.67437,
-  "lon": 72.89624,
+  "lon": 72.89625,
   "dm": 180.3,
   "dir": "",
   "lp": "Dh. Kudahuvadhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "nasru-speed-12": {
   "s": "away",
-  "note": "near K. Hulhule",
-  "lat": 4.18804,
-  "lon": 73.52587,
-  "dm": 2.3,
+  "note": "left K. Hulhule · 54 km/h",
+  "lat": 4.17928,
+  "lon": 73.50198,
+  "dm": 0.9,
   "dir": "",
   "lp": "AA. Thoddoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "udhuhey-thari": {
@@ -359,7 +359,7 @@
   "dm": 67.2,
   "dir": "",
   "lp": "AA. Thoddoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "dream-speed-2": {
@@ -370,29 +370,29 @@
   "dm": 78.3,
   "dir": "",
   "lp": "V. Felidhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "detour-jupiter": {
   "s": "away",
-  "note": "left Hulhumalé · 15 km/h",
-  "lat": 3.93662,
-  "lon": 72.98588,
-  "dm": 63.8,
+  "note": "under way · 15 km/h",
+  "lat": 3.915,
+  "lon": 72.9231,
+  "dm": 71.2,
   "dir": "from-male",
   "lp": "Hulhumalé",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "bankaru-express": {
   "s": "away",
   "note": "Dh. Kudahuvadhoo",
-  "lat": 2.67434,
-  "lon": 72.89635,
+  "lat": 2.67436,
+  "lon": 72.89633,
   "dm": 180.3,
   "dir": "",
   "lp": "Dh. Kudahuvadhoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "handheygiri-office-dhoani": {
@@ -402,7 +402,7 @@
   "by": ""
  },
  "_maybe": {
-  "at": 1798449259974,
+  "at": 1798450930734,
   "boats": [
    {
     "id": 19392,
@@ -425,100 +425,100 @@
  "nasru-5": {
   "s": "away",
   "note": "K. Hulhule",
-  "lat": 4.197,
-  "lon": 73.52633,
+  "lat": 4.19701,
+  "lon": 73.52632,
   "dm": 3.0,
   "dir": "",
   "lp": "K. Hulhule",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "ramzu-2": {
   "s": "away",
   "note": "AA. Thoddoo",
   "lat": 4.43973,
-  "lon": 72.96442,
+  "lon": 72.9644,
   "dm": 67.2,
   "dir": "",
   "lp": "AA. Thoddoo",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "noofaru-express": {
   "s": "north",
   "note": "",
-  "lat": 4.17993,
+  "lat": 4.17992,
   "lon": 73.50778,
   "dm": 0.5,
   "dir": "",
   "lp": "Malé North Harbour",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "seafly-express-thaa-atoll-ferry": {
   "s": "away",
-  "note": "under way · 65 km/h",
-  "lat": 2.94217,
-  "lon": 73.37208,
-  "dm": 138.0,
+  "note": "under way · 67 km/h",
+  "lat": 3.04327,
+  "lon": 73.37167,
+  "dm": 126.8,
   "dir": "to-male",
   "lp": "Malé SW Harbour",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "kinan-express": {
-  "s": "away",
-  "note": "left Hulhumalé · 65 km/h",
-  "lat": 4.07171,
-  "lon": 73.43821,
-  "dm": 14.0,
-  "dir": "to-male",
-  "lp": "Hulhumalé",
-  "at": 1798449259974,
+  "s": "male",
+  "note": "",
+  "lat": 4.17952,
+  "lon": 73.51159,
+  "dm": 0.5,
+  "dir": "",
+  "lp": "Malé Harbour",
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "nasru-speed-cr7": {
   "s": "away",
-  "note": "left Malé SW Harbour · 67 km/h",
-  "lat": 2.1785,
-  "lon": 73.06833,
-  "dm": 227.4,
+  "note": "under way · 69 km/h",
+  "lat": 2.28732,
+  "lon": 73.24796,
+  "dm": 212.0,
   "dir": "to-male",
   "lp": "Malé SW Harbour",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "misraab": {
   "s": "none",
   "note": "",
-  "lat": 3.67782,
+  "lat": 3.67788,
   "lon": 73.41302,
   "dm": 56.4,
   "dir": "",
   "lp": "",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "khazaana-ferry-maamigili": {
   "s": "away",
   "note": "ADh. Maamigili",
-  "lat": 3.47819,
-  "lon": 72.84195,
+  "lat": 3.4782,
+  "lon": 72.84194,
   "dm": 107.2,
   "dir": "",
   "lp": "ADh. Maamigili",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  },
  "neo-queen": {
-  "s": "male",
-  "note": "",
-  "lat": 4.17953,
-  "lon": 73.51103,
-  "dm": 0.5,
-  "dir": "",
+  "s": "away",
+  "note": "left Malé Harbour · 63 km/h",
+  "lat": 4.19224,
+  "lon": 73.43028,
+  "dm": 9.0,
+  "dir": "from-male",
   "lp": "Malé Harbour",
-  "at": 1798449259974,
+  "at": 1798450930734,
   "by": "FollowMe API"
  }
 }
