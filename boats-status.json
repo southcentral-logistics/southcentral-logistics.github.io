@@ -210,13 +210,13 @@
  },
  "bbc-supply": {
   "s": "away",
-  "note": "left ADh. Dhigurah · 13 km/h",
-  "lat": 3.60875,
-  "lon": 72.93971,
-  "dm": 89.2,
-  "dir": "to-male",
-  "lp": "ADh. Dhigurah",
-  "at": 1798391092292,
+  "note": "ADh. Dhangethi",
+  "lat": 3.60873,
+  "lon": 72.95811,
+  "dm": 87.8,
+  "dir": "",
+  "lp": "ADh. Dhangethi",
+  "at": 1798426365582,
   "by": "FollowMe API"
  },
  "dmma-express-10": {
