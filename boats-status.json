@@ -492,14 +492,14 @@
   "by": "FollowMe API"
  },
  "khazaana-ferry-maamigili": {
-  "s": "away",
-  "note": "under way · 17 km/h",
-  "lat": 4.19614,
-  "lon": 73.48597,
-  "dm": 3.5,
-  "dir": "to-male",
-  "lp": "ADh. Maamigili",
-  "at": 1798622117638,
+  "s": "hulhumale",
+  "note": "",
+  "lat": 4.21637,
+  "lon": 73.53681,
+  "dm": 5.5,
+  "dir": "",
+  "lp": "Hulhumalé",
+  "at": 1798648330268,
   "by": "FollowMe API"
  },
  "neo-queen": {
