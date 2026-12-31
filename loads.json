@@ -198,6 +198,98 @@
     "Th. Veymandoo"
    ],
    "date": "30.12.2026"
+  },
+  {
+   "boat": "Nafa (N-10)",
+   "slug": "nafa-n-10",
+   "by": "Alim",
+   "what": "membranes",
+   "isl": [
+    "Th. Thimarafushi"
+   ],
+   "date": "31.12.2026",
+   "time": "3:43 PM"
+  },
+  {
+   "boat": "Nasru 5",
+   "slug": "nasru-5",
+   "by": "Alim",
+   "what": "electrical items",
+   "isl": [
+    "AA. Mathiveri"
+   ],
+   "date": "31.12.2026",
+   "time": "3:47 PM"
+  },
+  {
+   "boat": "Laser",
+   "slug": "laser",
+   "by": "Alim",
+   "what": "electrical items",
+   "isl": [
+    "AA. Ukulhas"
+   ],
+   "date": "31.12.2026",
+   "time": "3:51 PM"
+  },
+  {
+   "boat": "Udhuhey Thari",
+   "slug": "udhuhey-thari",
+   "by": "Alim",
+   "what": "meter boxes, cable and AC",
+   "isl": [
+    "AA. Thoddoo"
+   ],
+   "date": "31.12.2026",
+   "time": "3:58 PM"
+  },
+  {
+   "boat": "Nasru 5",
+   "slug": "nasru-5",
+   "by": "Ali Nazim",
+   "what": "paint and powerhouse items",
+   "isl": [
+    "AA. Mathiveri",
+    "AA. Feridhoo",
+    "AA. Bodufolhudhoo"
+   ],
+   "date": "31.12.2026",
+   "time": "2:45 PM"
+  },
+  {
+   "boat": "Laser",
+   "slug": "laser",
+   "by": "Ali Nazim",
+   "what": "PVC pipes and toners",
+   "isl": [
+    "AA. Ukulhas",
+    "AA. Rasdhoo"
+   ],
+   "date": "31.12.2026",
+   "time": "3:47 PM"
+  },
+  {
+   "boat": "Handheygiri (Office Dhoani)",
+   "slug": "handheygiri-office-dhoani",
+   "by": "Ali Nazim",
+   "what": "flood lights and halogen tubes",
+   "isl": [
+    "Th. Kandoodhoo",
+    "Th. Hirilandhoo"
+   ],
+   "date": "31.12.2026",
+   "time": "5:41 PM"
+  },
+  {
+   "boat": "Violet Boat (M-8)",
+   "slug": "violet-boat",
+   "by": "Mumthaz",
+   "what": "roofing sheets, cement and sand",
+   "isl": [
+    "Dh. Maaenboodhoo"
+   ],
+   "date": "31.12.2026",
+   "time": "8:40 PM"
   }
  ]
 }
