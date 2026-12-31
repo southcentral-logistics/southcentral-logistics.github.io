@@ -55,14 +55,14 @@
   "by": "FollowMe API"
  },
  "kaamiyaabu-7": {
-  "s": "away",
-  "note": "left F. Nilandhoo · 15 km/h",
-  "lat": 3.92064,
-  "lon": 73.38224,
-  "dm": 31.7,
-  "dir": "to-male",
-  "lp": "F. Nilandhoo",
-  "at": 1798685574470,
+  "s": "north",
+  "note": "",
+  "lat": 4.18072,
+  "lon": 73.50825,
+  "dm": 0.6,
+  "dir": "",
+  "lp": "Malé North Harbour",
+  "at": 1798698486083,
   "by": "FollowMe API"
  },
  "hivvaru-4": {
