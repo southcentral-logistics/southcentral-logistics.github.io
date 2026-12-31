@@ -1,5 +1,5 @@
 {
- "updated": "27.12.2026 20:45",
+ "updated": "31.12.2026 15:25",
  "rule": "last load per staff: most recent TLT post first; if none in TLT, the last Daily Worksheet; one line per staff (two boats → most recent or heaviest)",
  "loads": [
   {
@@ -138,6 +138,66 @@
    ],
    "date": "27.12.2026",
    "time": "11:26 AM"
+  },
+  {
+   "boat": "Handheygiri (Office Dhoani)",
+   "slug": "handheygiri-office-dhoani",
+   "by": "Alim",
+   "what": "items",
+   "isl": [
+    "Th. Madifushi",
+    "Th. Hirilandhoo",
+    "Th. Dhiyamigili",
+    "Th. Kandoodhoo",
+    "Th. Vilufushi"
+   ],
+   "date": "30.12.2026"
+  },
+  {
+   "boat": "Asurumaa (K-7)",
+   "slug": "asurumaa-k7",
+   "by": "Alim",
+   "what": "items",
+   "isl": [
+    "M. Mulah",
+    "M. Naalaafushi",
+    "M. Veyvah",
+    "M. Kolhufushi"
+   ],
+   "date": "30.12.2026"
+  },
+  {
+   "boat": "Aailaa",
+   "slug": "aailaa",
+   "by": "Alim",
+   "what": "items",
+   "isl": [
+    "Dh. Kudahuvadhoo",
+    "Dh. Maaenboodhoo"
+   ],
+   "date": "30.12.2026"
+  },
+  {
+   "boat": "Kandu Roadhi",
+   "slug": "kandu-roadhi",
+   "by": "Alim",
+   "what": "items",
+   "isl": [
+    "ADh. Dhidhdhoo",
+    "ADh. Fenfushi"
+   ],
+   "date": "30.12.2026"
+  },
+  {
+   "boat": "Thaaj Boat",
+   "slug": "thaaj-boat",
+   "by": "Alim",
+   "what": "items",
+   "isl": [
+    "Th. Gaadhiffushi",
+    "Th. Veymandoo"
+   ],
+   "date": "30.12.2026"
   }
  ]
 }
