@@ -42,8 +42,8 @@ details.old{font-size:.8rem;color:var(--mut);margin-top:4px}details.old summary{
 .old .l{max-height:190px;overflow-y:auto}.old .r{padding:6px 0;border-top:1px dashed var(--line);color:var(--ink)}.old .r b{display:block;font-size:.72rem;color:var(--mut);font-weight:600}
 .last{margin-top:8px;font-size:.78rem;color:var(--or);background:var(--orS);border-radius:6px;padding:4px 8px;display:inline-block}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{display:inline-grid;grid-template-columns:auto auto;grid-template-areas:'n p' 'w w';column-gap:12px;align-items:center;padding:6px 14px;border-radius:14px;border:1.5px solid var(--or);color:var(--or);background:var(--card)}
-.chip.av{border-color:var(--line);color:var(--ink)}
+.chip{display:inline-grid;grid-template-columns:auto auto;grid-template-areas:'n p' 'w w';column-gap:12px;align-items:center;padding:6px 14px;border-radius:14px;border:1.5px solid var(--ac,#c2410c);color:var(--ink);background:color-mix(in srgb,var(--ac,#c2410c) 14%,var(--card))}
+.chip.av{background:light-dark(#e8f5ec,#163526);border-color:var(--ac,#c2410c);color:var(--ink)}
 .chip b{display:inline-flex;align-items:center;gap:7px}
 .lamp{display:inline-block;width:11px;height:11px;border-radius:50%;background:#2b3238;flex:none}
 .lamp.go{background:#22c55e;box-shadow:0 0 0 2px #14532d,0 0 0 4px #22c55e;animation:lampgo 2.6s ease-in-out infinite;margin:0 2px}
@@ -112,8 +112,8 @@ function chips(h){const B=boatsFor(h.i);const av=B.filter(([n])=>inMale(n)),rec=
  const c=(n,p,cls,w)=>`<span class="chip ${cls}"><b><i class="lamp ${cls==='av'?'go':'away'}"></i>${esc(n)}</b>${p?`<a href="tel:+960${esc(p)}">${esc(p)}</a>`:''}${(()=>{if(!w)return '';const[a,h]=w.split('\u0001HM');return a?`<small>${esc(a)}</small>`:''})()}</span>`;
  const at=Math.max(0,...Object.values(ST).map(s=>s.at||0));
  let o='';
- if(av.length)o+=`<div class="lab g">Available in Malé now${at?' · '+esc(fmt(at)):''}</div><div class="chips">${av.map(([n,p])=>c(n,p,'av',PL[inMale(n).s])).join('')}</div>`;
- if(rec.length)o+=`<div class="lab">Boats used recently</div><div class="chips">${rec.map(([n,p])=>{const s=stOf(n);const hd=s&&s.dir==='to-male'&&s.at&&Date.now()-s.at<12*3600e3;return c(n,p,'',(s&&s.s==='away'&&s.note?'Last seen '+s.note+(s.at?' · '+hm(s.at):''):s&&s.s==='none'?'Position not identified':'')+(hd?'\u0001HM'+(s.lp&&!/mal[eé]|hulhumal|thilafushi/i.test(s.lp)?' from '+s.lp:''):''))}).join('')}</div>`;
+ if(av.length)o+=`<div class="lab g">Available in Malé now${at?' · '+esc(fmt(at)):''}</div><div class="chips" style="--ac:${atc(h.i)||'#c2410c'}">${av.map(([n,p])=>c(n,p,'av',PL[inMale(n).s])).join('')}</div>`;
+ if(rec.length)o+=`<div class="lab">Boats used recently</div><div class="chips" style="--ac:${atc(h.i)||'#c2410c'}">${rec.map(([n,p])=>{const s=stOf(n);const hd=s&&s.dir==='to-male'&&s.at&&Date.now()-s.at<12*3600e3;return c(n,p,'',(s&&s.s==='away'&&s.note?'Last seen '+s.note+(s.at?' · '+hm(s.at):''):s&&s.s==='none'?'Position not identified':'')+(hd?'\u0001HM'+(s.lp&&!/mal[eé]|hulhumal|thilafushi/i.test(s.lp)?' from '+s.lp:''):''))}).join('')}</div>`;
  return o}
 function card(h){
  const st=h.st||'p',tg={p:'Pending',h:'On hold'+(h.holdAt?' · '+fmt(h.holdAt):''),s:'Sent'+(h.sentAt?' · '+fmt(h.sentAt):''),c:'Cancelled'+(h.canAt?' · '+fmt(h.canAt):'')}[st];
