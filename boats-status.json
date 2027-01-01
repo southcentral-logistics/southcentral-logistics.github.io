@@ -265,13 +265,13 @@
  },
  "hmhi-travels-07": {
   "s": "away",
-  "note": "left ADh. Mahibadhoo · 33 km/h",
-  "lat": 3.87957,
-  "lon": 73.10737,
-  "dm": 55.4,
-  "dir": "to-male",
-  "lp": "ADh. Mahibadhoo",
-  "at": 1798771977179,
+  "note": "ADh. Kunburudhoo",
+  "lat": 3.77501,
+  "lon": 72.92481,
+  "dm": 78.7,
+  "dir": "",
+  "lp": "ADh. Kunburudhoo",
+  "at": 1798793666333,
   "by": "FollowMe API"
  },
  "coral-searex": {
